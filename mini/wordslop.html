@@ -23,7 +23,7 @@
     <link rel="discord:component-embed" type="application/json" href="https://r74n.com/schema/discord/Wordslop.json">
 
     <script>R74n = {footer:false}</script>
-    <script src="https://R74n.com/load.js"></script>
+    <script src="../load.js"></script>
 
     <link rel="stylesheet" type="text/css" href="spa.css">
     <script src="spa.js"></script>
@@ -72,7 +72,7 @@
   <div id="panel1">
     <span id="inputSpacer">type something..</span>
     <span id="inputOverlay" class="noSelect"></span>
-    <input type="text" id="mainInput" value="" autofocus placeholder="type something.." autocomplete="off">
+    <input type="text" id="mainInput" value="" placeholder="type something.." autocomplete="off">
   </div>
   <div id="panel2">
     <!-- <span>Enter a thing or concept, like <strong>bat</strong> or <strong>rock</strong>.</span> -->
@@ -91,10 +91,10 @@
 <div id="col3">
   <div id="panel5">
     <div class="clickable mobileBack">&lt;-- back</div>
-    <span class="title needsProgress noSelect">
+    <span class="title noSelect">
       <img class="doodle needsProgress" id="statsSpacer" src="../doodle/cog.gif">
-      <span class="text">stats</span>
-      <img class="doodle clickable needsProgress" id="statsSettings" src="../doodle/cog.gif">
+      <span class="text needsProgress">stats</span>
+      <img class="doodle clickable" id="statsSettings" src="../doodle/cog.gif">
     </span>
     <!-- <span class="noSelect"><span>score</span> <span>123</span></span> -->
   </div>
@@ -102,15 +102,18 @@
     <!-- <span>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLScxypI6dA_dakH74XlaWqMvtS8A-qp9kshFBhZDugvZQL2tGw/viewform">NOW: CENSUS &nbsp;❥</a>
     </span> -->
-    <span>
-      <a href="https://discord.com/invite/r74n">join our discord &nbsp;❥</a>
-    </span>
-    <span id="saveControls">
+    <div id="sidebarLinks">
+      <a href="https://discord.com/invite/r74n" id="linkDiscord">join discord &nbsp;❥</a>
+      <a href="https://r74n.com/mini/wordslop-changelog.txt" class="dialog" title="Changelog" id="linkChangelog">changelog &nbsp;❥</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoCG-IEZSnWUjD54uYJ8gWVpIdyJDkIfdhujDqGeAa3osbNA/viewform" id="linkFeedback" class="needsProgress">send feedback &nbsp;❥</a>
+    </div>
+    <div id="saveControls">
       <span class="clickable needsProgress" onclick="resetAll();">reset</span>
       <span class="clickable needsProgress" onclick="saveFile();">save</span>
       <span class="clickable" onclick="loadFile();">load</span>
-    </span>
+    </div>
     <input type="file" id="saveUpload" style="display: none;" accept="application/vnd.R74n.wordslop+json, .slop, application/json, .json">
+    <input type="file" id="saveMerge" style="display: none;" accept="application/vnd.R74n.wordslop+json, .slop, application/json, .json">
     <!-- <span>settings</span> -->
   </div>
 </div>
@@ -142,13 +145,33 @@
 </div>
 
 <div id="settingsContainer" class="menu">
-  <div id="settings">
-    <div data-label="typing sounds" data-key="typing" data-choices="true,false" data-default="true"></div>
-    <div data-label="dyslexic mode" data-key="dyslexic" data-choices="true,false" data-default="false"></div>
-    <div data-label="compact mode" data-key="compact" data-choices="true,false" data-default="false"></div>
-    <div data-label="swap new themes" data-key="autotheme" data-choices="true,false" data-default="true"></div>
-    <div data-label="show Sloppy" data-key="showsloppy" data-choices="true,false" data-default="true"></div>
-    <div data-label="synonym progress" data-key="synonyms" data-choices="true,false" data-default="false"></div>
+  <div id="settings" class="menuSmall">
+    <section>
+      <div data-label="typing sounds" data-key="typing" data-choices="true,false" data-default="true"></div>
+      <div data-label="dyslexic mode" data-key="dyslexic" data-choices="true,false" data-default="false"></div>
+      <div data-label="compact mode" data-key="compact" data-choices="true,false" data-default="false"></div>
+      <div data-label="swap new themes" data-key="autotheme" data-choices="true,false" data-default="true"></div>
+      <div data-label="show Sloppy" data-key="showsloppy" data-choices="true,false" data-default="true"></div>
+      <div data-label="synonym progress" data-key="synonyms" data-choices="true,false" data-default="false"></div>
+    </section>
+    <section>
+      <div class="clickable" onclick="debugCommands.copysave(this)">copy save data</div>
+      <div class="clickable" onclick="mergeFileConfirm()" style="cursor:help; text-decoration: underline dotted;" title="play on the go, merge the file in later!">merge save</div>
+    </section>
+  </div>
+</div>
+
+<div id="mergingContainer" class="menu">
+  <div id="merging" class="menuSmall">
+    <section>
+      <p>are u sure...?</p>
+      <p>please make a backup, because the two saves will <strong>permanently</strong> become one.</p>
+      <p>this cannot be undone.</p>
+    </section>
+    <section>
+      <div class="clickable" onclick="mergeFile()">select save...</div>
+      <div class="clickable" onclick="closeMenu()">cancel</div>
+    </section>
   </div>
 </div>
 
@@ -476,6 +499,13 @@
   #panel5 > span.clickable:active > span:last-child {
     transform-origin: right;
   }
+  #panel5 .daily {
+    align-items: center;
+  }
+  #panel5 .daily > span:first-child {
+    margin-right: 0.5em;
+    text-wrap: nowrap;
+  }
   #panel4 .iconimg {
     filter: invert(1);
     height: 1em;
@@ -488,12 +518,6 @@
   }
   .mobileBack {
     display: none;
-  }
-  #panel7 > span {
-    text-align: right;
-    margin-bottom: 0.5em;
-    margin-top: 0.5em;
-    margin-right: 1em;
   }
   #panel4 > .title input { /*searchBox*/
     padding: 0;
@@ -586,7 +610,25 @@
     padding-bottom: 0;
     opacity: 0.8;
   }
+  #panel4 .indicator > span {
+    margin-left: 4px;
+  }
 
+  main[setting-showsloppy="false"] #panel5 .selfies {
+    display: none;
+  }
+
+  #panel7 > div {
+    text-align: right;
+    margin-bottom: 0.5em;
+    margin-top: 0.5em;
+    margin-right: 1em;
+  }
+  #sidebarLinks a {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+  }
   #saveControls > span::after {
     content: " • ";
   }
@@ -657,6 +699,14 @@
     position: unset;
     flex-grow: 0;
     padding-left: 20px;
+  }
+  #popup .delete {
+    background: rgb(255 128 128)!important;
+    cursor: crosshair;
+  }
+  main.keydown-alt .word.clickable[data-group="unrecognized"]:hover {
+    background: rgb(237, 93, 93)!important;
+    cursor: crosshair;
   }
 
   #jumpDown, #jumpUp {
@@ -903,14 +953,23 @@
     cursor: not-allowed;
   }
 
-  #settings {
+  #settings, .menu .menuSmall {
     width: auto;
     height: auto;
     flex-grow: 0;
     translate: 0% -20%;
     max-width: 90%;
   }
-  #settings > div {
+  #settings section {
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: 0px 0px 5px #21253d;
+  }
+  #settings section:first-child {
+    margin-top: 0;
+    box-shadow: none;
+  }
+  #settings div {
     padding: 10px 20px;
     display: flex;
     flex-direction: row;
@@ -920,35 +979,41 @@
     gap: 15px;
     flex-grow: 1;
     width: calc(100% - 40px);
-    justify-content: space-between;
+    /* justify-content: space-between; */
     background: var(--t-l-panel-main);
   }
-  #settings > div span {
+  #settings div span {
     font-size: 1em;
     padding: 0;
     margin: 0;
     line-height: 1;
   }
-  #settings > div .clickable {
+  #settings div .clickable {
     transition: none;
     translate: 0!important;
   }
-  #settings > div .clickable:active {
+  #settings div .clickable:active {
     scale: 0.9;
   }
-  #settings > div:nth-child(even) {
+  #settings div:nth-child(even) {
     background: var(--t-l-panel-2nd);
+  }
+  #settings div[data-key] {
+    justify-content: space-between;
+  }
+  #settings section:not(:first-child) div {
+    padding-top: 8px;
   }
   #settings .value {
     font-style: italic;
   }
-  #settings > .default .value {
+  #settings .default .value {
     font-style: normal;
   }
-  #settings > .on .value {
+  #settings .on .value {
     color: var(--t-l-msg-green);
   }
-  #settings > .off .value {
+  #settings .off .value {
     color: var(--t-l-msg-yellow);
   }
 
@@ -972,6 +1037,42 @@
   }
   main[setting-compact="true"] img.sprite {
     width: 40px;
+  }
+
+  #merging {
+    max-width: 400px;
+    padding-top: 20px;
+  }
+  #merging section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  #merging p:first-child {
+    margin-top: 0;
+  }
+  #merging p:last-child {
+    margin-bottom: 0;
+  }
+  #merging section:last-child {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    margin-top: 20px;
+    padding: 0;
+    box-shadow: 0px 0px 5px #21253d;
+  }
+  #merging section:last-child div {
+    background: var(--t-l-panel-3rd);
+    flex-grow: 1;
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  #merging div:hover {
+    backdrop-filter: brightness(1);
+    text-transform: uppercase;
   }
 
   @media only screen and (max-width: 700px) {
@@ -1260,6 +1361,22 @@
     save: () => saveFile(),
     load: () => loadFile(),
     /*RESETS ALL PROGRESS IMMEDIATELY*/ resetyes: () => resetAll(true),
+    copysave: (btn) => {
+			const clipboardItemData = {
+				"text/plain": JSON.stringify(saveFile(true)),
+			};
+			const clipboardItem = new ClipboardItem(clipboardItemData);
+			navigator.clipboard.write([clipboardItem]);
+      if (!btn) {
+        logMessage("copied to clipboard!");
+        return;
+      };
+      if (!btn.getAttribute("old")) btn.setAttribute("old", btn.innerText);
+      btn.innerText = "copied to clipboard"
+			setTimeout(() => {
+				btn.innerText = btn.getAttribute("old");
+			}, 2000);
+    },
 
     hardcore: () => {
       hardcore = true;
@@ -1393,12 +1510,14 @@
   function saveState() {
     if (skipSaving || statGet("score") < 10 || saveData.temp) return;
     
-    let data = JSON.parse(JSON.stringify(saveData));
+    // let data = JSON.parse(JSON.stringify(saveData));
+    let data = saveFile(true);
 
     data.muted = SPA.muted;
     data.dark = SPA.theme === "dark";
 
-    db.write(data);
+    R74n.set("Wordslop", JSON.stringify(data));
+    // db.write(data);
   }
   function loadState(data) {
     saveData = data;
@@ -1429,14 +1548,15 @@
 
   let resetting = false;
   function resetAll(confirmed) {
-    if (saveData.temp) location.reload();
+    if (saveData.temp && !skipSaving) location.reload();
     if (!confirmed && statGet("score") > 30) {
       closeTab();
       if (resetting !== "all") logMessage(`umm, really? if you're positive, type "**yes reset everything**", and be sure to make a backup`, 1);
       resetting = "all";
       return;
     }
-    if (!skipSaving) db.clear();
+    // if (!skipSaving) db.clear();
+    if (!skipSaving) R74n.del("Wordslop");
     saveData = null;
     initGame();
   }
@@ -1455,7 +1575,7 @@
     logMessage("all gone! time to make some more typos", 1);
     saveState();
   }
-  function saveFile() {
+  function saveFile(returnData=false) {
     let data = JSON.parse(JSON.stringify(saveData));
 
     for (const group in data.found) {
@@ -1465,6 +1585,10 @@
     }
     data.unrecognized = Object.keys(data.unrecognized);
     data.messaged = Object.keys(data.messaged);
+
+    data.typos = {}; // clear typos
+
+    if (returnData === true) return data;
 
     const a = document.createElement("a");
 
@@ -1489,21 +1613,7 @@
         let data = evt.target.result;
         data = JSON.parse(data);
         if (data && data.found) {
-          for (const group in data.found) {
-            for (const word in data.found[group]) {
-              if (data.found[group][word] === 1) data.found[group][word] = true;
-            }
-          }
-
-          let unrecognized = {};
-          data.unrecognized.forEach(w => unrecognized[w] = true);
-          data.unrecognized = unrecognized
-          let messaged = {};
-          data.messaged.forEach(w => messaged[w] = true);
-          data.messaged = messaged
-
-          saveData = data;
-          initGame();
+          loadFileData(data);
         }
       }
       reader.onerror = function (evt) {
@@ -1513,13 +1623,128 @@
       closeTab();
     }
   });
-  if (R74n.state.ios) {
-    document.getElementById("saveUpload").removeAttribute("accept");
-  }
 
   function loadFile() {
     let input = document.getElementById("saveUpload");
     input.click();
+  }
+  function loadFileData(data, returnData=false) {
+    if (!data.found) return;
+
+    for (const group in data.found) {
+      for (const word in data.found[group]) {
+        if (data.found[group][word] === 1) data.found[group][word] = true;
+      }
+    }
+
+    let unrecognized = {};
+    data.unrecognized.forEach(w => unrecognized[w] = true);
+    data.unrecognized = unrecognized
+    let messaged = {};
+    data.messaged.forEach(w => messaged[w] = true);
+    data.messaged = messaged
+
+    if (returnData === true) {
+      return data;
+    }
+
+    loadState(data);
+    // saveData = data;
+    // initGame();
+  }
+
+  function mergeFileConfirm() {
+    openMenu("merging");
+  }
+  function mergeFile() {
+    let input = document.getElementById("saveMerge");
+    input.click();
+  }
+  function mergeFileData(newData) {
+    if (!newData.found) return;
+
+    newData = loadFileData(newData, true);
+
+    console.log(newData);
+    let wordCount = 0;
+    for (const group in newData.found) {
+      if (!saveData.found[group]) saveData.found[group] = {};
+
+      for (const word in newData.found[group]) {
+        let newValue = newData.found[group][word];
+        let value = saveData.found[group][word];
+        if (Array.isArray(newValue)) {
+          if (value === true) saveData.found[group][word] = ["_main"];
+          else if (!value) saveData.found[group][word] = [];
+          newValue.forEach(v => {
+            if (saveData.found[group][word].indexOf(v) !== -1) return;
+            saveData.found[group][word].push(v);
+            wordCount++;
+          })
+        }
+        else if (newValue === true) {
+          if (Array.isArray(value)) {
+            if (value.indexOf("_main") === -1) {
+              saveData.found[group][word].push("_main");
+              wordCount++;
+            }
+          }
+          else if (!value) {
+            saveData.found[group][word] = true;
+            wordCount++;
+          }
+        }
+      }
+    }
+
+    for (const id in newData.selfies) {
+      saveData.selfies[id] = newData.selfies[id];
+    }
+
+    newData.rescued.forEach(word => {
+      if (saveData.rescued.indexOf(word) === -1) saveData.rescued.push(word);
+    })
+
+    let tries = 0;
+    for (const word in newData.unrecognized) {
+      if (saveData.unrecognized[word] === undefined) tries ++;
+      saveData.unrecognized[word] = newData.unrecognized[word];
+    }
+
+    saveData = newData;
+    initGame();
+    statAdd("tries", tries+wordCount);
+    statAdd("score", wordCount*5);
+    statAdd("forms", wordCount);
+    updateStats();
+    logMessage(`i brought in **${wordCount} word${wordCount === 1 ? "" : "s"}** from your other save!`);
+    if (wordCount) saveState();
+  }
+
+  document.getElementById("saveMerge").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      var reader = new FileReader();
+      reader.readAsText(file, "UTF-8");
+      reader.onload = function (evt) {
+        let data = evt.target.result;
+        data = JSON.parse(data);
+        if (data && data.found) {
+          mergeFileData(data);
+        }
+      }
+      reader.onerror = function (evt) {
+        alert("File '"+file.name+"' could not be read");
+      }
+      e.target.value = "";
+    }
+    closeMenu();
+    closeTab();
+  });
+
+  if (R74n.state.ios) {
+    document.getElementById("saveUpload").removeAttribute("accept");
+    document.getElementById("saveMerge").removeAttribute("accept");
   }
 
   function getGroupTotal(group, done) {
@@ -1637,8 +1862,9 @@
   function renderWord(word, group, display) {
 
     let synonyms = 0;
+    let indicator = "";
     // console.log(SPA.data.groups[group])
-    if (settings.synonyms === true && saveData.found[group] !== undefined) {
+    if (saveData.found[group] !== undefined) {
       let realGroup = group;
       if (!saveData.found[group][word]) {
         for (const group2 in SPA.data.wordIndex[word]) {
@@ -1649,17 +1875,38 @@
           }
         }
       }
-      let f = saveData.found[realGroup][word];
-      let foundForms = (f === true ? 1 : f.length);
-      let a = SPA.data.groups[realGroup].words[word];
-      let allForms = (a === true ? 1 : a.length+1);
-      synonyms = allForms - foundForms;
+
+      if (settings.synonyms === true) {
+        let f = saveData.found[realGroup][word];
+        let foundForms = (f === true ? 1 : f.length);
+        let a = SPA.data.groups[realGroup].words[word];
+        let allForms = (a === true ? 1 : a.length+1);
+        synonyms = allForms - foundForms;
+  
+      }
+      if (SPA.data.themes[word] !== undefined) {
+        let color = "auto";
+        if (Array.isArray(SPA.data.themes[word])) color = "rgb("+SPA.data.themes[word].join(",")+")";
+        else if (typeof SPA.data.themes[word] === "object") {
+          color = SPA.data.themes[word]["3rd"] || SPA.data.themes[word]["main"];
+        }
+        indicator += `<span style="color:${color}; -webkit-text-stroke:black 2px">✦</span>`;
+      }
+      if (SPA.data.groups[realGroup].wordDesc !== undefined && SPA.data.groups[realGroup].wordDesc[word] !== undefined) {
+        indicator += "<span>❞</span>";
+      }
     }
 
-    return `<span class="word${(saveData.changedWords[word] === true || word === saveData.lastUnrecognized) ? ' changed' : ''}" data-word="${escapeHTML(word)}" data-group="${escapeHTML(group)}"><span>${escapeHTML(display || word)}</span>${synonyms > 0 ? `<span class="synonym">+${synonyms}</span>` : ""}</span>`;
+    return `<span class="word${(saveData.changedWords[word] === true || word === saveData.lastUnrecognized) ? ' changed' : ''}" data-word="${escapeHTML(word)}" data-group="${escapeHTML(group)}"><span>${escapeHTML(display || word)}</span>${synonyms > 0 ? `<span class="synonym">+${synonyms}</span>` : ""}${indicator.length !== 0 ? `<span class="indicator">${indicator}</span>` : ""}</span>`;
     // `<span data-word="${escapeHTML(word)}" data-group="${escapeHTML(group)}">${escapeHTML(display)}</span>`;
   }
   function inspectWord(word, group) {
+    if (group === "unrecognized" && keyIsDown["Alt"]) {
+      delete saveData.unrecognized[word];
+      if (inspecting && inspecting[0] === word) closeInspect();
+      updateStats();
+      return;
+    }
     closeInspect();
     if (SPA.data.groups[group] === undefined && group !== "unrecognized") {
       if (!SPA.data.wordIndex[word]) return;
@@ -2038,7 +2285,7 @@
       if (given >= toGive) break;
     }
     
-    if (given) {
+    if (given && saveData.settings.showsloppy !== false) {
       saveData.newSelfie = true;
       logMessage("pssst.. sloppy sent u a photo", 1, false, {special:"selfie", sprite:null});
     }
@@ -2049,12 +2296,13 @@
   function openSettings() {
     let menu = document.getElementById("settings");
 
-    document.querySelectorAll("#settings > div").forEach(div => {
+    document.querySelectorAll("#settings div").forEach(div => {
+      let key = div.getAttribute("data-key");
+      if (!key) return;
       div.innerHTML = "";
       div.classList.add("noSelect");
       div.classList.add("clickable");
       let label = div.getAttribute("data-label");
-      let key = div.getAttribute("data-key");
       let choices = div.getAttribute("data-choices").split(",").map(v => {
         return settingValueMap[v] !== undefined ? settingValueMap[v] : v;
       });
@@ -2076,7 +2324,6 @@
       div.appendChild(buttonSpan);
 
       let update = () => {
-        console.log(value);
         buttonSpan.innerText = settingValueText[value] || value;
         div.classList[value === defaultValue ? "add" : "remove"]("default");
         div.classList[value === true ? "add" : "remove"]("on");
@@ -2261,6 +2508,8 @@
     return a.replace(/'/g,"");
   }
 
+  let currentGroupOrder = null;
+
   function updateStats() {
     const spans = document.querySelectorAll("#panel4 > span, #panel5 > span");
     if (spans) spans.forEach(e => {
@@ -2361,7 +2610,7 @@
         html += `<span class="clickable meta" onclick="resetUnrecognized()">clear all</span>`;
       }
       else {
-        if (SPA.data.groups[selectedGroup]) {
+        if (SPA.data.groups[selectedGroup] !== undefined) {
           if (!items.length) html += `<span>nothing yet..</span>`;
           html += `<span class="meta">${getGroupProgress(selectedGroup)}% of ${getGroupTotal(selectedGroup)}</span>`;
           html += `<span class="clickable hint meta" onclick='doHint("${selectedGroup}")'><span class="timer"></span> help me!</span>`
@@ -2379,16 +2628,16 @@
         if (selectedGroup === "all") {
           html += `<span class="meta">${Object.keys(saveData.found).length} / ${Object.keys(SPA.data.groups).length} groups</span>`;
         }
-        if (SPA.data.groups[selectedGroup]) {
+        if (SPA.data.groups[selectedGroup] !== undefined) {
           let supersets = SPA.data.groups[selectedGroup].supersets;
           if (supersets) {
             supersets = supersets.filter(g => saveData.found[g]);
-            if (supersets.length) html += supersets.map(g => `<span class="related superset clickable" onclick='selectedGroup="${g}";updateStats()'>↖ ${g}</span>`).join("");
+            if (supersets.length) html += supersets.map(g => `<span class="related superset clickable" onclick='selectedGroup="${g}";updateStats();panel4.scrollTop = panel4.scrollHeight;'>↖ ${g}</span>`).join("");
           }
           let subsets = SPA.data.groups[selectedGroup].subsets;
           if (subsets) {
             subsets = subsets.filter(g => saveData.found[g]);
-            if (subsets.length) html += subsets.map(g => `<span class="related subset clickable" onclick='selectedGroup="${g}";updateStats()'>${g} ↘</span>`).join("");
+            if (subsets.length) html += subsets.map(g => `<span class="related subset clickable" onclick='selectedGroup="${g}";updateStats();panel4.scrollTop = panel4.scrollHeight;'>${g} ↘</span>`).join("");
           }
         }
       }
@@ -2432,9 +2681,10 @@
             count ++;
           }
         }
-        if (!Object.keys(results[group]).length && !group.match(query)) delete results[group];
+        if (!Object.keys(results[group]).length && !group.replace(/\s/g, "").match(query)) delete results[group];
       }
       let groups = Object.keys(results).sort();
+      currentGroupOrder = groups;
       let html = "";
       groups.forEach(group => {
         html += `<span class="subtitle clickable" data-group="${escapeHTML(group)}">${escapeHTML(group)}</span>`;
@@ -2468,13 +2718,14 @@
         if (percent || percent === 0) groups[group] = percent;
       }
       let sorted = Object.keys(groups).sort((a, b) => groups[a] === groups[b] ? a.localeCompare(b) : groups[b] - groups[a]);
+      currentGroupOrder = sorted;
       if (!saveData.changedGroups) saveData.changedGroups = {};
       let completedGroups = 0;
       let completedDone = false;
       sorted.forEach(group => {
         const percent = groups[group];
         if (percent >= 100) completedGroups++;
-        if (percent < 100 && completedDone === false) {
+        if ((percent < 100 || completedGroups === sorted.length) && completedDone === false) {
           // console.log(group,percent)
           completedDone = true;
           if (completedGroups >= 6) {
@@ -2529,16 +2780,40 @@
       }));
     }
 
+    let lastHover = null;
+    let lastHoverT = null;
+    let lastClosed = null;
     panel4.querySelectorAll("span[data-word]").forEach(span => {
       const group = span.getAttribute("data-group");
       // if (SPA.data.groups[group] === undefined) return;
       const word = span.getAttribute("data-word");
 
+      span.addEventListener("mousedown", () => {
+        if (inspecting && inspecting[0] === word) {
+          lastClosed = span;
+        }
+      })
       span.addEventListener("click", () => {
+        if (lastClosed === span) {
+          lastClosed = null;
+          return;
+        }
         inspectWord(word, group);
       });
       span.classList.add("clickable")
     });
+    panel4.querySelectorAll("span.clickable").forEach(span => {
+      const group = span.getAttribute("data-group");
+      const word = span.getAttribute("data-word");
+      span.addEventListener("mouseover", (e) => {
+        if (mouseIsDown && lastHover !== span && Date.now() - lastHoverT > 20) {
+          lastHover = span;
+          lastHoverT = Date.now();
+          if (word !== null) inspectWord(word, group);
+          playAudio("mouse1");
+        }
+      });
+    })
 
     // stats
     let html = ``;
@@ -2749,14 +3024,14 @@
   function updateMessages() {
     document.querySelectorAll("span[data-age]").forEach(m => {
       let age = parseInt(m.getAttribute("data-age"));
-      if (age > 7) m.remove();
-      else m.style.opacity = [1,0.7,0.6,0.5,0.4,0.3,0.2,0.1][age];
+      if (age > 9) m.remove();
+      else m.style.opacity = [1,0.7,0.6,0.5,0.4,0.3,0.2,0.1,0.1,0.1][age];
     })
     for (let i = 0; i < saveData.messages.length; i++) {
       const m = saveData.messages[i];
       let start = m[2];
       let age = statGet("tries") - start;
-      if (age > 4) {
+      if (age > 9) {
         saveData.messages.splice(i, 1);
         i --;
       }
@@ -2949,6 +3224,8 @@
       saveState();
     }
 
+    saveData.typos = {}; // clear typos
+
     let currentScore = statGet("score");
 
     // give charms to existing players
@@ -2998,6 +3275,7 @@
       saveData.lastInput.unshift(mainInput.value);
     }
     saveData.lastInput = saveData.lastInput.slice(0,10);
+    delete saveData.lastUnrecognized;
     word = word || normalizeWord(mainInput.value);
     mainInput.value = "";
     backtrackIndex = null;
@@ -3101,7 +3379,9 @@
             if (form.endsWith("ies")) formsToCheck.push(form.slice(0,-3)+"y");
             if (form.endsWith("ves")) formsToCheck.push(form.slice(0,-3)+"fe");
             if (form.endsWith("ves")) formsToCheck.push(form.slice(0,-3)+"f");
-            formsToCheck.push(form.slice(0,-2));
+            if (form.match(/[sxhzo]es$/)) {
+              formsToCheck.push(form.slice(0,-2));
+            }
           }
           formsToCheck.push(form.slice(0,-1));
         }
@@ -3125,6 +3405,9 @@
             formsToCheck.push(form.replace(/er$/g, "")+"ing");
             formsToCheck.push(form.replace(/er$/g, form.charAt(form.length-3))+"ing");
           }
+          if (form.endsWith("c")) {
+            formsToCheck.push(form+"king");
+          }
           if (form.endsWith("y")) {
             formsToCheck.push(form.slice(0,-1));
             formsToCheck.push(form.slice(0,-1)+"e");
@@ -3133,11 +3416,19 @@
           }
           formsToCheck.push(form.replace(/[^ \-]ae[^ \-]/g, (m) => m.replace("ae","e")));
           formsToCheck.push(form.replace(/ae$/g, "a"));
+          formsToCheck.push(form.replace(/e[aeiou]/g, (m) => "a"+m));
+          formsToCheck.push(form.replace(/ae[aeiou]/g, (m) => m.slice(1)));
           formsToCheck.push(form.replace(/[^ \-]oe[^ \-]/g, (m) => m.replace("oe","e")));
           formsToCheck.push(form.replace(/^oe/g, "e"));
           formsToCheck.push(form.replace(/ium$/g, "ia"));
           formsToCheck.push(form.replace(/ia$/g, "ium"));
           formsToCheck.push(form.replace(/ing$/g, "e"));
+          formsToCheck.push(form.replace(/ying$/g, "ie"));
+          formsToCheck.push(form.replace(/y$/g, "ie"));
+          formsToCheck.push(form.replace(/ou/g, "u"));
+          formsToCheck.push(form.replace(/u/g, "ou"));
+          formsToCheck.push(form.replace(/ou/g, "o"));
+          formsToCheck.push(form.replace(/o/g, "ou"));
         }
         if (form.length >= 6) {
           if (form.endsWith("ing")) {
@@ -3177,6 +3468,13 @@
           formsToCheck.push(form + "ive");
           formsToCheck.push(form.replace(/ice$/g, "ise"));
           formsToCheck.push(form.replace(/ise$/g, "ice"));
+          formsToCheck.push(form.replace(/iac$/g, "ia"));
+          formsToCheck.push(form.replace(/xing$/g, "xxing"));
+          formsToCheck.push(form.replace(/xxing$/g, "xing"));
+          formsToCheck.push(form.replace(/ie$/g, "y"));
+          formsToCheck.push(form.replace(/ie$/g, "ey"));
+          formsToCheck.push(form.replace(/ey$/g, "ie"));
+          formsToCheck.push(form.replace(/ing$/g, "ition"));
         }
         formsToCheck.push(form.replace(/in'$/g, ""));
         formsToCheck.push(form.replace(/in'$/g, "e"));
@@ -3209,16 +3507,22 @@
           formsToCheck.push(form.replace(/eese$/g, "oose"));
           formsToCheck.push(form.replace(/sing/g, "zing"));
           formsToCheck.push(form.replace(/zing/g, "sing"));
+          formsToCheck.push(form.replace(/u/g, "you"));
+          formsToCheck.push(form.replace(/ur/g, "your"));
+          formsToCheck.push(form.replace(/ur/g, "you're"));
         }
         if (form.length >= 3) {
           if (form.endsWith("y")) formsToCheck.push(form.slice(0,-1) + "ies");
           formsToCheck.push(form + "ful");
+          formsToCheck.push(form + "ition");
           formsToCheck.push(form.replace(/ze/g, "se"));
           formsToCheck.push(form.replace(/se/g, "ze"));
+          formsToCheck.push(form.replace(/ie$/g, "ying"));
         }
         formsToCheck.push(form.replace(/'s/g, "s"));
         formsToCheck.push(form.replace(/'s ?/g, ""));
         formsToCheck.push(form.replace(/'s /g, " "));
+        formsToCheck.push(form.replace(/'s /g, ""));
         formsToCheck.push(form + "'s");
         formsToCheck.push(form + "s'");
         formsToCheck.push(form.replace(/'/g, ""));
@@ -3253,6 +3557,8 @@
           formsToCheck.push(form.replace(/ness$/g, ""));
           formsToCheck.push(form.replace(/ication$/g, "y"));
           formsToCheck.push(form.replace(/y$/g, "ication"));
+          formsToCheck.push(form.replace(/ication$/g, "ying"));
+          formsToCheck.push(form.replace(/ying$/g, "ication"));
           formsToCheck.push(form.replace(/ment$/g, ""));
           formsToCheck.push(form.replace(/ment$/g, "e"));
           formsToCheck.push(form.replace(/ment$/g, "d"));
@@ -3331,9 +3637,20 @@
           formsToCheck.push(form.replace(/ive$/g, ""));
           formsToCheck.push(form.replace(/ing$/g, "es"));
           formsToCheck.push(form.replace(/ter$/g, "tration"));
+          formsToCheck.push(form.replace(/iding$/g, "ision"));
+          formsToCheck.push(form.replace(/ision$/g, "iding"));
+          formsToCheck.push(form.replace(/ition$/g, "ing"));
+          if (form.endsWith("ition")) {
+            formsToCheck.push(form.replace(/ition$/g, ""));
+            if (form.slice(-6,-5) === form.slice(-7,-6)) formsToCheck.push(form.replace(/ition$/g,"").slice(0,-1));
+          }
         }
         if (form.length >= 9) {
           formsToCheck.push(form.replace(/tration$/g, "ter"));
+          formsToCheck.push(form.replace(/cking$/g, "c"));
+          formsToCheck.push(form.replace(/ate$/g, ""));
+          formsToCheck.push(form.replace(/ate$/g, "e"));
+          formsToCheck.push(form.replace(/ation$/g, "e"));
         }
         if (form.length >= 3) {
           formsToCheck.push(form + "ness");
@@ -3373,22 +3690,28 @@
         formsToCheck.push(form.replace("s ", " "));
         formsToCheck.push(form.replace("es ", " "));
         formsToCheck.push(form.replace("ies ", "y "));
-        formsToCheck.push(form.replace(/tre$/, "ter"));
-        formsToCheck.push(form.replace(/tre /, "ter "));
-        formsToCheck.push(form.replace(/tres$/, "ters"));
-        formsToCheck.push(form.replace(/tres /, "ters "));
-        formsToCheck.push(form.replace(/tres$/, "ter"));
-        formsToCheck.push(form.replace(/tres /, "ter "));
+        formsToCheck.push(form.replace(/tre$/g, "ter"));
+        formsToCheck.push(form.replace(/tre /g, "ter "));
+        formsToCheck.push(form.replace(/tres$/g, "ters"));
+        formsToCheck.push(form.replace(/tres /g, "ters "));
+        formsToCheck.push(form.replace(/tres$/g, "ter"));
+        formsToCheck.push(form.replace(/tres /g, "ter "));
         formsToCheck.push(form.replace(/^a/, "a "));
         formsToCheck.push(form.replace(/^an/, "an "));
         formsToCheck.push(form.replace(/^the/, "the "));
-        formsToCheck.push(form.replace(/ and /, "/"));
-        formsToCheck.push(form.replace(/ ?\/ ?/, " and "));
-        formsToCheck.push(form.replace(/ ?\/ ?/, " & "));
+        formsToCheck.push(form.replace(/ and /g, "/"));
+        formsToCheck.push(form.replace(/ ?\/ ?/g, " and "));
+        formsToCheck.push(form.replace(/ ?\/ ?/g, " & "));
         if (form.match(/[a-z]{2}[0-9]+$/)) formsToCheck.push(form.replace(/[0-9]+$/, ""));
+        formsToCheck.push(form.replace(/2/g, "²"));
+        formsToCheck.push(form.replace(/[\- ]of[\- ]/g, " o' "));
+        formsToCheck.push(form.replace(/[\- ]o'[\- ]/g, " o' "));
+        formsToCheck.push(form.replace(/ o /g, " o' "));
         
         formsToCheck.push(form.replace(/ /g, ""));
         formsToCheck.push(form.replace(/ʻ/g, "'"));
+        formsToCheck.push(form.replace(/ʻ/g, ""));
+        formsToCheck.push(form.replace(/'/g, "ʻ"));
 
         const dupeMatch = form.match(/^(.+)\1+$/);
         if (dupeMatch !== null) {
@@ -3885,14 +4208,24 @@
         if (wordIndex[form2] === undefined) wordIndex[form2] = {};
         if (wordIndex[form2][group] === undefined) wordIndex[form2][group] = [word];
       }
-      if (word.match(/'/)) {
-        const form = word.replace(/'/g,"");
+      if (word.match(/['ʻ]/)) {
+        const form = word.replace(/['ʻ]/g,"");
         if (wordIndex[form] === undefined) wordIndex[form] = {};
         if (wordIndex[form][group] === undefined) wordIndex[form][group] = [word];
         if (word.match(/ /)) {
           const form2 = form.replace(/ /g,"");
           if (wordIndex[form2] === undefined) wordIndex[form2] = {};
           if (wordIndex[form2][group] === undefined) wordIndex[form2][group] = [word];
+        }
+        if (word.match(/ʻ/)) {
+          const form2 = form.replace(/ʻ/g,"'");
+          if (wordIndex[form2] === undefined) wordIndex[form2] = {};
+          if (wordIndex[form2][group] === undefined) wordIndex[form2][group] = [word];
+          if (nfd !== word) {
+            const form2 = nfd.replace(/[\u0300-\u036f]/g, "").replace(/ʻ/g,"");
+            if (wordIndex[form2] === undefined) wordIndex[form2] = {};
+            if (wordIndex[form2][group] === undefined) wordIndex[form2][group] = [word];
+          }
         }
       }
       if (word.match(/[.?!]/)) {
@@ -3982,6 +4315,11 @@
     }
 
     backtrackIndex = null;
+    window.addEventListener("paste", (e) => {
+      if (e.target.tagName !== "INPUT") {
+        mainInput.focus();
+      }
+    });
     window.addEventListener("keydown", (e) => {
       if (e.metaKey || e.ctrlKey) {
         if (e.code === "Slash") {
@@ -4014,6 +4352,24 @@
           sendWord();
           // playAudio("type3");
           return;
+        }
+        if (e.key.startsWith("Arrow") && selectedGroup && currentGroupOrder) {
+          let index = currentGroupOrder.indexOf(selectedGroup);
+          if (index === -1) {}
+          else if (e.key === "ArrowLeft") {
+            index --;
+            if (index < 0) index = currentGroupOrder.length-1;
+            selectedGroup = currentGroupOrder[index];
+            updateStats();
+            return;
+          }
+          else if (e.key === "ArrowRight") {
+            index ++;
+            if (index >= currentGroupOrder.length) index = 0;
+            selectedGroup = currentGroupOrder[index];
+            updateStats();
+            return;
+          }
         }
         if (e.key === "ArrowUp") {
           if (inspecting) {
@@ -4097,9 +4453,14 @@
       e.target.parentNode.parentNode.classList.remove("shown");
     }));
 
-    let keyIsDown = {};
-    let mouseIsDown = false;
+    keyIsDown = {};
+    mouseIsDown = false;
     window.addEventListener("keydown", (e) => {
+
+      if (e.key === "Alt") {
+        keyIsDown[e.key] = Date.now();
+        SPA.main.classList.add("keydown-alt");
+      }
 
       if (currentMenu) {
         if (e.key === "Escape") closeMenu();
@@ -4121,7 +4482,7 @@
       else if (selectedGroup && (e.key === "Escape" || e.key === "Backspace")) {
         selectedGroup = null;
         updateStats();
-        panel4.scrollTop = 0;
+        panel4.scrollTop = panel4Scroll;
         if (e.key === "Escape") playAudio("type" + randRange(1,3));
         mainInput.focus();
         return;
@@ -4142,7 +4503,15 @@
       // console.log(e);
     });
     window.addEventListener("keyup", (e) => {
-      if (e.metaKey || e.ctrlKey) return;
+      // if (e.key === "Control" || e.key === "Meta")
+      if (e.metaKey || e.ctrlKey) {
+        // keyIsDown["meta"] = false;
+        return;
+      }
+      if (e.key === "Alt" || (keyIsDown["Alt"] && !e.altKey)) {
+        keyIsDown[e.key] = false;
+        SPA.main.classList.remove("keydown-alt");
+      }
       if (e.key.length !== 1 && e.key !== "Backspace") return;
 
       if (!R74n.state.mobile && Date.now() - keyIsDown[e.key] > 500) {
@@ -4221,20 +4590,27 @@
       mouseIsDown = false;
     })
 
+    
+    saveData = R74n.get("Wordslop");
 
-    saveData = null;
-    initGame();
-
-    R74n.DB("Wordslop", (_db) => {
-      db = _db;
-
-      db.read(data => {
-        loadState(data);
-      });
-
+    if (saveData) {
+      loadFileData(JSON.parse(saveData));
+    }
+    else {
       saveData = null;
       initGame();
-    })
+
+      R74n.DB("Wordslop", (_db) => {
+        db = _db;
+
+        db.read(data => {
+          loadState(data);
+        });
+
+        saveData = null;
+        initGame();
+      })
+    }
   }
 </script>
 

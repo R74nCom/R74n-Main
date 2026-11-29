@@ -381,7 +381,7 @@ if (!R74n.state.file || R74n.state.main) {
 				a.addEventListener("click", e => {
 					if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 					e.preventDefault();
-					R74n.dialogFile(a.href);
+					R74n.dialogFile(a.href, a.getAttribute("title") || undefined);
 				});
 				return;
 			}

@@ -1,5 +1,6 @@
 Miscellaneous things that aren't in other changelogs.
 
+2026-11-28 - Created Wordslop changelog file
 2026-11-25 - Created a separate feedback form for Wordslop features
 2026-11-12 - Fixed: Contact form broke
 2026-11-11 - Slash key (/) focuses Rue on the homepage
@@ -285,12 +286,13 @@ Miscellaneous things that aren't in other changelogs.
 2025-01-16 - Updated Copy Paste Dump season on main page
 
 See also:
-[Copy Paste Dump] https://c.r74n.com/ + https://c.r74n.com/news-archive
-[Explore with Rue] https://r74n.com/rue/changelog
-[Hello in Every Way] https://r74n.com/hello/changelog
-[Infinite Chef] https://r74n.com/cook/changelog.txt
-[Mix-Up!] https://r74n.com/mix/changelog
-[News Flash Archive] https://r74n.com/news-flash/
-[PixelFlags] https://r74n.com/pixelflags/changelog
 [R74n Newsletter] https://news.r74n.com/archive
-[Sandboxels] https://sandboxels.r74n.com/changelog
+[News Flash Archive] https://r74n.com/news-flash/
+[Sandboxels] https://neal.fun/changelog
+[Wordslop] https://r74n.com/mini/wordslop-changelog.txt
+[Infinite Chef] https://r74n.com/cook/changelog.txt
+[Explore with Rue] https://r74n.com/rue/changelog
+[Copy Paste Dump] https://c.r74n.com/ + https://c.r74n.com/news-archive
+[PixelFlags] https://r74n.com/pixelflags/changelog
+[Mix-Up!] https://r74n.com/mix/changelog
+[Hello in Every Way] https://r74n.com/hello/changelog

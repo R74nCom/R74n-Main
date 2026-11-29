@@ -2,16 +2,22 @@
 - save merging: play on the go without your save, and merge your words in later! find it in settings
 - new changelog
 - new feedback form for feature requests and bug reports
+- new groups: ||apples||
 - saves are more stable
 - "copy save data" button in settings
 - indicators for themes and blurbs in word list
 - hiding sloppy in settings also disables selfies
 - left/right arrow keys cycle selected groups
 - click-and-drag to inspect words quickly
+- enjoy clicky sounds when dragging on the progress list
+- hawaiian-origin words properly use ʻokina character (and improved recognition)
 - alt-click unrecognized words to delete them
 - '||moon phases||' are included in '||space||'
 - settings are accessible before playing
+- pasting focuses on the input box
+- input box no longer focused on load to allow page navigation controls
 - fix: older messages deleted on refresh
+- fix: search terms with spaces don't match group names
 - other bug fixes and polish
 
 [20 Oct 2026]
