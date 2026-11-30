@@ -812,6 +812,7 @@ unless
 unlike
 any
 anyway
+anyhow / anyhoo
 are
 around
 as
@@ -930,7 +931,7 @@ aren't / ain't
 i'm
 i'll
 i've
-'em / em
+'em / em / ey
 i'd
 d'ya
 bouta
@@ -988,6 +989,10 @@ we'd
 we'll
 we're
 that're
+that'll
+this'll
+that'd
+this'd
 there're
 these've
 yes'm / yessum
@@ -1618,7 +1623,7 @@ insta-
 afternoon
 evening / vespertine
 century
-dawn
+dawn / daybreak
 day / daytime / daily / diurnal / daylight
 decade
 dusk
@@ -1666,6 +1671,8 @@ minute / minutely
 month / monthly "**month** has no rhymes in english"
 morning
 nanosecond
+microsecond
+picosecond
 night / nighttime / nocturnal
 noon / midday
 past
@@ -1696,6 +1703,7 @@ antique / vintage
 [days]
 sunday | monday | tuesday | wednesday | thursday | friday | saturday
 weekend | weekday | yesterday | today | tomorrow / morrow | overmorrow | ereyesterday
+holiday / day off | workday | snow day | school day | trash day
 
 [holidays]
 = events
@@ -1888,6 +1896,8 @@ ring / rang / rung
 atone
 prompt
 caffeinate
+amend
+flinch
 groove
 rave
 phase
@@ -7161,6 +7171,7 @@ chaff
 coal
 shell / seashell "my old friend sold these by the seashore.. what was her name?"
 silt
+loam
 den
 sediment
 deoxyribonucleic acid / dna
@@ -9518,7 +9529,7 @@ sandwich
 blt
 sub / hoagie / hero
 seaweed / gim / nori / wakame
-shawarma / shwarma
+shawarma
 sisig
 smetana
 snack / treat / morsel
@@ -10343,6 +10354,7 @@ alani
 alcohol / ethanol / booze "drink responsibly! (if you're allowed)"
 calypso
 shiner
+oolong
 milo
 limoncello
 budweiser
@@ -10743,7 +10755,7 @@ music / song
 news
 article / piece
 podcast / pod
-poem / poetry
+poem / poetry / poetic
 haiku
 limerick
 elegy
@@ -10789,6 +10801,7 @@ ambient
 dub
 goregrind
 experimental
+sonata
 ballad
 montagem
 2-step / two-step
@@ -11426,6 +11439,8 @@ kendo
 kin-ball
 dressage
 pilates
+paragliding
+powerlifting
 goalball
 hexathlon
 log rolling
@@ -12521,6 +12536,7 @@ awning / overhang
 floorboard
 door / doorframe / doorway "does he know about the D-O-R-E.."
 bidet
+threshold
 garbage disposal / garburator / fwd
 counter / countertop
 doorbell
@@ -13924,6 +13940,7 @@ arbalest / arblast
 axe / ax
 flare
 ak-12
+chakram / throwing disc
 ak-74 / ak-74m
 garrote / garrotte / garotte
 plumbata / plumbatae / martiobarbuli
@@ -14165,6 +14182,7 @@ adenoid
 acl
 acnestis
 radula
+blemish
 node
 retroperitoneum
 mediastinum
@@ -14594,7 +14612,7 @@ callus / callous
 vena cava
 tooth / teeth / smile / dental "yours are just as strong as a **shark**'s!"
 torso
-trachea
+trachea / windpipe
 tracheole
 triceps
 triquetrum
@@ -15446,6 +15464,8 @@ avogadro
 zenzizenzizenzic "this word has the most Z's in the english lexicon!"
 heptation
 octation
+threshold
+contrapositive
 mixed
 discount
 tautology
@@ -15833,6 +15853,14 @@ tumbler
 myr
 voxel
 arcminute
+milligram
+megabyte
+kilobyte
+gigabyte
+terabyte
+petabyte
+exabyte
+zettabyte
 arcsecond
 foot-candle
 hundredweight / cwt / quintal
@@ -15923,6 +15951,8 @@ century
 millennium
 millisecond
 nanosecond
+microsecond
+picosecond
 teaspoon
 tablespoon
 cup
@@ -16010,7 +16040,7 @@ muon
 neutrino
 neutron
 nucleus
-photon
+photon / luxon
 antimatter
 matter
 positron
@@ -16037,6 +16067,9 @@ acer
 sonos
 activision / blizzard
 morningstar
+newgrounds
+venmo
+grindr
 leapfrog
 acura
 adidas
@@ -17376,7 +17409,7 @@ zrmanja
 [government]
 = governmental / national / governence
 alliance / union / treaty
-anarchy / anarchist
+anarchy / anarchism / anarchist
 aristocracy / aristocrat / aristocratic
 authoritarianism / authoritarian
 border
@@ -17486,10 +17519,11 @@ district
 cabinet
 administration / presidency
 citizenship / citizen
+amendment
 sovereignty / sovereign
 backbencher
 left wing / leftist / leftism
-legislature / body
+legislature / legislative / body
 libertarian / libertarianism
 military / army / navy / forces
 monarchy / monarch
@@ -17522,6 +17556,7 @@ defendant
 plaintiff
 prosecutor
 marxism / marxist / marx
+leninism / leninist / lenin
 bolshevism / bolshevik
 utopia / utopian
 federation / federal
@@ -19711,6 +19746,7 @@ edna / ednah
 edward / ed / edd / eddie / eddy / eduardo / ned
 edwin
 eleanor / ellie / elly / el / ella / elle / nora / norah / nelly / nellie
+elliot / eliot
 eliana
 elijah / eli
 elizabeth / lizabeth / eliza / lisa / liz / lizz / lisha / elisa / elise / elis / ellis
@@ -19992,7 +20028,7 @@ sebastian / seb
 selina / selena / celina / celine
 shannon
 sharon
-shawn / sean / shaun
+shawn / sean / shaun / shane
 shelby
 sheldon
 shirley
@@ -21360,6 +21396,14 @@ thetis
 cronus / kronos / saturn
 buri
 sin / suen / nanna
+chronos / chronus
+sekhmet
+izanagi
+izanami
+amun
+sobek / soobk / suchus
+caelus / coelus
+leshy
 ganga
 babi
 durga
@@ -21913,6 +21957,7 @@ nyquil
 euthanasia
 emetic
 suppository
+vicodin
 dayquil
 dimenhydrinate / dramamine
 benadryl
@@ -22541,6 +22586,7 @@ invalid
 bug "did you find one? report it!"
 bad / evil / sinister / terrible / horrible / wicked / worse / worst / vile / cruel / cruelty
 battle
+flaw / imperfection / blemish
 bigot / racist / homophobe / transphobe / sexist / misogynist / misandrist / xenophobe / ableist / ageist / classist / lesphobe / lesbophobe / biphobe / fatphobe / psychophobe
 bigotry / racism / homophobia / transphobia / sexism / misogyny / misandry / misogynoir / xenophobia / ableism / ageism / classism / lesphobia / lesbophobia / biphobia / fatphobia / sanism / saneism / mentalism / psychophobia
 blackjack
@@ -22759,7 +22805,7 @@ excellent
 fame / famous
 fan / supporter
 fate / destiny
-favorite / favourite
+favorite
 fortune / luck / lucky / fortunate
 freedom / free / liberty / liberation / luxury
 fun
@@ -23511,7 +23557,7 @@ e "the most common letter in English"
 s "more English words begin with this letter than any other"
 f "respects paid"
 á|å|ä|à|ã|æ / ash|ç|é|ë|è|ï|ñ / enye|ó|ö|õ|ø|ü|œ|ú|í|â|ā|ē|ī|ō|ū|ê|ô|ò|ù|û|ń|ǎ|ă|ą|ć
-î|ý|č|ę|ž|ł|ė|š|ň|ż|ő|ğ|ű|ļ|ź|ŵ|ť|į|ś|ş|ů|ÿ|ċ|ě|ț|ľ|ď|ħ|ġ
+î|ý|č|ę|ž|ł|ė|š|ň|ż|ő|ğ|ű|ļ|ź|ŵ|ť|į|ś|ş|ů|ÿ|ċ|ě|ț|ľ|ď|ħ|ġ|ẽ
 eszett / ß
 thorn / þorn / Þ / th
 eth / edh / Ð
@@ -23817,6 +23863,7 @@ uno
 wavelength
 
 [video games]
+= gaming
 60 seconds
 a dance of fire and ice / adofai
 a hat in time / ahit
@@ -23928,7 +23975,7 @@ bayonetta
 beatmania
 bejeweled
 bendy / ink machine / batim
-binding of isaac / isaac
+binding of isaac / isaac / tboi
 bioshock "would you kindly.."
 block tales
 bloons / btd / btd6
@@ -24024,7 +24071,14 @@ lethal company
 littlebigplanet
 lobotomy corporation / lobotomy corp / lobcorp
 madden
-mario / warioware / luigi / wario / waluigi / bowser "it's-a-me!"
+mario / warioware / luigi / wario / waluigi / bowser / yoshi "it's-a-me!"
+myst
+peggle
+rayman
+factorio
+puyo puyo / puyo pop
+vvvvvv "microwaves be like"
+galaga
 marvel rivals
 mass effect
 medal of honor
@@ -24048,7 +24102,7 @@ papers, please / papers please
 payday
 perfect dark
 persona
-phasmophobia
+phasmophobia / phasmo
 pikmin "piiiikmiiiin"
 pizza tower
 plague inc.
@@ -24188,6 +24242,7 @@ arcane
 yu-gi-oh! / yu-gi-oh
 ateez
 the loud house
+scooby doo
 fundamental paper education / fpe
 tom and jerry
 one direction / 1d
@@ -24393,6 +24448,7 @@ dream of the red chamber
 the bible
 the torah
 the quran / the qur'an / the koran
+bhagavad gita / gita
 iliad
 pinocchio
 a christmas carol
@@ -24402,6 +24458,7 @@ gulliver's travels
 charlie and the chocolate factory
 matilda
 east of eden
+lolita
 fahrenheit 451
 faust
 frankenstein
@@ -24564,6 +24621,8 @@ clout
 cocacolastic
 graggle
 naur
+despacito
+wawario / wawaluigi
 dj khaled "life.. is wordslop"
 retep
 e
@@ -25395,6 +25454,8 @@ RageBait Simulator
 Handwriting Personality "i got **considerate**, what'd you get?"
 PixelFlags / guess the pixelflag
 R74moji "feel anything. be anyone."
+Unit Converter
+Copy Paste Dump
 word "if you like those, i have a game for you"
 progress "you are doing great!"
 unrecognized / recognized / not recognized "**^** was recognized"
@@ -25411,7 +25472,7 @@ easter egg "it can't be that easy.."
 mix-up / mixup / mix-up! "you like typing games?"
 halacae
 rue "so you've met the other R74n project that talks back to you"
-new / is new
+new / is new "now **that's** meta!"
 submit "you can submit your words in the **unrecognized** tab!"
 mute "but the sounds are so satisfying!"
 rescue
@@ -25454,6 +25515,10 @@ spotlight
 hello
 example "i gave two of these at the start"
 bat or rock "you can't have it both ways!"
++meta "hey, that's my line!"
+changelog "what else is new?"
+feedback "use the form or join our discord to suggest features!"
+merge
 
 `;
 
@@ -25515,6 +25580,13 @@ SPA.data.selfies = {
       url: "https://twitter.com/bachunawa",
       bg: "conic-gradient(from 45deg, #9f9cff, #f9c693)"
    },
+   c3: {
+      file: "sloppy-c3.gif",
+      name: "bwuh",
+      author: "shukichu",
+      url: "https://vgen.co/shukichu",
+      bg: "conic-gradient(from 45deg, #c3ffea, #deddf8)"
+   },
    o1: {
       file: "sloppy-o1.gif",
       name: "origin story",
@@ -25536,7 +25608,13 @@ SPA.data.selfies = {
       file: "sloppy-c2.png",
       name: "slopped out",
       author: "bachunawa",
-      url: "https://twitter.com/bachunawa",
+      url: "https://twitter.com/bachunawa"
+   },
+   c4: {
+      file: "sloppy-c4.gif",
+      name: "learning new words",
+      author: "shukichu",
+      url: "https://vgen.co/shukichu"
    },
    f6: {
       file: "sloppy-f6.png",
@@ -25554,7 +25632,7 @@ SPA.data.selfies = {
       file: "sloppy-f3.png",
       name: "quoth the sloppy",
       author: "CeruBeDrawing",
-      url: "https://x.com/CeruBeDrawing",
+      url: "https://x.com/CeruBeDrawing"
    },
    f8: {
       file: "sloppy-f8.png",
@@ -25574,11 +25652,12 @@ SPA.data.selfies = {
    },
 }
 
-function rescue(str, includeExisting) {
+function rescue(str, includeExisting, threshold=1) {
    let newWords = {"unknown":{}};
    let done = {};
    let popular = {};
    let prints = {};
+   let counts = {};
    const submissions = str.split('"\n"').toReversed()
    .filter(list => {
       list = list.split("\n");
@@ -25606,6 +25685,11 @@ function rescue(str, includeExisting) {
          done[word] = true;
       }
       if (includeExisting !== true && (SPA.data.wordIndex[word] || SPA.data.wordIndex[word.replace(/\s/g, "")])) group = "duplicate";
+      if (threshold !== 1) {
+         if (!counts[group]) counts[group] = {};
+         counts[group][word] = (counts[group][word]||0) + 1
+         if (counts[group][word] < threshold) return;
+      }
       if (!newWords[group]) newWords[group] = {};
       newWords[group][word] = true;
    });

@@ -166,6 +166,7 @@
     <section>
       <p>are u sure...?</p>
       <p>please make a backup, because the two saves will <strong>permanently</strong> become one.</p>
+      <p>ensure your <strong>current save</strong> is <strong>your main one</strong>, as some stats will not be transferred.</p>
       <p>this cannot be undone.</p>
     </section>
     <section>
@@ -934,6 +935,9 @@
     gap: 5px;
     padding-bottom: 10px;
     flex-grow: 1;
+  }
+  #selfies .selfie.changed {
+      background: var(--t-l-new);
   }
   #selfies .selfie > * {
     text-align: center;
@@ -1711,7 +1715,6 @@
       saveData.unrecognized[word] = newData.unrecognized[word];
     }
 
-    saveData = newData;
     initGame();
     statAdd("tries", tries+wordCount);
     statAdd("score", wordCount*5);
@@ -1825,14 +1828,16 @@
     let url = `https://docs.google.com/forms/d/e/1FAIpQLScd_L5yel09xzSzIQbvj1-4LSE3DxyChxhkWVpibTnHBbIkSA/viewform?usp=pp_url&entry.2104458136=%5Bword%5D:+%5Bsuggested+group%5D`;
     let words = Object.keys(saveData.unrecognized);
     if (index) words = words.slice(index);
-    words.sort();
+    if (words.length > 200) words = words.slice(0,200);
     words.forEach(word => {
       url += "%0A"+encodeURIComponent(word)+":+";
     })
     window.open(url, '_blank').focus();
-    saveData.lastSubmit = Object.keys(saveData.unrecognized).length;
-    narrate("submitted", "thanks for submitting your words! if added, you'll be given them on your next visit");
+    if (!index && !saveData.lastSubmit) saveData.lastSubmit = words.length;
+    if (index) saveData.lastSubmit = (index||saveData.lastSubmit||0)+words.length;
+    narrate("submitted", `thanks for submitting ${words.length} word${words.length === 1 ? "" : "s"}! if added, you'll be given ${words.length === 1 ? "it" : "them"} on your next visit`);
     updateStats();
+    saveState();
   }
   function isOfGroup(group, inGroup) {
     if (group === inGroup) return true;
@@ -2238,7 +2243,8 @@
       
       let selfie = SPA.data.selfies[id];
       let div = document.createElement("div");
-      div.className = "selfie";
+      div.classList.add("selfie");
+      if (saveData.changedSelfies && saveData.changedSelfies[id]) div.classList.add("changed");
 
       let img = document.createElement("img");
       img.src = "art/wordslop/"+selfie.file;
@@ -2259,10 +2265,16 @@
 
       menu.appendChild(div);
     }
-
+    
     menu.insertAdjacentHTML("beforeend", `<div class="selfie locked"><em>${hasAll ? "coming soon" : "locked"}</em></div>`)
     
     openMenu("selfies");
+    menu.scrollTop = 0;
+  
+    if (saveData.changedSelfies) {
+      delete saveData.changedSelfies;
+      saveState();
+    }
   }
   function checkSelfies() {
     if (!saveData.selfies) saveData.selfies = {};
@@ -2277,10 +2289,12 @@
     if (!toGive) return;
 
     let given = 0;
+    if (!saveData.changedSelfies) saveData.changedSelfies = {};
     console.log(toGive);
     for (const id in SPA.data.selfies) {
       if (saveData.selfies[id]) continue;
       saveData.selfies[id] = true;
+      saveData.changedSelfies[id] = true;
       given ++;
       if (given >= toGive) break;
     }
@@ -2605,8 +2619,9 @@
       // if (selectedGroup !== "unrecognized" && selectedGroup !== "rescued") items.sort();
       html += items.join("");
       if (selectedGroup === "unrecognized") {
-        html += `<span class="clickable meta" onclick="submitUnrecognized()">submit all &nbsp;❥</span>`;
-        if (saveData.lastSubmit && saveData.lastSubmit < Object.keys(saveData.unrecognized).length) html += `<span class="clickable meta" onclick="submitUnrecognized(${parseInt(saveData.lastSubmit)})"><span>submit after <strong>${escapeHTML(Object.keys(saveData.unrecognized)[saveData.lastSubmit - 1])}</strong> &nbsp;❥</span></span>`;
+        let length = Object.keys(saveData.unrecognized).length;
+        html += `<span class="clickable meta" onclick="submitUnrecognized()">submit ${length > 200 ? "first 200" : "all"} &nbsp;❥</span>`;
+        if (saveData.lastSubmit && saveData.lastSubmit < length) html += `<span class="clickable meta" onclick="submitUnrecognized(${parseInt(saveData.lastSubmit)})"><span>submit after <strong>${escapeHTML(Object.keys(saveData.unrecognized)[saveData.lastSubmit - 1])}</strong> &nbsp;❥</span></span>`;
         html += `<span class="clickable meta" onclick="resetUnrecognized()">clear all</span>`;
       }
       else {
@@ -2806,10 +2821,10 @@
       const group = span.getAttribute("data-group");
       const word = span.getAttribute("data-word");
       span.addEventListener("mouseover", (e) => {
-        if (mouseIsDown && lastHover !== span && Date.now() - lastHoverT > 20) {
+        if (mouseIsDown && lastHover !== span && Date.now() - lastHoverT > 30) {
           lastHover = span;
           lastHoverT = Date.now();
-          if (word !== null) inspectWord(word, group);
+          if (word !== null && !keyIsDown["Alt"]) inspectWord(word, group);
           playAudio("mouse1");
         }
       });
@@ -3425,10 +3440,10 @@
           formsToCheck.push(form.replace(/ing$/g, "e"));
           formsToCheck.push(form.replace(/ying$/g, "ie"));
           formsToCheck.push(form.replace(/y$/g, "ie"));
-          formsToCheck.push(form.replace(/ou/g, "u"));
-          formsToCheck.push(form.replace(/u/g, "ou"));
-          formsToCheck.push(form.replace(/ou/g, "o"));
-          formsToCheck.push(form.replace(/o/g, "ou"));
+          formsToCheck.push(form.replace(/ou[lr]/g, m => "u"+m.slice(-1)));
+          formsToCheck.push(form.replace(/u[lr]/g, m => "ou"+m.slice(-1)));
+          formsToCheck.push(form.replace(/ou[lr]/g, m => "o"+m.slice(-1)));
+          formsToCheck.push(form.replace(/o[lr]/g, m => "ou"+m.slice(-1)));
         }
         if (form.length >= 6) {
           if (form.endsWith("ing")) {
@@ -3501,7 +3516,6 @@
           formsToCheck.push(form + "ist");
           formsToCheck.push(form + "ism");
           formsToCheck.push(form + "istic");
-          formsToCheck.push(form.replace(/our/g, "or"));
           formsToCheck.push(form.replace(/ouse$/g, "ice"));
           formsToCheck.push(form.replace(/oose$/g, "eese"));
           formsToCheck.push(form.replace(/eese$/g, "oose"));

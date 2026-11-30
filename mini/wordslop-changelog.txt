@@ -1,3 +1,10 @@
+[29 Nov 2026]
+- newly unlocked selfies are highlighted
+- 2 new selfies by shukichu
+- fix: word submission link breaks with large amount of words
+- fix: save merging lowkey breaks sometimes
+- other bug fixes
+
 [28 Nov 2026]
 - save merging: play on the go without your save, and merge your words in later! find it in settings
 - new changelog
