@@ -4411,7 +4411,7 @@
     }
 
     backtrackIndex = null;
-    window.addEventListener("paste", (e) => {
+    if (!R74n.state.mobile) window.addEventListener("paste", (e) => {
       if (e.target.tagName !== "INPUT") {
         mainInput.focus();
       }
