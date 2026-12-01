@@ -7173,8 +7173,8 @@ prancer
 vixen
 comet
 cupid
-donner
-blitzen
+donner / dunder
+blitzen / blixem
 rudolph
 
 [natural objects]

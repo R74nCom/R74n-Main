@@ -1536,7 +1536,7 @@
       saveData.bling = bling;
       return;
     }
-    if (!SPA.data.bling[bling]) return;
+    if (!SPA.data.bling || !SPA.data.bling[bling]) return;
     saveData.bling = bling;
     panel2.querySelectorAll("div.sprite").forEach(s => {
       const blingimg = document.createElement("img");
@@ -3054,7 +3054,7 @@
       img.src = `art/wordslop/sloppy${saveData.dark ? "-blue" : ""}.gif`;
       img.classList.add("pixelart");
       sprite.appendChild(img);
-      if (saveData.bling !== null) {
+      if (saveData.bling !== null && SPA.data.bling) {
         let bling = saveData.bling || holidayBling;
         if (bling) {
           if (SPA.data.bling[bling]) bling = SPA.data.bling[bling];
