@@ -1,5 +1,7 @@
 Miscellaneous things that aren't in other changelogs.
 
+2026-12-01 - Santa hat for the homepage logo
+2026-11-30 - Added "More Stuff" button to ProtoCog
 2026-11-28 - Created Wordslop changelog file
 2026-11-25 - Created a separate feedback form for Wordslop features
 2026-11-12 - Fixed: Contact form broke

@@ -767,7 +767,7 @@ R74n.projects = [
 		url: "mini/wordslop",
 		image: "mini/spotlight-wordslop-face.png",
 		release: "2026-05-24",
-		update: "2026-09-27"
+		update: "2026-12-01"
 	},
 	{
 		name: "Human Tier List",

@@ -1,5 +1,6 @@
 SPA.data = {}
 SPA.data.news = [
+   "happy slopmas! like my hat?",
    "a changelog, a feedback form, save merging and more! pls give us ideas",
    "woah, wordslop has **settings** now",
    "hey, i'm **sloppy**, i have a face now i guess",
@@ -1107,6 +1108,7 @@ chill / chillax
 indeed
 abracadabra
 hella
+merry christmas / feliz navidad / joyeux noël / slopmas
 yessir
 oho
 bro / bruh / brah / bruv
@@ -1192,7 +1194,7 @@ gang / gng
 crikey
 y'know / yk
 rsvp
-hallelujah
+hallelujah / hallel
 xo / xoxo / xoxoxo
 huh / huhh / huhhh
 idc
@@ -1626,7 +1628,7 @@ century
 dawn / daybreak
 day / daytime / daily / diurnal / daylight
 decade
-dusk
+dusk / nightfall
 twilight / crepuscular
 before / ere / prior
 now
@@ -1706,11 +1708,11 @@ weekend | weekday | yesterday | today | tomorrow / morrow | overmorrow | ereyest
 holiday / day off | workday | snow day | school day | trash day
 
 [holidays]
-= events
+= events / occasions
 april fools'
 birthday / bday
 carnival
-christmas / xmas / yule / yuletide
+christmas / xmas / yule / yuletide / christmastide
 cinco de mayo
 columbus
 easter
@@ -1761,6 +1763,8 @@ martin luther king / mlk
 memorial
 mother's
 new year / new year's
+new year's eve
+christmas eve
 passover / pesach
 rosh hashanah
 unification
@@ -1791,7 +1795,7 @@ triduum
 [months]
 january | february | march | april | may | june | july | august | september | october | november | december
 
-[seasons] summer | winter | spring | autumn / fall
+[seasons] summer/summertime | winter/wintertime | spring/springtime | autumn / fall
 
 [moon phases]
 new
@@ -1891,8 +1895,14 @@ tingle
 relapse
 undulate
 fuss
+carol
+unwrap
+flay
 gawk
+reunion
 ring / rang / rung
+entomb
+deform
 atone
 prompt
 caffeinate
@@ -2502,7 +2512,7 @@ duplicate
 dwell
 dye
 earn
-eat / ate / eaten
+eat / ate / eaten / feast
 echolocate
 edge
 edify
@@ -4760,6 +4770,7 @@ akita
 arctic fox
 terri-poo
 azawakh
+pomsky
 schnauzer
 goldendoodle
 cur
@@ -6969,6 +6980,7 @@ xiphactinus
 
 [mythical creatures]
 = creatures / fantasy creatures / fictional creatures / beings / legendary creatures / mythological creatures
+& santa's reindeer
 angel
 archangel
 aqrabuamelu
@@ -7091,7 +7103,7 @@ giant / giantess
 gnome
 goblin
 kaiju / godzilla
-golem
+golem / frosty
 gorgon / medusa
 gremlin
 griffin / griffon / gryphon
@@ -7129,7 +7141,7 @@ phoenix
 pixie
 pontianak
 qu
-santa / santa claus / mr. claus / father christmas / saint nicholas / saint nick
+santa / santa claus / mr. claus / father christmas / saint nicholas / saint nick / kris kringle / chris kringle : @santa
 sasquatch / bigfoot
 slenderman
 satyr
@@ -7153,6 +7165,17 @@ yeti / abominable snowman
 yowie
 zombie / walker / undead
 doppelgänger
+
+[santa's reindeer]
+dasher
+dancer
+prancer
+vixen
+comet
+cupid
+donner
+blitzen
+rudolph
 
 [natural objects]
 & stones
@@ -7209,7 +7232,7 @@ sap
 seaweed
 slime / goo / ooze / goop / slimy
 snow / snowflake / snowball
-stick / twig / branch "one of the many things that can break bones"
+stick / twig / branch / bough "one of the many things that can break bones"
 blossom / bloom
 bud
 petal
@@ -9225,7 +9248,7 @@ brisket
 canadian bacon
 ribeye
 t-bone
-burger / hamburger / cheeseburger / chezburger / patty
+burger / hamburger / cheeseburger / chezburger / patty / krabby patty
 calamari
 cervelat
 chicken / poultry
@@ -9439,6 +9462,7 @@ taki
 dough
 dumpling
 pierogi
+gnudi
 shumai / siu mai
 tangyuan
 maultasche
@@ -9454,6 +9478,7 @@ fries "put the words in the bag lil bro"
 frito
 frittata
 fritter
+latke
 froyo / frozen yogurt
 garam masala
 tikka masala / masala
@@ -9470,7 +9495,6 @@ hashbrown
 feijoada
 agar / agar-agar
 hotpot
-xanthan
 hummus
 tahini
 tartar
@@ -9485,14 +9509,15 @@ lo mein
 lumpiang
 lunch
 mandu
-meal / cuisine / dish / ration / delicacy / viand
+meal / cuisine / dish / ration / delicacy / viand / feast
 meatloaf
 millet
 mirin
 mulligatawny
 nacho
 nasi goreng
-noodle
+noodle / fideo
+soba
 oatmeal
 oats
 oka iʻa / oka / ʻota ʻika
@@ -9500,6 +9525,8 @@ omelette / omelet
 omurice
 onigiri "these donuts are great!"
 nigiri
+inarizushi / inari
+makizushi / maki
 onion ring
 pad thai
 paella
@@ -9527,7 +9554,7 @@ salad
 samosa
 sandwich
 blt
-sub / hoagie / hero
+sub / hoagie / hero / footlong
 seaweed / gim / nori / wakame
 shawarma
 sisig
@@ -9628,10 +9655,12 @@ cookie
 cracker
 croissant
 cupcake
+bundt
 danish
 empanada
 entremet
 gingerbread
+gingerbread person / gingerbread man / gingerbread woman
 goldfish
 lahmacun / lahmajun / lahmajo
 lavash
@@ -9675,7 +9704,6 @@ cinnamon roll / cinnabon
 concha
 cornbread
 crumpet
-foccacia
 galette
 kouign-amann
 ladylock
@@ -9816,6 +9844,7 @@ nun's farts
 pain aux raisins / pain russe / escargot
 pain suisse
 pancake / flapjack
+plättar
 pannukakku
 poloo
 schneeball
@@ -9836,6 +9865,7 @@ dinner roll / roll
 bread / bun / loaf / bap
 doughnut / donut
 munchkin / timbit / doughnut hole / donut holes
+sufganiyot
 tortilla / pita / roti / laffa / flatbread
 pupusa
 
@@ -9851,19 +9881,22 @@ dalgona / ppopgi
 dango
 dondurma
 smarties
+mustacciuoli / mustaccioli / mostaccioli
 sweet tart
 bomb pop
+kinder
 cow tale
 butterfinger "avoid laying fingers"
 cuajada
 dippin' dots
 douhua / doufuhua
 dubai chocolate
-gum / bubblegum "selling chewing gum is illegal in Singapore"
+gum / bubblegum / hubba bubba "selling chewing gum is illegal in Singapore"
 gumball
 gumdrop
 3 musketeers / musketeers
 gummy
+mint / breathmint / mentos
 feastables
 fruit by the foot / fruit roll-up "i replaced your words with ^"
 nutter butter / nutter
@@ -10048,7 +10081,7 @@ yatsuhashi
 [pasta shapes]
 = pastas
 acini di pepe
-anelli / anellini
+anelli / anellini / spaghettio
 angel hair / capellini
 bigoli
 bucatini
@@ -10070,7 +10103,7 @@ linguine / linguini
 gemelli
 gnocchi / gnocchetti
 lasagna / lasagne
-macaroni
+macaroni / maccheroni
 mafaldine / reginette / mafalde
 manicotti / cannelloni
 orecchiette
@@ -10082,7 +10115,9 @@ radiatori
 ravioli
 rigatoni / rigatoncini
 rotelle / ruote / wheels
-spaghetti / spaghettini / spaghettoni
+spaghetti / spaghettini / spaghettoni / spaghetto
+castellane
+shellbow / lumache
 stelline
 tagliatelle / tagliolini
 trofie
@@ -10326,7 +10361,7 @@ thousand island
 caesar
 marmalade
 mayochup
-mayonnaise / mayo
+mayonnaise / mayo / kewpie
 miracle whip
 mustard
 dijon
@@ -10356,6 +10391,9 @@ calypso
 shiner
 oolong
 milo
+frosty
+wassail
+chocolate milk / choccy milk / nesquik
 limoncello
 budweiser
 bacardi
@@ -10537,7 +10575,7 @@ ting
 tonic
 v "hey what're u drinking? **v**."
 vermouth
-vodka
+vodka / smirnoff
 water / h2o
 whiskey / whisky
 wine
@@ -10791,6 +10829,9 @@ prequel
 sequel
 intro
 outro / conclusion
+taskbar
+emulator
+soundboard
 
 [music genres]
 = musics / music styles
@@ -10806,6 +10847,7 @@ ballad
 montagem
 2-step / two-step
 juke / footwork
+holiday / christmas / carol
 flashcore
 glitch / glitch hop
 losercore
@@ -11685,6 +11727,8 @@ biplane
 catamaran
 blimp / airship
 maserati
+buick
+abadal
 maybach
 caravel
 carrack
@@ -12105,7 +12149,7 @@ pan
 panduri
 pennywhistle
 percussion
-piano
+piano / pianoforte
 pianola
 piccolo
 pipa / pʻi-pʻa
@@ -12694,7 +12738,6 @@ bionicle
 blåhaj "cool people have this **plush**"
 hobbyhorse
 potato head
-joystick
 console
 xbox "it's my turn on the ^"
 kinect
@@ -12708,7 +12751,7 @@ boomerang
 bop it "twist it!"
 card / tcg / ccg / lcg
 sparkler
-dreidel
+dreidel / dreidle / dreidl
 fidget cube
 hot wheels / toy car / car
 simon
@@ -12941,7 +12984,7 @@ hanger
 stethoscope
 match / matchstick
 landline
-laptop / macbook / chromebook
+laptop / macbook / chromebook / thinkpad
 hose
 selfie stick
 kindle / e-reader
@@ -13086,6 +13129,10 @@ quilt
 easel
 jack o'lantern
 bric-à-brac
+stocking
+christmas tree
+gingerbread
+crèche / nativity scene
 tchotchke
 dreamcatcher
 streamer
@@ -13132,7 +13179,8 @@ candelabrum / candelabra / menorah
 decal / decalcomania
 diorama
 doily / doiley / doilie / doyly / doyley
-garland
+garland / tinsel
+popcorn string
 ikebana
 kissing ball
 lithograph
@@ -13155,7 +13203,7 @@ artifact / artefact / relic
 & logic gates
 bios / uefi / basic input output system / firmware
 case / chassis / tower
-controller
+controller / gamepad
 plug
 cpu / processor
 disk drive / disc drive / cd drive / dvd drive
@@ -13163,6 +13211,7 @@ ethernet
 expansion card
 adapter / dongle
 fan / cooling
+joystick
 microchip / chip / ic / integrated circuit
 antenna / antennae
 mmu / pmmu
@@ -13189,8 +13238,8 @@ key
 keyboard
 pcb / circuit board
 microphone / mic
-monitor / screen / desktop / display
-motherboard
+monitor / screen / desktop / display / vdu / visuals
+motherboard / mainboard
 mouse / trackpad / touchpad / trackball / pointer / cursor
 peripheral
 register
@@ -13201,6 +13250,7 @@ power supply / psu / battery
 printer / xerox
 fax
 ram / memory
+dimm
 scanner
 software
 sound card
@@ -13210,7 +13260,7 @@ touchscreen
 usb / usbc "type **C** for fast charging"
 video graphics array / vga
 vrm
-webcam / camera / cam
+webcam / facecam / camera / cam
 led / rgb
 dvi
 circuit
@@ -13222,6 +13272,34 @@ diode
 relay
 buffer
 buzzer
+sensor
+pen tablet / drawing tablet
+mosfet
+daughterboard
+aio
+displayport
+npu / ai accelerator
+multiplexer
+anode
+cathode
+transmitter
+lcd
+oled
+sata
+vram
+emulator
+chipset
+accumulator
+agp
+atx
+printwheel / daisywheel
+microprocessor
+sdram / sgram
+simm
+band-pass
+barebone
+busbar
+amoled
 
 [logic gates]
 not / inverter
@@ -13250,7 +13328,7 @@ dvd-r
 hd dvd
 8-track
 minidisc
-floppy / fdd
+floppy / diskette / fdd
 zip
 punch card / punch tape
 flash drive / thumbdrive / pendrive
@@ -13531,6 +13609,8 @@ wall / stonewall
 booth
 cistern
 pitch
+firewall
+snowman
 catacomb
 capitol
 tetrapod
@@ -13577,7 +13657,7 @@ embassy
 b&&b / bnb / bed n' breakfast
 bunk
 altar
-trough
+trough / manger
 yurt
 classroom
 floor / story / level
@@ -14182,6 +14262,7 @@ adenoid
 acl
 acnestis
 radula
+orifice
 blemish
 node
 retroperitoneum
@@ -14695,7 +14776,7 @@ aurora / borealis / northern lights "at this time of year? at this time of day?"
 avalanche
 blizzard
 clouds / cloudy / cloudiness "a **cloud** weighs over a million tons"
-cold / cool / frigid / chilly
+cold / cool / frigid / chilly / nippy
 cyclone / vortex
 pogonip
 dew
@@ -14744,7 +14825,7 @@ shower
 sleet
 slush / slushy
 smog
-snow / snowy / snowstorm
+snow / snowy / snowstorm / snowfall / snowbound / wintry
 snownado
 squall
 storm / stormy
@@ -14773,7 +14854,7 @@ tsunami
 warm / warmth
 waterspout
 wildfire / smoke / smoky / blaze
-wind / windy / windstorm / gust / breeze / breezy
+wind / windy / windstorm / gust / breeze / breezy / blustery
 
 [clouds]
 fog / foggy
@@ -14844,6 +14925,7 @@ kame / knob
 bluff
 cape
 drift
+notch
 till
 mound / knoll
 iceberg
@@ -16059,22 +16141,18 @@ isobar
 a&&w
 a24
 aaa / triple a
+abadal
 abc
-capitol one
 abcya
 abercrombie
+accenture
 acer
-sonos
 activision / blizzard
-morningstar
-newgrounds
-venmo
-grindr
-leapfrog
 acura
 adidas
 adobe
 aeroflot
+aetna
 agricole
 airbnb
 airbus
@@ -16082,6 +16160,7 @@ albertsons
 aldi
 alfa romeo
 alibaba
+alienware
 aliexpress
 allianz
 amazon
@@ -16091,21 +16170,27 @@ american airlines
 american eagle
 american express / amex
 amtrak
+ana
 ancestry
 anheuser-busch / busch
 aniplex
 anthropic / claude
+aol
 apple "former apple CEO Steve Jobs would only eat apples and carrots for weeks at a time"
 applebee's
 aquafina
 arby's "they have the meats"
+arco
 arconic
 arduino
 arm
 arm && hammer
+artstation
 arxiv
 asda
 asics
+asml
+asrock
 astrazeneca
 asus
 at&t / att / atnt
@@ -16118,6 +16203,7 @@ audio-technica
 auntie anne's
 autodesk
 autozone
+avis
 avtovaz / vaz
 axa
 axios
@@ -16126,6 +16212,7 @@ b&h / bhp
 bacardi
 backbone
 badcock
+baidu
 balenciaga
 bank of america / bofa
 barnes & noble
@@ -16169,6 +16256,7 @@ buc-ee's
 budweiser
 buffalo wild wings / bww
 bugatti
+buick
 burger king / bk
 burlington
 butterball
@@ -16180,14 +16268,18 @@ calvin klein
 campbell's / campbell's soup
 canon
 canonical / ubuntu
+capitol one
 captain d's
 carhartt
 carlyle group
 carnegie steel
 carnival
+carrefour
 cartoon network
 carvana
+cashapp
 casio
+cbc
 cbs
 cd projekt red
 chanel
@@ -16201,10 +16293,14 @@ chipotle
 chiquita
 chrysler
 chuck e. cheese
+cibc
+cigna
 cisco
 citigroup
 claire's
+clio
 clorox
+cloudflare
 cnbc
 cnet
 cnn
@@ -16217,6 +16313,7 @@ commonwealth
 converse
 coors
 corsair
+corus
 costco
 cp all
 cracker barrel
@@ -16229,18 +16326,23 @@ culver's
 cvs
 dacia
 daewoo
+daikin
 dairy queen
 dave & buster's
+dbrand
+deepseek
 del monte
 dell
 denny's
 dhl
 dick's sporting goods / dick's
 dillard's
+dior
 discord "we have one! **discord.gg/R74n**"
 disney / buena vista
 dk
 dodge
+dolby
 dole
 dollar general
 dollar tree
@@ -16258,12 +16360,14 @@ duracell
 dyson
 ea / origin / maxis
 ebay
+ecosia
 elevance
 eli lilly
 enel
 energizer
 enron
 epic games / epic
+erewhon
 esa
 esab
 espn
@@ -16271,13 +16375,14 @@ espressif
 etsy
 expedia
 expo
-exxonmobil / mobil / exxon
+exxonmobil / mobil / exxon / esso
 family dollar
 fandango
 fandom / wikia / imdb
 febreze
 fedex
 ferrari
+ferrero
 fidelity
 fifa
 firehouse subs
@@ -16288,8 +16393,10 @@ flock "always watching.."
 forever 21
 fox
 framework
+frigidaire
 fritolay / lays
 fruit of the loom
+ftx
 fujifilm
 funimation
 funko
@@ -16303,16 +16410,24 @@ gerber
 gillette
 github
 gitlab
+givenchy
+gmc
+godaddy
 golden corral
 goldman sachs
 goodreads
+goodwill
 goodyear
 google / alphabet "wordslop gives you much to **google**"
+goya
 gregg's
+grindr
+grubhub
 gucci
 gulf
 h. h. gregg / hhgregg
 h&&m
+h&r
 häagen-dazs
 hallmark
 hanna-barbera
@@ -16332,6 +16447,7 @@ hewlett-packard / hp
 hilton
 hobby lobby
 holden
+hollister
 home depot
 homegoods
 hooters
@@ -16339,7 +16455,9 @@ hot topic
 hsbc
 htc
 huawei
+hubba bubba
 hulu
+hymax
 ibm
 icbc
 ifixit
@@ -16347,13 +16465,17 @@ ihop
 ikea
 illumination
 ilyushin
+imgur
 in-n-out burgers / in-and-out
 ingles
 ingles markets
+instacart
 instagram / ig "follow us on instagram @R74ndev!"
 intel
 intesa sanpaolo
 isro
+itch.io
+itv
 jack in the box
 jamba
 jaxa
@@ -16367,37 +16489,49 @@ johnson & johnson / j&j
 jollibee
 jpmorganchase / jpmorgan / chase
 kawasaki
+kdk
 kellogg / kellogg's / kellanova
 kenvue
+kewpie
+keychron
 kfc "**finger** lickin' good!"
 kia
+kijiji
+kinder
 kleenex
 kmart
 kodak
+kohl's
 konami
 kraft / heinz
 krispy kreme
 kroger
 krystal
+kumon
 l'oréal
 lamborghini / lambo
 landfall
 lazada
-lenovo
+leapfrog
+lenovo / thinkpad
+letterboxd
 levi's
 lg / lgtv
 liberty mutual "liberty liberty liberty"
 lidl
 lindt
 linkedin
+lionsgate
 lipton
 little caesars
+loblaws
 lockheed martin / lockheed
 logitech
 longhorn
 louis vuitton / lvmh
 lowe's
 lucky brand
+lufthansa
 lululemon
 lysol
 macy's
@@ -16408,6 +16542,7 @@ marshalls
 marvel / avengers
 maserati
 mastercard
+masterlock
 mattel
 maybach
 mazda
@@ -16418,6 +16553,7 @@ meizu
 men's wearhouse
 menards
 menchie's
+mentos
 mercedes-benz / mercedes
 meta / facebook
 metro-goldwyn-mayer / mgm
@@ -16433,10 +16569,13 @@ mixue
 mizuho
 mlb
 mls
+moderna
 mojang "FIX BEDROCK"
 molex
 mondelez
+monsanto
 morgan stanley
+morningstar
 motorola
 mozilla / firefox
 ms now / msnbc
@@ -16450,10 +16589,12 @@ nationwide
 nba
 nbc
 nesco
+nesquik
 nestlé
 netflix
 new balance
 new york times / nyt
+newgrounds
 nfl
 nhl
 niantic
@@ -16462,6 +16603,7 @@ nike
 nikon
 nintendo
 nissin
+nitrome
 nokia
 nordstrom
 nordvpn
@@ -16485,6 +16627,7 @@ oppo
 oracle
 outback
 palantir
+palmolive
 panasonic
 panda express
 panera
@@ -16494,6 +16637,7 @@ patreon
 paypal
 pbs
 peacock / paramount
+peloton
 pepsico / pepsi
 pet supermarket
 petco
@@ -16518,8 +16662,12 @@ progressive
 psbc
 publix
 puma
+purina
+pwhl
+qdoba
 qualcomm
 quiktrip
+quiznos
 quora
 qvc
 raising cane's
@@ -16535,8 +16683,11 @@ red lobster
 red robin
 reddit "share this on R/74n!"
 reebok
+regal
 reliance
+remington
 renault
+replit
 rio tinto
 rite aid
 ritter sport
@@ -16548,10 +16699,12 @@ roku
 rolex
 rolls-royce
 ross stores
+rovio
 rtx / raytheon
 ryanair
 safeway
 sainsbury's
+saint laurent / ysl
 sam's club
 samsung
 sandisk
@@ -16563,6 +16716,7 @@ scotch
 scottgames
 sears
 sega
+sensodyne
 sephora
 shake shack
 sharpie
@@ -16576,15 +16730,19 @@ skechers
 škoda
 skydance
 skype
+smirnoff
 snapchat
 sonic
+sonos
 sony
+soundcloud
 southwest airlines
 spacex
 spencer's
 spirit airlines / spirit
 spirit halloween
 spotify
+squarespace
 standard oil
 stanley
 staples
@@ -16602,14 +16760,18 @@ sukhoi
 sumitomo mitsui
 supercell
 supreme
+surfshark
+swarovski
 t-mobile
 taco bell
 taiwan semiconductor / tsmc
+taobao
 target
 tcl
 td bank / td
 teavana
 technicolor
+tefal
 telegram
 temu
 tencent / qq
@@ -16619,6 +16781,7 @@ texaco
 texas instruments / ti
 texas roadhouse
 the north face
+theranos "why would i deceive you?"
 ticketmaster
 tiktok / bytedance / capcut "follow us on tiktok @R74n.com!"
 timberland
@@ -16629,15 +16792,18 @@ toyota
 toys"r"us / toys r us
 trader joe's
 transifex / indifex
+trivago
 tubi
 tumblr
 tupperware
+tvo / TVOntario
 twitch
 twitter / x "follow us on **twitter** @R74nCom!"
 tyson
 u-haul
 ubisoft
 ubs
+uefa
 ugg
 ulta
 under armour
@@ -16654,6 +16820,7 @@ vanguard
 vans
 vauxhall
 velveeta
+venmo
 verizon
 versace
 viacom
@@ -16670,6 +16837,7 @@ walgreens
 walkers
 walmart
 warner bros / warner / warner brothers / discovery
+wawel
 waymo
 wells fargo
 wendy's
@@ -16678,19 +16846,21 @@ whatsapp
 white castle
 whole foods
 wikimedia / mediawiki / wikipedia
+windex
 wingstop
 winnebago
+wnba
 wrigley
 wwe
 wwf / world wildlife fund
 xerox
 xfinity
-xiaomi / poco
+xiaomi / redmi / poco
 xylem
 yahoo
 yamaha
 yandex
-youtube
+youtube / yt
 zamboni
 zaxby's
 zenith
@@ -17012,6 +17182,8 @@ mesopotamia
 tuscany
 cotswolds
 yucatán
+north pole
+south pole
 
 [specific waters]
 & oceans
@@ -20232,6 +20404,7 @@ haberdasher
 boilermaker
 acupuncturist
 deprogrammer
+caroler
 marionettist
 methodologist
 ball boy / ball girl / ball kid / ball crew
@@ -20928,7 +21101,11 @@ boyfriend / bf
 brother / bro / fraternal
 brother-in-law
 child / kid / children / adolescent / minor / offspring / childhood
-descendant / scion / progeny
+descendant / scion / progeny / lineage
+classmate
+teammate
+godbrother
+godsister
 heir / heiress
 male / boy / man / guy / dude / lad / bloke
 female / girl / woman / dudette / gal / girlie / girly / lady / lass / lassie / lassy / maiden / gurl
@@ -20937,7 +21114,7 @@ cousin
 foster
 neighbor
 toddler / tot
-dad / father / papa / pa / daddy / dada / paternal / baba / da / papi
+dad / father / papa / pa / daddy / dada / da / paternal / baba / papi / pappy
 daughter
 daughter-in-law
 enbyfriend
@@ -20945,27 +21122,31 @@ ex
 acquaintance / peer
 pregnant / pregnancy / preg
 father-in-law
-fiancé
+fiancé / suitor
 fiancée
+widow / widower
 godchild
 godson
 goddaughter
 bride
 groom
 soulmate
-ancestor
+ancestor / predecessor
 gruncle
 bachelor / bachelorette
 engaged / fianxé
 orphan
-firstborn / eldest
-friend / colleague / buddy / bud / bod / pal / chum / fren / amigo / homie / homeboy / homegirl / fella / fellow / platonic / friendship "send this to your **best friend**!"
+firstborn / eldest / oldest
+friend / colleague / companion / buddy / bud / bod / pal / chum / fren / amigo / homie / homeboy / homegirl / fella / fellow / chap / comrade / platonic / friendship "send this to your **best friend**!"
 girlfriend / gf
-grandchild / grandchildren / grandkid
+grandchild / grandchildren / grandkid / grandbaby
 granddaughter
-grandfather / grandpa / granddad / grandad / gramps / peepaw
+grandfather / grandpa / granddad / grandad / grandpapa / grandpappy / gramps / peepaw
 grandmother / grandma / granny / gran / grandmom / nana / nan / nanna / nona / nonna / meemaw / babushka
 grandparent / elder
+grandaunt
+granduncle / grunkle
+great
 grandson
 half-brother
 half-sibling
@@ -20973,15 +21154,22 @@ half-sister
 husband / hubby / husbando
 kin
 in-law
-mom / mother / mama / ma / mommy / momma / mum / mami / maternal
+mom / mother / mama / ma / mommy / momma / mumma / mum / mami / maternal
+confidant
+only child / singleton
 mother-in-law
 nephew
-nibling / pibling
+nibling
+pibling / auncle
 niece
 parent / birther
-partner / mate / datemate / theyfriend / joyfriend / darling / sweetheart / sweetie / courtship
+partner / mate / datemate / theyfriend / joyfriend / darling / sweetheart / sweetie / courtship / significant other / s.o.
 pet
 relationship
+roommate
+bridesmaid
+groomsman / usher
+flower girl
 quadruplet
 quintuplet
 septuplet
@@ -21007,13 +21195,16 @@ step-parent
 step-cousin
 godfather
 godmother
+godsibling
+frenemy
 godparent
 teenager / teen
 triplet
-tweenager / tween
+tweenager / tween / preteen
 twin
 uncle
-wife / wifey / waifu
+wife / wifey / waifu / housewife
+breadwinner
 middle child
 youngest
 bff
@@ -21056,7 +21247,7 @@ multiverse
 galaxy
 milky way
 andromeda
-sunset
+sunset / sundown
 solstice
 equinox
 eclipse
@@ -21725,12 +21916,15 @@ sucrose
 fructose
 brucine
 chloride
+polysaccharide
+xanthan
 cyanide
 hemoglobin
 ddt
 colloid
 aloin / barbaloin
 carnitine
+frankincense / olibanum
 choline
 chitin
 ether
@@ -21746,7 +21940,7 @@ petroleum jelly / vaseline
 ester
 hydrochlorofluorocarbon / hcfc
 chlorofluorocarbon / cfc
-cleaner / polish / pledge
+cleaner / polish / pledge / windex
 ethylene
 ethylbenzene
 alkali / alkaline
@@ -22577,6 +22771,7 @@ avarice
 vivisection
 awful
 ego
+deformation
 unfunny
 drawback / con
 bummer
@@ -22584,12 +22779,14 @@ worthless
 irresponsible
 invalid
 bug "did you find one? report it!"
-bad / evil / sinister / terrible / horrible / wicked / worse / worst / vile / cruel / cruelty
+bad / evil / sinister / terrible / horrible / wicked / worse / worst / vile / cruel / cruelty / wrongdoing / sickening
 battle
 flaw / imperfection / blemish
 bigot / racist / homophobe / transphobe / sexist / misogynist / misandrist / xenophobe / ableist / ageist / classist / lesphobe / lesbophobe / biphobe / fatphobe / psychophobe
 bigotry / racism / homophobia / transphobia / sexism / misogyny / misandry / misogynoir / xenophobia / ableism / ageism / classism / lesphobia / lesbophobia / biphobia / fatphobia / sanism / saneism / mentalism / psychophobia
 blackjack
+outage / blackout
+miscarriage / stillbirth / stillborn / abortion
 brainrot
 carnage
 casket / coffin
@@ -22618,6 +22815,7 @@ dictatorship / fascism
 dirty / filthy / filth / septic / grime / mess / messy / slob
 discomfort / uncomfortable
 disease / virus / plague / sickness / ailment / sick / illness / ill / infection / infected / germ / pathogen / pathogenic / unwell
+biohazard
 dishonest / dishonesty
 disrespect / disrespectful
 dread
@@ -22638,7 +22836,7 @@ famine
 fart / brap / flatulence
 fight / feud / scrimmage / skirmish / conflict / duel
 fool / idiot / bozo / doofus / numbskull / twat / dumbass / noob / newbie / newb / amateur / nitwit / buffoon / dummy / dumbahh / rookie / moron / cretin / chump / numbnuts / egghead / scallywag / airhead
-funeral / burial
+funeral / burial / entombment
 ghost / ghoul / specter / phantom / spirit / ghostly / ghast / apparition
 glitch / glitchy
 gluttony / glutton
@@ -22730,7 +22928,7 @@ thirst / parched
 trash / junk / garbage / debris / waste / scum / rubbish / dreck / dogwater
 twisted
 tyrant
-ugly / hideous / garish / tacky
+ugly / hideous / garish / tacky / crone
 uranium
 useless / pointless
 nosy / eavesdropping
@@ -22766,6 +22964,8 @@ opportunity
 purpose
 joyride
 reality
+togetherness
+tradition
 award / reward / prize / bonus
 privacy
 euthanasia
@@ -22777,6 +22977,9 @@ aether
 birth / nativity
 assistance / help / support
 bond
+charity / goodwill / donation
+giveaway
+party / festival
 resurrection / reanimation
 essence
 ichor
@@ -22895,7 +23098,7 @@ worship
 service
 touch / physical
 time
-gift / present
+gift / present / gift-giving
 affirmation / words / verbal / vocal
 
 [emotions]
@@ -23129,7 +23332,7 @@ solarian
 berrisexual
 aegosexual
 monosexual
-heterosexual / straight / hetero
+heterosexual / straight / hetero / het
 heteroromantic
 orchidsexual
 aroaceflux / aflux
@@ -23138,7 +23341,7 @@ fraysexual
 librafeminine / librafem / librawoman / libragirl / librafemme
 libramasculine / libramasc / libraman / libraboy
 libragender
-cisgender / cissexual
+cisgender / cissexual / cis
 catgender
 doggender / dogender / pupgender
 transbian
@@ -23393,6 +23596,7 @@ basophobia / basiphobia / falling
 podophobia
 musophobia / murophobia / suriphobia / mice / rats
 ornithophobia / birds
+kenophobia / emptiness / empty space / void
 
 [numbers]
 & funny numbers
@@ -23548,7 +23752,9 @@ forty-seven / 47
 = graphemes
 & letters
 & greek letters
+& cyrillic letters
 & arabic letters
+& hebrew letters
 & symbols
 
 [letters] q|w|r|t|y|u|i/ı/İ/ɪ|o|p|a|d|g|h/aitch/haitch|j|k|l|z/zed|x|c|v|n|m
@@ -23606,6 +23812,68 @@ digamma / wau / ϝ
 koppa / qoppa / ϙ / ϟ
 kai / ϗ
 
+[cyrillic letters]
+= russian letters
+a / а
+be / б
+ve / в
+ge / ghe / he / г / ґ
+de / д
+dje / ђ
+gje / ѓ
+ye / ie / е / є
+yo / jo / io / ё
+zhe / zha / zhu / ж
+ze / з
+zje / з́
+dze / ѕ / ӡ
+i / и
+dotted i / decimal i / і
+yi / ji / ї
+iota / ꙇ
+je / ј
+ka / qa / к / ҡ
+el / л
+lje / lle / љ
+em / м
+en / н
+nje / њ
+o / о
+pe / п
+er / р
+es / с
+sje / с́
+te / т
+tje / tshe / ћ
+kje / ќ
+u / у
+ef / fe / ф
+kha / khe / xe / х
+tse / ce / ц
+che / ч / ҽ
+dzhe / dže / џ
+sha / ša / ш
+shcha / shta / scha / щ
+hard sign / yer / ъ / ꙏ
+yeru / eru / yery / ery / ы
+soft sign / yeri / ь
+e / э
+yu / ju / ю
+ya / ja / ia / я
+schwa / ә
+ae / ӕ
+ghayn / ғ
+dhe / ҙ
+en-ge / ҥ
+oe / barred o / ө
+o-hook / ҩ
+the / ҫ
+ue / straight u / ү
+ha / shha / һ
+te tse / ҵ
+semisoft / ҍ
+palochka / ӏ
+
 [arabic letters]
 'alif / alif / ا
 ba' / ba / baa / ب
@@ -23632,6 +23900,34 @@ nun / ن
 waw / و
 ya' / ya / yaa / ي
 hamzah / hamza / ء
+
+[hebrew letters]
+& dreidel letters
+alef / aleph / א
+bet / beth / ב / בּ
+dalet / daleth / daledh / daled / ד / דּ
+vav / vau / vaw / waw / ו
+zayin / zain / zayn / zay / ז
+chet / cheth / het / heth / khet / kheth / ח
+tet / teth / ט
+yod / yodh / yud / י
+kaf / kaph / khaf / khaph / chaf / ך / כ / כּ
+lamed / lamedh / ל
+mem / ם / מ
+samek / samekh / samech / ס
+ayin / ain / ע
+pe / peh / fe / feh / ף / פ / פּ
+tsade / tsadi / sadi / sade / sadhe / ץ / צ
+qof / qoph / koph / ק
+resh / ר
+tav / ת / תּ
+
+[dreidel letters]
+= dreidle letters / dreidl letters
+nun / ן / נ
+gimel / ג / גּ
+he / hei / heh / ה
+shin / sin / שׂ / שׁ
 
 [symbols]
 = punctuation / special characters
@@ -24451,7 +24747,7 @@ the quran / the qur'an / the koran
 bhagavad gita / gita
 iliad
 pinocchio
-a christmas carol
+a christmas carol / scrooge
 oliver twist
 ulysses
 gulliver's travels
@@ -25519,6 +25815,7 @@ bat or rock "you can't have it both ways!"
 changelog "what else is new?"
 feedback "use the form or join our discord to suggest features!"
 merge
+completed "the desired state for a word group"
 
 `;
 
@@ -25651,6 +25948,8 @@ SPA.data.selfies = {
       author: "RiftedInk"
    },
 }
+
+SPA.data.bling = {}
 
 function rescue(str, includeExisting, threshold=1) {
    let newWords = {"unknown":{}};

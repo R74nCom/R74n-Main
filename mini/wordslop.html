@@ -746,48 +746,65 @@
   #panel2 > span > span {
     flex-grow: 1;
   }
-  #panel2 > span:has(> img.sprite) {
+  #panel2 > span:has(> .sprite) {
     padding-left: 0.5em;
   }
-  #panel2 > span:has(> img.sprite):first-child > span {
+  #panel2 > span:has(> .sprite):first-child > span {
     padding-top: 10px;
     padding-bottom: 10px;
   }
-  #panel2 > span:has(> img.sprite):first-child {
+  #panel2 > span:has(> .sprite):first-child {
     padding-top: 0;
   }
-  #panel2 > span:has(> img.sprite) {
+  #panel2 > span:has(> .sprite) {
     padding-top: 0px;
     padding-bottom: 0px;
   }
-  #panel2 > span:has(> img.sprite.dupe) {
+  #panel2 > span:has(> .sprite.dupe) {
     padding-bottom: 12px;
     padding-top: 0px;
     /* padding-bottom: 0px; */
   }
-  #panel2 > span:has(> img.sprite):last-child {
+  #panel2 > span:has(> .sprite):last-child {
     padding-bottom: 0;
   }
-  img.sprite {
+  .sprite {
     width: 66px;
     /* margin-right: 0.5em; */
     transition: all 0.5s, scale 0.25s;
-    -webkit-user-drag: none;
-    user-select: none;
-    -moz-user-select: none;
     flex-shrink: 0;
+    position: relative;
   }
-  img.sprite.dupe {
+  .sprite.dupe {
     opacity: 0;
     height: 0px;
   }
-  #panel2 img.sprite:hover {
+  .sprite img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -moz-user-select: none;
+  }
+  @keyframes blingbounce {
+    0%   {top:0px}
+    50%  {top:-0.5px}
+    100% {top:0px}
+  }
+  .sprite .bling {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    animation: blingbounce 1s infinite step-end;
+  }
+  #panel2 span:nth-of-type(odd) .sprite .bling {
+    animation-delay: -0.5s
+  }
+  #panel2 .sprite:hover {
     scale: 1.25;
   }
-  #panel2 img.sprite:active {
+  #panel2 .sprite:active {
     scale: 1.1;
   }
-  #panel2 > span.new > img.sprite {
+  #panel2 > span.new > .sprite {
     height: 0;
     width: 0;
   }
@@ -1021,7 +1038,7 @@
     color: var(--t-l-msg-yellow);
   }
 
-  main[setting-showsloppy="false"] img.sprite {
+  main[setting-showsloppy="false"] .sprite {
     display: none;
   }
   main[setting-showsloppy="false"] #panel2 > span {
@@ -1039,7 +1056,7 @@
   main[setting-compact="true"] #panel1 > span {
     padding: 1em!important;
   }
-  main[setting-compact="true"] img.sprite {
+  main[setting-compact="true"] .sprite {
     width: 40px;
   }
 
@@ -1508,6 +1525,28 @@
     // format the CSS with the variables in the theme
   }
 
+  holidayBling = null;
+  let currentMonth = (new Date()).getMonth();
+  if (currentMonth === 11) {
+    holidayBling = "santa";
+  }
+  function updateBling(bling) {
+    panel2.querySelectorAll("img.bling").forEach(b => b.remove());
+    if (bling === null) {
+      saveData.bling = bling;
+      return;
+    }
+    if (!SPA.data.bling[bling]) return;
+    saveData.bling = bling;
+    panel2.querySelectorAll("div.sprite").forEach(s => {
+      const blingimg = document.createElement("img");
+      blingimg.classList.add("bling");
+      blingimg.classList.add("pixelart");
+      blingimg.src = "art/wordslop/bling/"+bling+".png";
+      s.appendChild(blingimg);
+    })
+  }
+
   saveData = null;
   settings = null;
   skipSaving = false;
@@ -1787,10 +1826,6 @@
         });
 
         display = forms.join(" / ");
-
-        // if (value.includes("_main")) display += " / ";
-        // else display = "";
-        // display += value.filter(v => v !== "_main").join(" / ");
       }
       if (done[word] === true || done[display] === true) continue;
       found.push([word, display]);
@@ -2301,7 +2336,7 @@
     
     if (given && saveData.settings.showsloppy !== false) {
       saveData.newSelfie = true;
-      logMessage("pssst.. sloppy sent u a photo", 1, false, {special:"selfie", sprite:null});
+      logMessage(`pssst.. sloppy sent u ${given > 1 ? "some photos" : "a photo"}`, 1, false, {special:"selfie", sprite:null});
     }
   }
 
@@ -2843,11 +2878,19 @@
     html += `<span class="clickable noSelect daily" style="${saveData.lastDaily !== dailyGroup ? "background:var(--t-l-new)" : ""}"><span>DAILY:</span> <span>${dailyGroup}</span></span>`;
     html += `<span style="height:0">&nbsp;</span>`;
     html += `<span class="clickable noSelect hint"><span>hint please!</span> <span class="timer"></span></span>`;
+    let cosmeticSpaced = false;
     if (saveData.lastTheme || saveData.theme) {
       html += `<span style="height:0">&nbsp;</span>`;
+      cosmeticSpaced = true;
       html += `<span class="clickable noSelect theme"><span>theme:</span> <span class="name">${saveData.theme || "off"}</span></span>`;
     }
+    if (saveData.lastBling || saveData.bling || holidayBling) {
+      if (!cosmeticSpaced) html += `<span style="height:0">&nbsp;</span>`;
+      cosmeticSpaced = true;
+      html += `<span class="clickable noSelect bling"><span>bling:</span> <span class="name">${saveData.bling === null ? "off" : (saveData.bling || holidayBling)}</span></span>`;
+    }
     if (Object.keys(saveData.selfies).length) {
+      if (!cosmeticSpaced) html += `<span style="height:0">&nbsp;</span>`;
       html += `<span class="clickable noSelect selfies" style="${saveData.newSelfie ? "background:var(--t-l-new)" : ""}"><span>selfies</span> <span class="name">${Object.keys(saveData.selfies).length} &gt;</span></span>`;
     }
     panel5.insertAdjacentHTML("beforeend", html);
@@ -2882,6 +2925,26 @@
         showProgress();
         e.preventDefault();
       })
+    }
+    let bling = panel5.querySelector("span.bling");
+    if (bling) {
+      bling.addEventListener("click", () => {
+        if (saveData.bling || (saveData.bling === undefined && holidayBling)) {
+          saveData.lastBling = saveData.bling || holidayBling;
+          updateBling(null);
+        }
+        else {
+          updateBling(saveData.lastBling || null);
+        }
+        saveState();
+        updateStats();
+      });
+      // theme.addEventListener("contextmenu", (e) => {
+      //   selectedGroup = selectedGroup === "bling" ? null : "bling";
+      //   updateStats();
+      //   showProgress();
+      //   e.preventDefault();
+      // })
     }
     let selfies = panel5.querySelector("span.selfies");
     if (selfies) selfies.addEventListener("click", () => {
@@ -2985,14 +3048,26 @@
     }
 
     if (type === 1 && args.sprite !== null && !(saveData.sloppy < 0)) {
-      const sprite = document.createElement("img");
-      sprite.src = `art/wordslop/sloppy${saveData.dark ? "-blue" : ""}.gif`;
+      const sprite = document.createElement("div");
       sprite.classList.add("sprite");
-      sprite.classList.add("pixelart");
+      const img = document.createElement("img");
+      img.src = `art/wordslop/sloppy${saveData.dark ? "-blue" : ""}.gif`;
+      img.classList.add("pixelart");
+      sprite.appendChild(img);
+      if (saveData.bling !== null) {
+        let bling = saveData.bling || holidayBling;
+        if (bling) {
+          if (SPA.data.bling[bling]) bling = SPA.data.bling[bling];
+          const blingimg = document.createElement("img");
+          blingimg.classList.add("bling");
+          blingimg.classList.add("pixelart");
+          blingimg.src = "art/wordslop/bling/"+bling+".png";
+          sprite.appendChild(blingimg);
+        }
+      }
       sprite.classList.add("clickable");
       sprite.title = "sloppy";
       sprite.addEventListener("click", () => {
-        // narrate("ouch", "YEEEOUCH!");
         if (saveData.sloppy < 0) {
           playAudio("boo");
           sprite.style.opacity = 0.1;
@@ -3493,12 +3568,23 @@
         }
         formsToCheck.push(form.replace(/in'$/g, ""));
         formsToCheck.push(form.replace(/in'$/g, "e"));
-        if (form.length >= 4) {
+        if (form.length >= 3) {
           formsToCheck.push(form + "ing");
+          if (form.endsWith("y")) formsToCheck.push(form.slice(0,-1) + "ies");
+          formsToCheck.push(form + "ful");
+          formsToCheck.push(form + "ition");
+          formsToCheck.push(form.replace(/ze/g, "se"));
+          formsToCheck.push(form.replace(/se/g, "ze"));
+          formsToCheck.push(form.replace(/ie$/g, "ying"));
+        }
+        if (form.length >= 4) {
           formsToCheck.push(form + form.slice(-1) + "ing");
           if (form.endsWith("e")) formsToCheck.push(form.slice(0,-1) + "ing");
           formsToCheck.push(form.replace(/ted$/g, "tion"));
           formsToCheck.push(form.replace(/tion$/g, "ted"));
+          formsToCheck.push(form.replace(/tion$/g, "t"));
+          formsToCheck.push(form.replace(/t$/g, "tion"));
+          formsToCheck.push(form.replace(/y$/g, "iness"));
           formsToCheck.push(form.replace(/te$/g, "ted"));
           formsToCheck.push(form.replace(/ted$/g, "te"));
           formsToCheck.push(form + "ence");
@@ -3524,14 +3610,6 @@
           formsToCheck.push(form.replace(/u/g, "you"));
           formsToCheck.push(form.replace(/ur/g, "your"));
           formsToCheck.push(form.replace(/ur/g, "you're"));
-        }
-        if (form.length >= 3) {
-          if (form.endsWith("y")) formsToCheck.push(form.slice(0,-1) + "ies");
-          formsToCheck.push(form + "ful");
-          formsToCheck.push(form + "ition");
-          formsToCheck.push(form.replace(/ze/g, "se"));
-          formsToCheck.push(form.replace(/se/g, "ze"));
-          formsToCheck.push(form.replace(/ie$/g, "ying"));
         }
         formsToCheck.push(form.replace(/'s/g, "s"));
         formsToCheck.push(form.replace(/'s ?/g, ""));
@@ -3721,6 +3799,7 @@
         formsToCheck.push(form.replace(/[\- ]of[\- ]/g, " o' "));
         formsToCheck.push(form.replace(/[\- ]o'[\- ]/g, " o' "));
         formsToCheck.push(form.replace(/ o /g, " o' "));
+        formsToCheck.push(form.replace(/[ǳǆ]/g, "dz"));
         
         formsToCheck.push(form.replace(/ /g, ""));
         formsToCheck.push(form.replace(/ʻ/g, "'"));
@@ -4192,6 +4271,9 @@
             let rgb = hexToRGB(part);
             SPA.data.themes[word] = rgb;
           }
+          if (part.match("@")) {
+            SPA.data.bling[word] = part.slice(1);
+          }
           // console.log(part);
         }
       }
@@ -4546,7 +4628,7 @@
         updateTheme(undefined);
         saveState();
         
-        document.querySelectorAll("img.sprite").forEach(sprite => {
+        document.querySelectorAll(".sprite img").forEach(sprite => {
           if (saveData.dark) {
             if (!sprite.src.includes("-blue")) sprite.src = sprite.src.replace(".gif", "-blue.gif");
           }
