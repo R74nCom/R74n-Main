@@ -1715,13 +1715,13 @@
       saveData.unrecognized[word] = newData.unrecognized[word];
     }
 
+    if (wordCount) saveState();
     initGame();
     statAdd("tries", tries+wordCount);
     statAdd("score", wordCount*5);
     statAdd("forms", wordCount);
     updateStats();
     logMessage(`i brought in **${wordCount} word${wordCount === 1 ? "" : "s"}** from your other save!`);
-    if (wordCount) saveState();
   }
 
   document.getElementById("saveMerge").addEventListener("change", (e) => {

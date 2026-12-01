@@ -36,6 +36,9 @@
       body > header:first-child {
         border-color: rgba(255,255,255,0.15)
       }
+      button {
+        font-variant-ligatures: none;
+      }
 
       #panelLeft > div,
       #panelRight > div {
@@ -54,15 +57,20 @@
         flex-direction: column;
         color: #d1d1d1;
       }
-      #panelLeft button {
+      #panelLeft button,
+      #panelRight button {
         border: none;
         background-color: #252525;
         color: #e5e5e5;
         translate: none;
       }
-      #panelLeft button:active {
+      #panelLeft button:active,
+      #panelRight button:active {
         translate: none;
         margin-bottom: 4px;
+      }
+      #panelRight > div.noGrow.right {
+        text-align: right;
       }
       #panelMain {
         flex-basis: 50%;
@@ -219,6 +227,7 @@
         right: -20px;
         background-color: rgba(7, 7, 7, 0.8);
         font-family: 'Courier New', Courier, monospace;
+        font-variant-ligatures: no-common-ligatures;
         font-weight: bold;
         /* opacity: 0; */
       }
@@ -431,6 +440,9 @@
         <div><span>dog: an animal</span><span class="remove">-</span></div>
       </details>
     </div>
+  </div>
+  <div class="noGrow right">
+    <button id="moreButton" style="display:none">More Stuff</button>
   </div>
   <nav class="mobileBack noGrow" id="backRight" onclick="panelMain.style.display = ''; mobileBar.style.display = ''; panelRight.style.display = ''">back</nav>
 </section>
@@ -1195,6 +1207,7 @@
     }
     if (received > 0) {
       resetButton.style.display = "inline-block";
+      moreButton.style.display = "inline-block";
       saveButton.innerText = "Export";
     }
     else {
@@ -1254,6 +1267,7 @@
   let ageSpan = document.getElementById("stat-age");
   let resetButton = document.getElementById("resetButton");
   let saveButton = document.getElementById("saveButton");
+  let moreButton = document.getElementById("moreButton");
   resetButton.onclick = () => {
     vocab("reset");
     vocab("abandon");
@@ -1292,6 +1306,9 @@
       let input = document.getElementById("saveUpload");
       input.click();
     }
+  }
+  moreButton.onclick = () => {
+    R74n.more();
   }
   if (R74n.state.ios) {
     document.getElementById("saveUpload").removeAttribute("accept");
