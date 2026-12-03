@@ -499,7 +499,7 @@ fetus
 piglet
 polliwog / pollywog
 polyp
-puggle
+puggle / platypup "a baby platypus"
 pup
 pupa / pupate
 puppy
@@ -1399,6 +1399,7 @@ maharajah / maharaja / maharaj / maharani / maharajin
 presbyter
 
 [solfège]
+= solfeggio
 "a solfège is a verbalization of a particular music note"
 ut
 do / doh
@@ -1894,6 +1895,7 @@ condemn
 tingle
 relapse
 undulate
+tinker
 fuss
 carol
 unwrap
@@ -2613,7 +2615,6 @@ extract / elute
 fade
 fail
 faint
-fake
 fall / fallen
 falsify
 falter
@@ -2944,7 +2945,7 @@ lend / lent
 lengthen
 license / licence
 lick
-lie
+lie / fib / fake
 lift
 light / lit / ignite
 lighten
@@ -4374,6 +4375,7 @@ amoeba / ameba
 halobacterium
 haloquadratum
 shigella
+bacillus
 staphylococcus
 streptococcus
 botulinum
@@ -4439,9 +4441,11 @@ salp / salpa
 larvacean
 echinoderm / echinodermata
 sponge / seasponge "fun fact: they don't really live in **pineapple**s"
-starfish / sea star / asteroid
+starfish / sea star / asteroid / asteroidea
 sea squirt
 sea tulip
+bryozoan / bryozoa
+cnidarian / cnidaria
 crown-of-thorns
 brittle star / serpent star / ophiuroid
 urchin / sea urchin
@@ -4512,7 +4516,7 @@ cacomistle
 deer / buck / doe / stag / hart / hind / fawn
 dik-dik
 dugong / sea pig
-echidna / spiny anteater / puggle "the other mammal that lays eggs"
+echidna / spiny anteater "the other mammal that lays eggs"
 elephant "there's something we need to discuss.."
 elephant seal
 civet / luwak
@@ -4580,7 +4584,8 @@ ox / oxen
 pangolin "their cool scales have caused them to be widely trafficked"
 peccary / javelina / skunk pig
 pig / hog / swine / piggy / piglet / sow "a ^ physically can't look up at the sky"
-platypus / duckbill / duck-billed "one of the only mammals that lay eggs"
+kunekune
+platypus / duckbill / duck-billed / puggle / platypup "one of the only mammals that lay eggs"
 monotreme
 polecat / zorilla / zorille / zoril
 rabbit / bunny / bnnuy / bnuuy / bnuny / bnuyy / cottontail / lagomorph "rabbits only blink 10-15 times in an hour"
@@ -4684,7 +4689,7 @@ calico
 caracal / floppa "it's big floppa!"
 chartreux
 cheetah / gepard
-cougar / mountain lion "these big cats have the unusual ability to **whistle**"
+cougar / mountain lion / catamount "these big cats have the unusual ability to **whistle**"
 fishing cat
 flat-headed cat
 geoffroy's cat / geoffroy's
@@ -4770,6 +4775,7 @@ akita
 arctic fox
 terri-poo
 azawakh
+puggle
 pomsky
 schnauzer
 goldendoodle
@@ -5474,7 +5480,7 @@ spiderhunter
 triller
 pitta
 passerine
-magpie-lark / peewee / peewit / mudlark / piping shrike
+magpie-lark / peewee / mudlark / piping shrike
 shoveler
 canvasback
 redhead
@@ -5669,6 +5675,7 @@ plains-wanderer
 plantain-eater
 plover
 lapwing
+peewit / pewit / tuit / tewit / pyewipe
 dotterel
 poorwill
 potoo
@@ -5700,7 +5707,7 @@ seriema / cariama
 sheathbill
 shelduck
 shima enaga / japanese snow fairy / long-tailed tit
-shoebill "they sound scary.."
+shoebill / whalehead "they sound scary.."
 shrike
 sicklebill
 siskin
@@ -6220,6 +6227,7 @@ kelpfish
 lloyd
 burrfish
 floyd
+legskate
 catalufa
 loosejaw
 fringehead
@@ -6543,7 +6551,8 @@ snapper
 snook
 soapfish
 sole
-spadefish
+spadefish / orbfish
+grindstone
 spiderfish
 sprat
 squirrelfish
@@ -6577,6 +6586,7 @@ tench / doctor fish
 cookiecutter / cigar shark
 fallfish
 butterfish / argusfish
+lauwiliwilinukunukuʻoiʻoi
 queenfish
 splake
 tunny
@@ -6605,7 +6615,7 @@ zope
 centipede
 millipede / myriapod
 arthropleura
-earthworm / worm / nightcrawler "they can regenerate when cut in half"
+earthworm / worm / nightcrawler / annelid "they can regenerate when cut in half"
 
 [insects]
 admiral
@@ -6656,7 +6666,7 @@ dragonfly "despite having six legs, these insects can't walk"
 dung beetle "they roll poop around to impress mates"
 earwig "contrary to popular belief, earwigs do not go in your ears"
 earwigfly / forcepfly
-firefly / lightning bug / glowworm "not all of these funky beetles have lanterns"
+firefly / lightning bug / glowworm / peenie wallie "not all of these funky beetles have lanterns"
 flea
 fly
 fruit fly
@@ -6991,6 +7001,7 @@ baba yaga
 yinglong
 valkyrie
 el gran maja / the great maja
+kunekune
 protogen
 hobgoblin
 zonai
@@ -7053,7 +7064,7 @@ ouroboros / uroboros
 alien
 martian
 squonk
-fresno nightcrawler
+nightcrawler
 creeper
 skeleton "👀"
 catperson / catboy / catgirl
@@ -7173,7 +7184,7 @@ prancer
 vixen
 comet
 cupid
-donner / dunder
+donner / donder / dunder
 blitzen / blixem
 rudolph
 
@@ -7216,7 +7227,7 @@ leaf
 magma / molten
 mud
 nest
-pee / urine / piss / peepee : fff475 "AI's favorite color"
+pee / urine / piss / peepee / tinkle : fff475 "AI's favorite color"
 peel
 pinecone / cone
 poop / poo / poopy / crap / shit / dookie / poopie / poopoo / doodoo / guano / feces / fecal / turd / shart / manure / muck / stool / scat / excrement / dung / caca "very mature.."
@@ -9303,7 +9314,7 @@ venison
 wagyu
 
 [food]
-= foods
+= foods / foodstuff
 & fruits
 & vegetables
 & nuts
@@ -9886,6 +9897,7 @@ sweet tart
 bomb pop
 kinder
 cow tale
+neapolitan
 butterfinger "avoid laying fingers"
 cuajada
 dippin' dots
@@ -10683,7 +10695,7 @@ phonebook / directory / phone directory / telephone directory / telephone book
 textbook
 worksheet / workbook / homework / quiz / test / exam / classwork / schoolwork / questionnaire
 essay
-thesis / theses
+thesis
 packet
 dossier
 document
@@ -11202,7 +11214,7 @@ glove
 goggles
 handbag / purse / pocketbook / tote
 fanny pack
-handkerchief / kerchief
+handkerchief / kerchief / hanky / handkercher / fogle
 harabah
 hat
 hazmat
@@ -11730,6 +11742,7 @@ maserati
 buick
 abadal
 maybach
+e-bike
 caravel
 carrack
 fireship
@@ -12322,6 +12335,7 @@ boombox
 loom
 dehydrator
 processor
+grindstone
 freezer
 fridge / refrigerator "is yours running?"
 fryer / frier "rev up those ^s!"
@@ -12523,7 +12537,7 @@ hamper
 hutch
 icebox / cooler / cold closet
 jar
-backpack / knapsack / rucksack
+backpack / knapsack / rucksack / bookbag
 locker
 mailbox
 matchbox
@@ -12736,6 +12750,7 @@ ds / dsi / 2ds / 3ds
 leapfrog
 bionicle
 blåhaj "cool people have this **plush**"
+wink
 hobbyhorse
 potato head
 console
@@ -13389,6 +13404,7 @@ pencil case / pencil pouch
 pencil grip / pen grip
 pencil sharpener
 planner
+planchette
 paper / file / document / paperwork / printer paper
 rubber band
 ruler / straightedge
@@ -13729,7 +13745,7 @@ barracks
 barrier / barricade
 basilica
 bastion
-bathroom / restroom
+bathroom / restroom / washroom
 sunroom
 souk / suq / bazaar
 bedroom
@@ -14372,7 +14388,7 @@ bronchi
 bronchiole
 bronchus
 bruise / hickey
-butt / ass / butthole / buttocks / anus / bum / arse / asshole / rear / buttcheek / rump / anal / pooper / ahh / fanny / buns / bumhole
+butt / ass / butthole / buttocks / anus / bum / arse / asshole / rear / buttcheek / rump / anal / pooper / ahh / fanny / buns / bumhole / badonkadonk
 calf
 canal
 canine
@@ -15738,11 +15754,11 @@ pythagoras / pythagorean
 arccosecant / arccsc
 hypothesis
 segment
-arccosine / arccos
-arccotangent / arccot
-arcsecant / arcsec
-arcsine / arcsin
-arctangent / arctan
+arccosine / arccos / acos
+arccotangent / arccot / acot
+arcsecant / arcsec / asec
+arcsine / arcsin / asin
+arctangent / arctan / atan
 area
 average / mean / avg
 axis / axes
@@ -15818,7 +15834,7 @@ increment
 inequality / inequal / unequal
 series / serial
 infinitesimal
-infinity / infinite / ∞
+infinity / infinite / inf / ∞
 integer
 integral / integration
 intersecting
@@ -16125,7 +16141,7 @@ nucleus
 photon / luxon
 antimatter
 matter
-positron
+positron / antielectron
 proton
 quark
 tau / tauon
@@ -16144,6 +16160,7 @@ aaa / triple a
 abadal
 abc
 abcya
+sprouts
 abercrombie
 accenture
 acer
@@ -17940,7 +17957,7 @@ namibia
 nauru / naoero
 nepal
 netherlands / holland
-new zealand / zealand / aotearoa "the first country to grant women the right to vote"
+new zealand / aotearoa "the first country to grant women the right to vote"
 nicaragua
 niger
 nigeria
@@ -19747,13 +19764,14 @@ aaron
 abdul
 abel
 abigail / abby / abbie
+art
 abraham / abe
 adam
 addison / addy / adeline
 adhara
 adrian / adrien / adriana
 agatha / agata
-aiden / aidan / ayden
+aiden / aidan / ayden / aaden
 merl
 ailany
 aizza / aizzah / aiza / aizah
@@ -20268,7 +20286,7 @@ zayn / zane
 zoe / zoey
 
 [money]
-= currency / cash / coin / bill / banknote / dinero / currencies / change / dinero / moolah
+= currency / cash / coin / bill / banknote / dinero / currencies / change / dinero / moolah / ¤
 afghani
 apsar
 ariary
@@ -20313,7 +20331,7 @@ dram
 kuruş / gurush / ersh / gersh / grush / grosha / grosi / piastre / piaster
 escudo
 euro / €
-florin
+florin / ƒ
 forint
 franc / ₣
 gold
@@ -22601,6 +22619,7 @@ argyria / argyrosis
 obesity
 infarction
 encephalopathy
+cooties "i suppose i'll accept that one"
 hyperthermia / overheating
 hpv
 necrosis
@@ -22776,6 +22795,7 @@ unfunny
 drawback / con
 bummer
 worthless
+ouija
 irresponsible
 invalid
 bug "did you find one? report it!"
@@ -22824,7 +22844,7 @@ dumb / stupid / stoopid / foolish / lame / daft / folly / lunacy / lunatic
 bootlicker / toady / patsy
 dust
 dystopia / dystopian
-emergency / crisis / crises
+emergency / crisis
 enemy / foe / opponent / opps / rival / fiend
 envy / jealousy / jealous
 execution / capital punishment
@@ -22866,7 +22886,7 @@ invasion / invasive
 jinx / jinxed
 karma
 kiki
-lie / liar
+lie / liar / fib
 loss / lost / loser / loner / mook / unsuccessful
 lust / lustful
 macabre
@@ -23616,7 +23636,7 @@ twelve / 12 / twelfth / dozen / xii
 thirteen / 13 / thirteenth / baker's dozen / baker dozen / xiii "okay, i'm not giving you ∞ points"
 twenty / 20 / xx / score
 thirty / 30 / xxx
-forty / fourty / 40
+forty / 40
 fifty / 50
 sixty / 60
 seventy / 70
@@ -23715,7 +23735,7 @@ five out of seven / 5 out of 7 / 5//7 "a perfect score!"
 five-five / fifty-five / 55 "FIVE FIVE! FIVE FIVE!"
 four-one / 41 "four ooooone"
 four-twenty / 420 / 4//20 "blaze it"
-fourty-two / 42 "the answer to the ultimate question of life, the universe, and everything"
+forty-two / 42 "the answer to the ultimate question of life, the universe, and everything"
 nine thousand / 9000 / 9001 / over 9000 "my power level.."
 seven-eight-nine / seven ate nine / 789 "wait.. i'm scared too"
 seven-twenty-seven / 727 / 727pp "WHEN YOU SEE IT.."
@@ -23944,16 +23964,13 @@ percent / percentage / %
 per mille / per mil / per mill / ‰
 caret / ^
 ampersand / &&
-left parenthesis / ( / parenthesis / parentheses
-right parenthesis / )
+parenthesis / ( / )
 hyphen / dash / minus / - "tell it to em!"
 underscore / underline / _ "baby can we slop.."
 equals / ==
 plus / +
-left bracket / [ / bracket / square bracket
-right bracket / ]
-left curly bracket / { / brace / curly bracket
-right curly bracket / }
+bracket / square bracket / [ / ]
+curly bracket / brace / { / }
 backslash / \\
 pipe / vertical bar / line / ||
 colon / :: ":)"
@@ -23962,6 +23979,8 @@ quote / quotation / ""
 comma / ,
 less than / <
 greater than / >
+less than or equal / at most / ≤
+greater than or equal / at least / ≥
 forward slash / // / slash
 question / ? / ¿
 interrobang / ‽ / !? / ?!
@@ -23973,7 +23992,7 @@ bullet / •
 times / multiplication / ×
 copyright / ©
 trademark / tm / ™ / ®
-ellipsis / ellipses / ...
+ellipsis / ...
 cross / dagger / †
 obelus / division / divided / ÷
 tally / tally mark / hash mark
@@ -23988,6 +24007,10 @@ cross mark / x / ex
 ditto "you can say that again!"
 negation / ¬
 micro / µ
+guillemet / « / » / ‹ / ›
+ordinal / ª / º
+currency / ¤
+integral / ∫
 
 [diacritics]
 = accents
@@ -24061,102 +24084,124 @@ red rover
 
 [board games]
 = tabletop games / tabletop
+7 wonders
+agricola
+apples to apples "category: **slop**"
+azul
+baccarat
 backgammon
+balderdash
+bananagrams
 battleship
+belote
+bingo
 blackjack
 blokus
+boggle
 bridge
+buckaroo
+camp granada
 canasta
 candyland
-pogs / milk caps
-pathfinder
-sorry!
-7 wonders
-baccarat
 carcassonne
-cee-lo
-chō-han
-koi-koi
-oicho-kabu
-old maid
-pay day
-scattergories
-wingspan
-apples to apples "category: **slop**"
-belote
-pokémon
-magic / mtg / wizards of the coast / wotc
-yu-gi-oh! / yu-gi-oh
-buckaroo
-coup
-taco cat goat cheese pizza
-the campaign for north africa / cna
-connect four / connect 4
-hotel
-labyrinth
-mouse trap
 cards against humanity
-diplomacy
 catan / settlers of catan
+cee-lo
+chaturanga
 checkers / chequers / draughts "you play checkers.. i play wordslop"
 chess
+chō-han
 clue / cluedo
-shogi
-xiangqi
+codenames
+concept
+connect four / connect 4
+coup
 cranium
 cribbage
+diplomacy
+dixit
+dobble
 dots and boxes
 dungeons & dragons / dnd / d&d
+entropy
 euchre
 exploding kittens
 game of life
 gin rummy
-go
+go / weiqi / baduk
+gomoku / renju
+guess who
+gurps
+hanafuda
+hedbanz
 hook & ring
+hotel
 hues and cues
 hungry hungry hippo
 jenga
-mahjong
-mancala
-monopoly "the game's properties are named after real streets in Atlantic City"
-othello / reversi
-agricola
-azul
-bananagrams
-boggle
-camp granada
+jumanji
 kerplunk
-codenames
-concept
-entropy
-guess who
+klotski
+koi-koi
+labyrinth
+lotería
+ludo
+magic / mtg / wizards of the coast / wotc
+mahjong
+makruk
+mancala
+mastermind
 memory
+monopoly "the game's properties are named after real streets in Atlantic City"
+mouse trap
+oicho-kabu
+old maid
+othello / reversi
+pai gow
 pandemic
 parcheesi / pachisi
 patchwork
-secret hitler
-ticket to ride
-twister
-ubongo
-warhammer
-werewolf / mafia
-yahtzee
-bingo
+pathfinder
+pay day
 pictionary
+pinochle / pinocle / penuchle
+pogs / milk caps
+pokémon
 poker
-solitaire
-roulette
+ratscrew / ratslap
 risk
+roulette
 rummikub
+scattergories
 scrabble
+secret hitler
+shogi
 shut the box
 sling puck
 snakes and ladders / chutes and ladders
+solitaire
+sorry!
 spades
+splendor
+sprouts
 stratego
+taco cat goat cheese pizza
+tafl / hnefatafl
+teeko
+the campaign for north africa / cna
+ticket to ride
+tiddlywinks
 trivial pursuit
+twister
+ubongo
 uno
+warhammer
 wavelength
+werewolf / mafia
+wingspan
+xiangqi
+yahtzee
+yu-gi-oh! / yu-gi-oh
 
 [video games]
 = gaming
@@ -24479,7 +24524,7 @@ commander keen
 usagi shima
 snaptic
 super tofu boy
-zelda / link
+zelda / link / loz
 zenless zone zero
 ark
 chants of sennaar
@@ -25203,7 +25248,7 @@ karen "someone call the manager.."
 kawaii
 kendrick / kendrick lamar
 keyboard cat
-keysmashing "safdjhafjdsh!"
+keysmashing / keymashing "safdjhafjdsh!"
 kid named finger "who names their kid that?"
 kijetesantakalu
 kirk / kirkenuinely / lowkirk / lowkirkenuinely / lowkirkuinely / kirkify / kirkified / kirkification / kirky
@@ -25396,6 +25441,7 @@ fluorotetraferriphlogopite
 nonanonacontanonactanonaliagon
 eellogofusciouhipoppokunurious
 hexahectaenneacontakaiheptagon
+lauwiliwilinukunukuʻoiʻoi
 
 [types of words]
 = parts of speech / part of speech / grammar / word types
@@ -25453,7 +25499,7 @@ capitonym
 collective noun
 conjunction / conjunctive
 anagram
-solfège
+solfège / solfeggio
 holonym
 meronym
 anadrome / ananym / emordnilap / semordnilap
@@ -25816,6 +25862,8 @@ changelog "what else is new?"
 feedback "use the form or join our discord to suggest features!"
 merge
 completed "the desired state for a word group"
+bling "i feel a bit more like myself"
+notepad "the perfect place for your plans, discoveries, and more"
 
 `;
 

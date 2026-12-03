@@ -1,8 +1,17 @@
+[3 Dec 2026]
+- notepad, for writing down ideas, discoveries, and more
+- setting to hide hint buttons
+- can recognize -sis -> -ses plurals (e.g. ||parentheses||)
+- ||"left" and "right" punctuations are now synonyms|| (e.g. ||parentheses||)
+- fix: ||santa's reindeer|| can't be hinted
+- fix: some numbers can't be entered
+- fix: rescued synonyms can't be inspected
+
 [1 Dec 2026 - Slopmas Special]
 - iconic santa hat for all sloppys
    - this system will be expanded to more accessories in the future
 - 60+ new festive words
-- new festive groups: ||santa's reindeers, dreidel letters||
+- new festive groups: ||santa's reindeer, dreidel letters||
 - new groups: ||cyrillic letters, hebrew letters||
 - more words, of course
 

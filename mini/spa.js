@@ -106,22 +106,32 @@ window.SPA = {
 		}
 		let infoButton = document.querySelector(".spa > header .info");
 		if (infoButton) {
+			infoButton.setAttribute("title", "Info");
+			infoButton.setAttribute("aria-label", "Show information");
 			infoButton.addEventListener("click", SPA.info);
 		}
 		let muteButton = document.querySelector(".spa > header .mute");
 		if (muteButton) {
+			muteButton.setAttribute("title", "Mute");
+			muteButton.setAttribute("aria-label", "Mute audio");
 			muteButton.addEventListener("click", () => {
 				let src = muteButton.getAttribute("src");
 				let other = muteButton.getAttribute("src-other");
 				muteButton.setAttribute("src", other);
 				muteButton.setAttribute("src-other", src);
 				SPA.muted = !SPA.muted;
+				if (SPA.muted) {
+					muteButton.setAttribute("title", "Unmute");
+					muteButton.setAttribute("aria-label", "Unmute audio");
+				}
 				muteButton.setAttribute("on", SPA.muted);
 			});
 		}
 		SPA.theme = document.body.classList.contains("light") ? "light" : "dark";
 		let themeButton = document.querySelector(".spa > header .theme");
 		if (themeButton) {
+			themeButton.setAttribute("title", SPA.theme === "light" ? "Dark Mode" : "Light Mode");
+			themeButton.setAttribute("aria-label", SPA.theme === "light" ? "Set dark theme" : "Set light theme");
 			themeButton.addEventListener("click", () => {
 				if (SPA.theme === "light") {
 					SPA.theme = "dark";
@@ -135,6 +145,8 @@ window.SPA = {
 					document.body.classList.remove("darktheme");
 					SPA.header.querySelector("a.home")?.classList.add("dark");
 				}
+				themeButton.setAttribute("title", SPA.theme === "light" ? "Dark Mode" : "Light Mode");
+				themeButton.setAttribute("aria-label", SPA.theme === "light" ? "Set dark theme" : "Set light theme");
 
 				let src = themeButton.getAttribute("src");
 				let other = themeButton.getAttribute("src-other");
