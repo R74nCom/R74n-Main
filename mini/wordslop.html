@@ -606,8 +606,10 @@
   #panel5 .menuContent[data-menu="notes"]:focus:after {
     display: none;
   }
-  #panel5 .menuContent[data-menu="notes"] > br:only-child {
-    display: none;
+  #panel5 .menuContent[data-menu="notes"] > br:only-child,
+  #panel5 .menuContent[data-menu="notes"] > br:only-child:after,
+  #panel5 .menuContent[data-menu="notes"]:focus > br:last-child:after {
+    display: none!important;
   }
   #panel5 .menuContent:focus-visible {
     outline: none!important;
@@ -4595,8 +4597,8 @@
         playAudio("type3");
         return;
       }
-      if ((e.target.tagName !== "INPUT" && e.target.hasAttribute("contenteditable")) || e.target === mainInput) {
-        if (e.target.getAttribute("contenteditable")) return;
+      if ((e.target.tagName !== "INPUT" && !e.target.hasAttribute("contenteditable")) || e.target === mainInput) {
+        if (e.target.hasAttribute("contenteditable")) return;
         if (e.key === "Enter") {
           sendWord();
           // playAudio("type3");
@@ -4728,19 +4730,22 @@
         if (e.metaKey || e.ctrlKey || e.key === "Shift" || e.key === "Alt") return;
         closeInspect();
       }
-      else if (selectedGroup && (e.key === "Escape" || e.key === "Backspace")) {
-        selectedGroup = null;
-        updateStats();
-        panel4.scrollTop = panel4Scroll;
-        if (e.key === "Escape") playAudio("type" + randRange(1,3));
-        mainInput.focus();
-        return;
+      else if (!e.target.hasAttribute("contenteditable")) {
+        if (selectedGroup && (e.key === "Escape" || e.key === "Backspace")) {
+          selectedGroup = null;
+          updateStats();
+          panel4.scrollTop = panel4Scroll;
+          if (e.key === "Escape") playAudio("type" + randRange(1,3));
+          mainInput.focus();
+          return;
+        }
+        else {
+          if (mainInput.value) playAudio("type3");
+          mainInput.value = "";
+          updateInputOverlay();
+        }
       }
-      else {
-        if (mainInput.value) playAudio("type3");
-        mainInput.value = "";
-        updateInputOverlay();
-      }
+
 
       if ((e.metaKey && e.key !== "Backspace") || e.ctrlKey) return;
       if (e.key.length !== 1 && (e.key !== "Backspace" || !e.target.value)) return;
