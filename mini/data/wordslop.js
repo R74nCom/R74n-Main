@@ -12401,7 +12401,7 @@ press
 hammer
 rolling pin
 slicer
-spork "a spoon and a fork.. combined!"
+spork / fpoon "a spoon and a fork.. combined!"
 silverware
 basting brush
 bread knife

@@ -607,8 +607,8 @@
     display: none;
   }
   #panel5 .menuContent[data-menu="notes"] > br:only-child,
-  #panel5 .menuContent[data-menu="notes"] > br:only-child:after,
-  #panel5 .menuContent[data-menu="notes"]:focus > br:last-child:after {
+  #panel5 .menuContent[data-menu="notes"]:focus:after,
+  #panel5 .menuContent[data-menu="notes"]:not(:empty):after {
     display: none!important;
   }
   #panel5 .menuContent:focus-visible {
