@@ -4185,7 +4185,7 @@
         if (!isAlias && match !== true && SPA.data.groups[group].wordDesc && SPA.data.groups[group].wordDesc[match[0]]) {
           let desc = SPA.data.groups[group].wordDesc[match[0]];
           if ((match[1] || match[0]).match(/^[aeiou]/)) desc = desc.replace(/(^a \^)|( a \^)/g, "an ^");
-          logMessage(desc.replace(/\^/, (match[1] || match[0])), 1);
+          logMessage(desc.replace(/\^/g, (match[1] || match[0])), 1);
         };
 
         // saveData.foundGroups[group] = true;
