@@ -409,11 +409,11 @@ organization / org
 league
 faction
 pace
-pack
+pack / package
 parade
 party
 peep
-people
+people / ppl
 plurality
 pod
 pounce
@@ -523,11 +523,13 @@ echo
 mantra / mantram
 cackle
 alarm / siren
-beep
+beep / bleep
 f'taang
 cacophony
 sputter
 crinkle
+thump / thud
+kerchunk
 infrasound / subsonic
 cadence
 drumroll
@@ -618,6 +620,7 @@ blow
 bray
 brrp / burp
 buck
+awebo
 speech / speaking / talking
 noot
 chant
@@ -1163,7 +1166,7 @@ nevermind / nvm
 ig
 haha / ha / hah / hahah / hahaha / ja / jaja / jajaja / kkk / kkkk / keke / kekeke
 hehe / heh / heheh / hehehe / heehee
-hello / hi / hey / greetings / aloha / hola / olá / nǐ hǎo / konnichiwa / ciao / bonjour / namaste / shalom / howdy / hai / haii / haiii / hiya / hallo / hullo / 'ello / ahoy "hi there :)"
+hello / hi / hey / heyo / heya / greetings / aloha / hola / olá / nǐ hǎo / konnichiwa / ciao / bonjour / namaste / shalom / howdy / hai / haii / haiii / hiya / hallo / hullo / 'ello / ahoy "hi there :)"
 hm / hmm / hmmm / hmmmm
 ho / ho ho / ho ho ho
 pshaw / shaw
@@ -1320,6 +1323,7 @@ right now / rn
 af / asf
 hark
 happy birthday
+kachow
 
 [pronouns]
 each other|he|her|hers|herself|him|himself|his|I|it|its|itself|me|mine|my|myself|one|oneself|our|ours|ourself|ourselves|she|thee|their|theirs|them / 'em / em|themself|themselves|there|they|thine|thou|thy|thyself|us|we|what "sloppersayswhat"|which|who|whom|whomst|whose|y'all / yall|y'all's|you / u|your / ur|yours / urs|yourself / urself|yourselves / urselves|someone / somebody / somepony|everyone / everybody / everypony|nobody / no one / nopony|anyone / anybody / anypony|whoever / whomever|ye|yous / youse
@@ -1896,6 +1900,18 @@ tingle
 relapse
 undulate
 tinker
+spoon
+page
+fork
+map
+purge
+fletch
+attend
+jitter
+unmute
+diss
+castrate
+facetime
 fuss
 carol
 unwrap
@@ -2151,7 +2167,7 @@ battle
 be / been
 beam
 bear / borne
-beat / thrash / strike / beaten
+beat / thrash / strike / beaten / batter
 beatbox
 beckon
 become / became
@@ -2607,6 +2623,7 @@ express
 expunge
 extend
 exterminate
+terminate
 throttle
 extinguish
 extoll
@@ -2912,7 +2929,7 @@ kid
 kidnap
 kill
 kink
-kiss
+kiss / smooch
 knead
 kneel
 knit
@@ -3611,7 +3628,7 @@ threaten
 thrift
 throw / threw / thrown / lob
 thrust
-thump / thud
+thump
 thwart / foil
 tickle
 tiff
@@ -4015,7 +4032,7 @@ asymmetrical
 rough / coarse / grit / gritty
 viscous
 difficult
-easy
+easy / ez
 simple / simplicity / basic / plain / ordinary
 special / extraordinary / unique / quirky
 hue
@@ -4234,6 +4251,11 @@ vast
 voluminous
 wee
 wide
+magnum
+demi
+grande
+venti
+trenta
 
 [shapes]
 = geometry
@@ -4437,6 +4459,7 @@ siphonophore
 coral / polyp "corals are colonies of many independent **polyps** working together"
 zoanthid / zoantharia
 tunicate
+piure / piür / piwü "they are often mistaken for living rocks!"
 salp / salpa
 larvacean
 echinoderm / echinodermata
@@ -4508,7 +4531,6 @@ camel / dromedary / bactrian "they store fatty tissue (not water) in their humps
 cattle / cow / bull / bovine / kine / calf / angus
 aurochs
 kusimanse
-tinimomys
 juxia
 desman
 coati
@@ -4926,7 +4948,6 @@ hutia
 paca
 tuco-tuco
 ceratogaulus / horned gopher
-tinimomys
 gopher
 groundhog / woodchuck "this is actually a very large squirrel"
 guinea pig / cavy
@@ -5002,6 +5023,7 @@ grivet
 bonobo
 caveman
 dinopithecus
+tinimomys
 chimpanzee / chimp "random chimp event"
 gibbon
 siamang
@@ -6067,7 +6089,7 @@ plesiosaurus / plesiosaur
 protoceratops
 psittacosaurus
 pteranodon
-pterosaur / pterodactyl / pterodactylus "they technically aren't dinosaurs!"
+pterosaur / pterodactyl / pterodactylus / flapling "they technically aren't dinosaurs!"
 quetzalcoatlus
 sinosauropteryx
 spinosaurus / spinosaur
@@ -6909,6 +6931,8 @@ dodo
 huia
 juxia
 gastornis / diatryma
+tinimomys
+dickinsonia
 daeodon
 thylacoleo "formerly apex predators of **Australia**"
 short-faced bear / arctodus / short-faced
@@ -7004,6 +7028,7 @@ el gran maja / the great maja
 kunekune
 protogen
 hobgoblin
+mandrake
 zonai
 naga
 ichneumon / echinemon
@@ -7114,6 +7139,7 @@ giant / giantess
 gnome
 goblin
 kaiju / godzilla
+mothra
 golem / frosty
 gorgon / medusa
 gremlin
@@ -7214,6 +7240,10 @@ dirt / earth / soil
 dust
 egg
 frogspawn
+ʻaʻā
+pāhoehoe
+ambergris
+loess
 fire
 foam / seafoam
 gum
@@ -7309,6 +7339,7 @@ basanite
 bauxite
 bedrock
 benmoreite
+deepslate
 bentonite
 bismuthinite
 blairmorite
@@ -7526,6 +7557,7 @@ abellaite
 abelsonite
 abenakiite
 abernathyite
+redstone
 abhurite
 abramovite
 abswurmbachite
@@ -7903,6 +7935,8 @@ bush / shrub / shrubbery / thicket / brush
 bramble
 grapevine
 muscadine
+mandrake
+tulasi / tulsi / holy basil
 coca
 agave
 yucca
@@ -8412,6 +8446,7 @@ akebi
 ambarella
 ackee
 calamansi
+annatto / achiote
 bayberry / candleberry
 papple / nashi / asian pear
 guavaberry
@@ -8614,6 +8649,7 @@ amassia / amasia / amasya
 ambrosia
 autumn glory
 braeburn
+lady hamilton
 cameo
 cortland
 cosmic crisp
@@ -8651,6 +8687,7 @@ pazazz
 pinova / piñata
 rave
 red delicious
+rubyfrost
 rockit
 rome
 rosalynn
@@ -8915,6 +8952,7 @@ stevia
 anise
 asafoetida
 basil
+tulasi / tulsi / holy basil
 zest
 bay leaf
 bergamot
@@ -9036,6 +9074,14 @@ bayberry / bay-rum / candleberry
 hazel / hazelnut / hazelwood
 abacá
 horse-chestnut
+jacaranda
+chittamwood
+katsura
+podocarpus / plum pine
+turpentine / yanderra
+trumpet / tabebuia
+verawood / bulnesia
+ylang-ylang / cananga
 spindle
 oleaster / silver berry / wild olive
 bulletwood / balatá / ausubo / massaranduba / quinilla
@@ -9494,7 +9540,7 @@ froyo / frozen yogurt
 garam masala
 tikka masala / masala
 gelatin / jell-o
-gimbap
+gimbap / kimbap
 laghman / lagman
 manti / mantı
 okróshka
@@ -9628,6 +9674,10 @@ tiramisu
 anpan
 palmier
 water pie
+bear claw
+dariole
+malawah
+tarte tatin
 bagel
 baguette
 lokma / loukoumas / loukoumades
@@ -9889,6 +9939,7 @@ caramel
 chocolate / choccy
 creamsicle
 dalgona / ppopgi
+magnum
 dango
 dondurma
 smarties
@@ -10192,6 +10243,7 @@ babybel
 casu martzu / casu marzu
 bergenost
 bergkäse
+chihuahua / mennonite
 blue / bleu
 bocconcini
 boursin
@@ -10588,7 +10640,7 @@ tonic
 v "hey what're u drinking? **v**."
 vermouth
 vodka / smirnoff
-water / h2o
+water / h2o / h20 / dasani
 whiskey / whisky
 wine
 yakult
@@ -10605,7 +10657,7 @@ strong / flavorful / potent / pungent / rich
 bitter
 spicy / spice / hot / kick
 cheesy
-creamy
+creamy / milky
 earthy
 nutty
 refreshing
@@ -10637,7 +10689,9 @@ manifesto
 waiver
 catalog / catalogue / menu
 collage
+mook
 guestbook
+scrapbook
 breviary
 biography
 autobiography
@@ -10844,6 +10898,7 @@ outro / conclusion
 taskbar
 emulator
 soundboard
+webtoon
 
 [music genres]
 = musics / music styles
@@ -11065,6 +11120,7 @@ constructivism / constructivist
 digital
 retrofuturism
 3-dimensional / 3d
+rotoscope
 voxel
 triptych
 mosaic
@@ -11137,6 +11193,12 @@ loden
 eyepatch
 headdress
 strap
+henna
+hairpin
+sleep mask / eye mask
+wimple / gorget
+diadem
+drawstring
 hair tie
 bangle
 snakebites
@@ -11190,7 +11252,8 @@ cap / brim
 chain
 chainmail
 charm
-chestplate
+chestplate / breastplate / backplate / cuirass
+gas mask
 choker
 collar
 crown / tiara
@@ -11205,7 +11268,7 @@ gag
 gaiter
 garter
 girdle
-glasses / eyeglasses / brille
+glasses / eyeglasses / spectacles / brille
 bifocals
 boutonnière / buttonhole
 hairnet
@@ -11218,14 +11281,14 @@ handkerchief / kerchief / hanky / handkercher / fogle
 harabah
 hat
 hazmat
-headband
+headband / sweatband
 headphones / headset
 headscarf
 babushka
 helmet
 hijab
 horseshoe "these shoes weren't made for walking.. they're made for galloping!"
-jewelry / jewels / ice / bling
+jewelry / jewellery / jewels / ice / bling
 keffiyeh / hattah / ghutrah / shemagh
 kippah
 lace
@@ -11254,7 +11317,8 @@ ribbon
 ring "is this a proposal?"
 rosary
 scarf
-shinguard
+shinguard / shinpad
+knee guard / kneepad
 shoelace
 sleeve
 snorkel
@@ -11268,6 +11332,7 @@ thong
 tie
 ascot
 top hat
+trilby
 toque
 turban
 umbrella / parasol
@@ -11294,6 +11359,7 @@ bralette
 straitjacket
 ghillie
 trunks
+waistband
 legwarmer
 merch / merchandise
 duffel coat / duffle coat
@@ -11489,6 +11555,12 @@ flag football
 gaelic football
 acrobatics
 athletics
+rallycross
+broomball
+poohsticks
+bocking / powerbocking
+gateball
+boules
 kendo
 kin-ball
 dressage
@@ -11574,11 +11646,28 @@ cornhole / sack toss / bean bags / bags
 tchoukball
 jousting
 judo "this is Japanese for 'the gentle way'"
-karate
+karate / karate-do
 kayaking
 kempo
 krav maga
-kung fu
+kung fu / quanfu / wushu
+footvolley
+rounders
+jianzi
+sepak rago / sipak rago
+sepak takraw
+roofball
+base jumping
+waterskiing
+powerwalking
+pelota
+orienteering
+icosathlon / double decathlon
+sailing
+korfball
+freediving
+aerobatics
+burpee
 lacrosse
 marathon
 martial arts / combat / fighting
@@ -11626,7 +11715,7 @@ taekwondo
 tag
 freeze tag
 tennis
-volleyball
+volleyball / volley
 wakeboarding
 decathlon
 heptathlon
@@ -11649,6 +11738,18 @@ gi
 snowboard
 base / plate
 trapeze
+curling stone
+punching bag
+exercise ball
+bodyboarding / boogieboarding
+moon hopper / space hopper / skippyball
+handlebar
+bodyboard / boogie board
+springboard
+headgear
+beachball
+binding
+boule
 mallet
 rein
 pommel horse
@@ -11656,7 +11757,9 @@ zamboni / ice resurfacer
 shuttlecock / birdie
 hoop
 plastron
-shinguard
+shinguard / shinpad
+knee guard / kneepad
+fletching
 dartboard
 backboard
 foosball table
@@ -11707,11 +11810,12 @@ cue
 iron
 jersey
 jump rope / skipping rope
-kayak
+kayak / qajaq
 longboard
 pad
 pickleball
 puck
+hockey ball
 racket / racquet / paddle
 skate
 skateboard
@@ -11738,7 +11842,9 @@ airbus / aerospatiale
 biplane
 catamaran
 blimp / airship
+cupra
 maserati
+peugeot
 buick
 abadal
 maybach
@@ -11803,7 +11909,7 @@ dinghy
 steamboat / steamship
 caboose
 tugboat
-chevrolet / chevy
+chevrolet / chevy / corvette
 boxcar
 starship
 cessna
@@ -11846,7 +11952,7 @@ cybercab / robotaxi
 dreadnought
 pontoon
 coach charabanc
-convertible
+convertible / ragtop
 coupé
 crane
 cruise ship
@@ -11879,7 +11985,7 @@ jet
 jetpack
 jetski
 jinrikisha / jinricksha / jinrickshaw / jinriksha
-kayak
+kayak / qajaq
 komatik
 landaulet / landaulette
 lexus
@@ -11953,7 +12059,7 @@ trolley / trolleybus / trolley coach / trackless tram / road tram
 truck / lorry
 tuk-tuk
 uber / lyft
-ufo / uap
+ufo / uap / saucer
 unicycle / monocycle
 ute / utility vehicle
 maglev
@@ -11963,7 +12069,6 @@ wagon / waggon / bandwagon
 wagonette / waggonette
 warship / battleship
 frigate
-wheel / tire / tyre
 wheelbarrow
 wheelchair
 wheeler
@@ -11984,6 +12089,7 @@ theorbo
 contrabass
 ganzá
 flexatone
+bandoneon / bandonion
 güiro
 bağlama / saz / tambura / bozuk
 bandura
@@ -12238,14 +12344,13 @@ zither
 & stationery
 & computer parts
 & storage mediums
-& chess pieces
 & furnishings
 & kitchenware
 & containers
 & personal care
 & prints
 & toys
-gear / cog
+gear / cog / cogwheel
 stash
 cache
 cross / crucifix
@@ -12276,7 +12381,7 @@ paper towel
 pivot
 rag
 roll
-roof
+roof / rooftop
 stepladder / step stool
 stud
 wall
@@ -12298,6 +12403,7 @@ roomba
 sewing machine
 shoe dryer / boot dryer
 sterilizer / autoclave
+smoker
 centrifuge
 trouser press
 waffle maker / waffle iron
@@ -12338,7 +12444,7 @@ processor
 grindstone
 freezer
 fridge / refrigerator "is yours running?"
-fryer / frier "rev up those ^s!"
+fryer "rev up those ^s!"
 furnace
 grill / grille / barbie / barbecue / bbq / barbeque
 heater / radiator
@@ -12370,7 +12476,7 @@ chinois
 baller
 mezzaluna
 microplane
-piping bag / decorating bag / pastry bag
+piping bag / decorating bag / pastry bag / nozzle
 splayd "this is a spoon, knife, and fork all in one!"
 spatula
 scoop
@@ -12378,7 +12484,7 @@ ladle
 skewer
 knife
 spoon
-fork
+fork "commonly found in kitchen"
 cleaver
 whisk
 frother
@@ -12397,6 +12503,7 @@ brush
 scissors / shears
 strainer / colander
 measuring spoon
+measuring cup
 press
 hammer
 rolling pin
@@ -12429,13 +12536,18 @@ blender
 bowl
 breadbox
 bundt pan
+sheet pan / baking sheet / cookie sheet
+ramekin
+saucer
 cake mold / cake pan
 cauldron
-chalice
+chalice / grail
 churn
 coffee maker / brewer / coffee machine / keurig
 cork
 cutting board / chopping board
+platter
+dutch oven / dutch pot / casserole dish
 dish
 egg timer
 flask
@@ -12491,6 +12603,10 @@ pint
 tiffin / dabba
 brazier
 can
+jerrycan / jerrican
+bindle
+compartment
+piggy bank
 hod
 toybox
 pipette / pipet / eyedropper / dropper
@@ -12501,7 +12617,7 @@ cage / birdcage
 bong
 frame / shadow box
 cornucopia
-package
+package / parcel
 cloche
 basket
 beaker
@@ -12537,7 +12653,7 @@ hamper
 hutch
 icebox / cooler / cold closet
 jar
-backpack / knapsack / rucksack / bookbag
+backpack / knapsack / rucksack / bookbag / schoolbag
 locker
 mailbox
 matchbox
@@ -12587,11 +12703,16 @@ partition
 tile / tiling
 curtain rod
 pipe / plumbing
-faucet / tap
+faucet / tap / spigot
 bidet shower / bum gun
 alarm / siren
 awning / overhang
+peephole / peekhole / spyhole / doorhole
 floorboard
+baluster / spindle
+balustrade
+railing / handrail / banister / bannister
+conveyer
 door / doorframe / doorway "does he know about the D-O-R-E.."
 bidet
 threshold
@@ -12608,7 +12729,7 @@ heat pump
 sprinkler
 hinge
 kitchen hood / extractor hood / range hood
-knob / doorknob
+knob / doorknob / door handle
 light / lightbulb / bulb
 mailbox
 mantel / mantelpiece / mantelshelf / mantle
@@ -12629,8 +12750,7 @@ vent
 wallpaper
 boiler / water heater
 window / pane
-sunroof / moonroof
-stairs / staircase
+stairs / staircase / stairway / stairwell
 step / stair
 latch
 cctv / surveillance
@@ -12638,6 +12758,7 @@ doorstop / doorstopper
 
 [furniture]
 armchair
+armrest
 armoire
 banquette
 bassinet / pram
@@ -12645,6 +12766,7 @@ beanbag
 bed
 bedframe
 clock / clockwork
+hob
 bench
 pew
 pool table / billiard table / billiards table
@@ -12695,6 +12817,7 @@ lectern
 loveseat
 lowboy
 mattress
+waterbed
 nightstand
 ottoman
 pantry
@@ -12713,7 +12836,7 @@ sideboard / buffet
 stand
 stool / barstool
 swivel chair / spinny chair / revolving chair
-table
+table / tabletop
 tallboy
 tatami
 television / tv / telly / crt
@@ -12729,19 +12852,27 @@ bunk / bunk bed
 chiffonier / chiffonnier
 vitrine
 
+[playthings]
+& toys
+& sports equipment
+
 [toys]
 & chess pieces
 & board games
+& playing cards
+& tarot cards
 abacus
 figure / figurine
 arcade machine / arcade cabinet
 atari
 balloon
 kong
+fushigi
 wii / wiiu "wii, yes **wii**, would like to play"
 r.o.b.
 slip 'n slide
 binky
+sticky hand
 piñata
 orbeez
 block
@@ -12812,7 +12943,7 @@ kaleidoscope
 kendama
 kite
 laser / lazer / pointer
-lego
+lego / duplo
 marble
 puppet / marionette
 needoh "you're a weirdo if you don't have one"
@@ -12842,7 +12973,7 @@ meta quest / oculus quest / quest
 paddle
 
 [personal care]
-= hygiene
+= hygiene / self care
 blush
 breath freshener
 bronzer
@@ -12850,12 +12981,16 @@ chapstick / balm
 clipper
 color corrector
 hairbrush / brush
-curling iron
+curling iron / curling wand
 douche
 bandage / dressing / bandaid / gauze / plaster
 comb
+blow dryer
 moisturizer
 tourniquet
+nebulizer
+pacifier
+primer
 splint
 dentures
 concealer
@@ -12874,7 +13009,7 @@ contour
 cotton pad / cotton ball
 cotton swab / q-tip
 deodorant / antiperspirant
-massager / vibrator
+massager / massage gun / vibrator
 dye
 eyebrow pencil
 eyelash curler
@@ -12934,6 +13069,13 @@ telescope
 washboard
 catheter
 gadget / gizmo
+megaphone / loudspeaker / bullhorn
+binoculars
+airhorn
+net
+zip tie
+drill bit
+lifebuoy / life preserver / life ring / lifesaver
 walkie-talkie
 timer
 litmus paper
@@ -12947,7 +13089,6 @@ aperture
 camera obscura
 carabiner / karabiner
 crowbar
-dipstick
 key fob / fob
 meterstick
 paintbrush
@@ -12969,7 +13110,6 @@ handcuffs
 peg
 whittle
 gouge
-gps
 power washer / pressure washer
 tracker
 jackhammer / breaker
@@ -12997,7 +13137,7 @@ ground fault indicator
 handle
 hanger
 stethoscope
-match / matchstick
+match / matchstick / matchbook
 landline
 laptop / macbook / chromebook / thinkpad
 hose
@@ -13009,7 +13149,6 @@ boxcutter
 equipment
 device
 flashlight / torch
-engine / motor
 clamp
 clipper
 cellphone / smartphone / iphone / android
@@ -13019,6 +13158,7 @@ astrolabe
 cutter
 calculator / calc
 camera
+camcorder
 tripod
 destapler / staple remover
 anchor
@@ -13034,6 +13174,7 @@ ladder
 ladel
 lawnmower / mower
 leaf blower
+snowblower
 letter opener
 mallet
 measuring tape / tape measure
@@ -13130,7 +13271,7 @@ stripper
 blowtorch
 
 [decor]
-= decorations
+= decorations / decorative
 amphora
 bouquet / posy
 candlestick / candle
@@ -13140,8 +13281,10 @@ curtain / shades / blinds / shutters / drapes
 diploma
 tablecloth
 pillow
-quilt
+quilt / bedspread
 easel
+bobèche
+pinwheel
 jack o'lantern
 bric-à-brac
 stocking
@@ -13151,9 +13294,10 @@ crèche / nativity scene
 tchotchke
 dreamcatcher
 streamer
-trinket / item / knickknack
+trinket / item / knickknack / thingamajig
+heirloom
 lamp
-sign / placard
+sign / signage / placard
 lampshade
 lantern
 mat / placemat / doormat
@@ -13213,6 +13357,7 @@ artifact / artefact / relic
 & fixtures
 & appliances
 & decor
+sleeping bag
 
 [computer parts]
 & logic gates
@@ -13226,9 +13371,11 @@ ethernet
 expansion card
 adapter / dongle
 fan / cooling
+electrode
+button
 joystick
 microchip / chip / ic / integrated circuit
-antenna / antennae
+antenna
 mmu / pmmu
 numpad / keypad
 counter
@@ -13359,6 +13506,121 @@ cloud
 rom / read-only
 compactflash / cf
 
+[vehicle parts]
+= car parts / auto parts
+sprocket / chainwheel
+pedal
+seatbelt
+dashboard / console / instrument panel
+transmission
+windshield
+carburetor
+fender / wing
+windshield wiper / wiper
+cupholder
+armrest
+seat
+bumper
+spoiler
+fog light / fog lamp
+headlight / low beams
+taillight
+rear-view / rear mirror
+side-view / side mirror / door mirror / wing mirror
+mirror
+license plate / plate
+speedometer
+door
+steering wheel / steering
+wheel / tire / tyre
+gearstick / gearshift / gear / stick / shift / lever
+winch
+engine / motor
+spark plug
+suspension
+brake
+filter
+battery
+clutch
+back-up camera / back-up cam
+visor
+grill
+exhaust / emission
+hood / bonnet
+trunk
+frunk "a trunk in the front!"
+lightbar
+brake light
+indicator / signal / hazards
+frame / chassis
+distributor
+radiator
+alternator
+spare
+muffler
+catalytic converter
+dipstick
+vent
+alarm
+antenna
+fuel tank / gas tank / gasoline tank / petrol tank / fuel / gas / gasoline / petrol
+fuel cap / gas cap
+back-up light
+piston
+cylinder
+crankshaft
+differential
+door handle / handle
+serpentine belt / s belt / drive belt
+drive shaft
+floor mat / mat
+mudflap / mudguard / rally flap
+valve
+well
+window
+sunroof / moonroof
+roof
+timing belt
+camshaft
+dashcam
+valve body
+injector
+reservoir
+horn
+gearbox
+starter
+damper / shock absorber
+fan
+fuse
+hub cap
+pillar / post
+handbrake / e-brake / emergency brake / parking brake
+defroster / defogger / demister
+glove compartment
+lug nut
+lug bolt
+gps
+cd player
+lock
+heat shield
+axle
+gauge
+high beams
+odometer
+rim
+column
+airbag
+handlebar
+speaker
+tachometer
+thermometer
+turbocharger / turbo
+hitch
+tailgate
+truck bed / bed
+undercarriage
+warning light / dashboard light
+
 [stationery]
 = stationary
 binder
@@ -13370,6 +13632,7 @@ destapler / staple remover
 envelope
 chalkboard / blackboard
 whiteboard
+smart board
 corkboard
 clipboard
 eraser / rubber
@@ -13398,7 +13661,7 @@ clip / paperclip
 paperweight
 paper cutter / guillotine / paper guillotine
 tray
-pen / fountain pen / gel pen / ballpoint pen / rollerball pen
+pen / fountain pen / gel pen / ballpoint / ballpen / rollerball
 pencil
 pencil case / pencil pouch
 pencil grip / pen grip
@@ -13439,6 +13702,8 @@ metal / metallic
 polyurethane
 polypropylene
 plaid
+graphene
+sandbag / dirtbag
 netherite
 Lucite
 panel / plank
@@ -13457,6 +13722,7 @@ macramé
 carbon fiber
 asbestos / asbestus
 resin
+turpentine / turps
 myrrh / chrism
 linoleum
 cob / cobb / clom
@@ -13620,6 +13886,7 @@ passage
 department
 relief
 spillway
+sundial
 airlock
 wall / stonewall
 booth
@@ -13768,7 +14035,7 @@ drawbridge
 juvie / youth detention center
 cemetery / graveyard
 chamber
-chimney
+chimney / flue
 church
 chapel
 circus
@@ -14025,7 +14292,7 @@ trellis
 mill
 
 [weapons]
-= arms / armament
+= arms / armament / weaponry
 agent orange
 ak-47 / ak47 / ak / kalashnikov
 anthrax
@@ -14036,6 +14303,11 @@ arbalest / arblast
 axe / ax
 flare
 ak-12
+shinai
+greek fire
+sasumata
+voulge
+magnum
 chakram / throwing disc
 ak-74 / ak-74m
 garrote / garrotte / garotte
@@ -14043,6 +14315,9 @@ plumbata / plumbatae / martiobarbuli
 flak
 irbm
 mosin-nagant
+webley
+m1 / garand
+hook sword
 derecho
 rpk
 tranquilizer
@@ -14061,6 +14336,7 @@ urumi
 ikakalaka / konda
 stinkpot
 arrowhead
+macuahuitl
 semtex
 hacksaw
 shrapnel
@@ -14104,7 +14380,7 @@ bow "we've been using bows and **arrow**s for at least 80,000 years"
 boxcutter
 brass knuckles / knuckleduster
 broadsword
-bullet / ammo
+bullet / ammunition / ammo
 candlestick
 cane
 cannon
@@ -14133,7 +14409,8 @@ dynamite
 épée
 excalibur
 fighter jet
-firework
+firework / firecracker
+sawblade
 flail
 flamethrower / flammenwerfer
 flintlock
@@ -14147,7 +14424,7 @@ grenade / frag
 grimoire / spellbook
 guandao
 guillotine
-gun / firearm / pew pew
+gun / firearm / pew pew / blaster
 gunpowder
 halberd
 handgun
@@ -14162,6 +14439,8 @@ karambit
 katana
 katar
 khopesh / khepesh
+shashka / shasqua
+panzerschreck
 knife
 kris
 kunai
@@ -14215,7 +14494,7 @@ mp5
 pitchfork
 poison "in case of emergency, call your region's Poison Control hotline"
 polearm
-poleaxe
+poleaxe / pollaxe
 quarterstaff / quarterstave
 railgun
 rapier
@@ -14337,7 +14616,7 @@ amygdala
 duct
 hump
 ankle
-antenna / antennae
+antenna
 blubber
 gristle
 flab
@@ -14458,7 +14737,7 @@ fallopian tube
 false vocal cords
 fang
 fat
-feather / quill / crest / plumage / plume
+feather / quill / crest / plumage / plume / fletch
 femur
 fiber / fibre
 protein
@@ -15951,6 +16230,7 @@ tumbler
 myr
 voxel
 arcminute
+iq
 milligram
 megabyte
 kilobyte
@@ -16162,6 +16442,11 @@ abc
 abcya
 sprouts
 abercrombie
+peugeot
+trv
+ab video
+kakao
+cygames
 accenture
 acer
 activision / blizzard
@@ -16422,13 +16707,12 @@ gamestop
 gap
 geico
 general mills
-general motors / gm
+general motors / gm / gmc
 gerber
 gillette
 github
 gitlab
 givenchy
-gmc
 godaddy
 golden corral
 goldman sachs
@@ -16895,6 +17179,7 @@ android
 bsd
 chromeos / chrome / chromebook
 cachyos
+graphene
 centos
 hannah montana
 centos stream
@@ -16910,7 +17195,7 @@ aix
 solaris
 templeos / temple
 gentoo
-ios / ipodos / ipados / watchos / tvos / visionos
+ios / ipodos / ipados / watchos / tvos / visionos / carplay
 kali
 kubuntu
 lfs
@@ -17201,6 +17486,11 @@ cotswolds
 yucatán
 north pole
 south pole
+polynesia
+melanesia
+micronesia
+lapland
+korea
 
 [specific waters]
 & oceans
@@ -17243,6 +17533,7 @@ baffin bay
 balearic / iberian
 baltic
 banda
+azov
 marmara
 barents
 bay of bengal / bengal
@@ -17424,6 +17715,7 @@ athabasca
 yarra
 atchafalaya
 jhelum
+buna / bunë / bojana
 chenab
 ravi
 beas
@@ -18002,7 +18294,7 @@ solomon islands
 somalia
 somaliland
 south africa
-south korea / korea
+south korea / rok
 south ossetia / ossetia / alania
 south sudan
 spain
@@ -18490,6 +18782,7 @@ baffin
 bali
 barbuda
 bequia
+edge / edgeøya
 hawaiʻi / hawaii
 bora bora
 grande-terre / maore
@@ -18674,6 +18967,7 @@ ankara
 stanley
 yaren
 oranjestad
+adamstown
 papeete
 antananarivo
 apia
@@ -19490,6 +19784,7 @@ piet
 enact
 amiga e
 hq9+
+intercal
 plankalkül
 recipeml
 simple
@@ -19665,6 +19960,7 @@ reform / liberal / progressive
 masorti / conservative
 mysticism / mystic
 humanism / humanist
+sillyism
 aztec
 amish
 manichaeism / manichaean
@@ -19776,6 +20072,7 @@ merl
 ailany
 aizza / aizzah / aiza / aizah
 ajay / ajai
+cornelia / cornelius / connie / conny
 alan / allen / allan / alanna / alana / alanah / alannah / ilana
 albert / al / bert / elbert / alberto
 alexander / alejandro / alex / alexandria / alexandra / alessandra / alessandro / sandra / sandy / sasha / sascha / alexis / alexei / alexa / alexia / zander / xander / lexi / lexie / lexy
@@ -19957,7 +20254,7 @@ evan
 evelyn / eve / eva / evie
 ezekiel / zeke
 ezra
-fatima / fatimah
+fatima / fatimah / fatma
 felix
 ferdinand / fernando / fernanda
 finn / finlay / finnegan
@@ -20025,7 +20322,7 @@ israel / yisrael
 ivan / ivanka / ivana
 ivy
 j.j.
-jack / jackson / jackie / jacky / jacques / jacqueline / jac
+jack / jackson / jackie / jacky / jacques / jacqueline / jacklyn / jaclyn / jac
 jacob / jakob / jake
 jaiden / jayden / jay
 james / jim / jimmy / jamie / jameson / jimbo
@@ -20132,7 +20429,7 @@ monica / monika / monique / mona
 morgan
 mortimer / morty / mortie
 moses / musa
-muhammad / muhamad / mohammed / mohamed / mohamet / mahamad / ahmad / ahmed / ahmmad / mahmoud / mo / moe
+muhammad / muhamad / mohammed / mohammad / muhammed / mohamed / mohamet / mahamad / ahmad / ahmed / ahmmad / mahmoud / mo / moe
 nadia / nadya / nadine
 nancy
 naomi
@@ -20171,6 +20468,7 @@ perry
 peter / pete / pierre / pedro / retep
 philip / phillip / phil / filip / felipe
 phineas
+ferb
 phoebe
 piper
 polo
@@ -20181,6 +20479,7 @@ raegan
 rahul
 rajesh / raj
 ralph / raul / rudolph / rudy / rudi
+raphael
 randy / randall
 ravi
 raymond / ray
@@ -20197,7 +20496,7 @@ roland / rowland / rowley
 roman / romeo
 romina
 ronald / ron / ronnie / ronny
-rose / rosa / rosie / rosy / rosemary / rosalynn / rosalyn / roosevelt
+rose / rosa / rosie / rosy / rosemary / rosalynn / rosalyn / rosalina / roosevelt
 ross / joss
 rufus
 ruth
@@ -20424,7 +20723,10 @@ acupuncturist
 deprogrammer
 caroler
 marionettist
+tattooist / tattoo artist / mambabatok
 methodologist
+debater
+batter
 ball boy / ball girl / ball kid / ball crew
 batboy / batgirl
 woodworker / carver / wright
@@ -20463,7 +20765,7 @@ goldsmith
 doordasher
 sniper
 fence / moving man
-jedi
+jedi / sith
 receiver
 fencer
 gamer
@@ -20683,7 +20985,7 @@ cardinal
 cardiologist
 caretaker / carer
 carpenter
-cartographer / mapmaker
+cartographer / mapmaker / mapper
 cartoonist
 cashier / clerk / shopkeeper / vendor
 filmmaker
@@ -21272,7 +21574,7 @@ eclipse
 sunrise
 sputnik
 spaceship / rocket / spacecraft
-ufo / uap
+ufo / uap / saucer
 alien / extraterrestrial / et
 void
 cosmic filament
@@ -21653,7 +21955,7 @@ thor
 iris
 hecate
 odin
-frigg
+frigg / frigga
 kalika / kali
 quetzalcōātl
 tyr
@@ -21703,6 +22005,7 @@ notus / notos
 eurus
 aglaea
 thanatos
+kratos / cratus / cratos
 
 [tarot cards]
 = arcana
@@ -21917,6 +22220,10 @@ potential
 pressure
 quantum
 radiation / radioactive
+conduction
+convection
+induction
+renewable
 radio / radar
 solar
 sound / sonic
@@ -21936,9 +22243,11 @@ brucine
 chloride
 polysaccharide
 xanthan
+pesticide / fungicide / herbicide
+creosote
 cyanide
 hemoglobin
-ddt
+ddt / dichlorodiphenyltrichloroethane
 colloid
 aloin / barbaloin
 carnitine
@@ -22157,7 +22466,7 @@ trypsin
 
 [drugs]
 penicillin
-pill / medication / medicine
+pill / medication / medicine / meds
 salbutamol / albuterol / ventolin
 ibuprofen / nurofen / advil / motrin / cuprofen / midol / profen
 acetaminophen / paracetamol / tylenol / panadol / calpol / mapap / theraflu / excedrin
@@ -22963,7 +23272,7 @@ void / inane
 vore
 war
 weakness / weak / frail
-weird / strange / abnormal / obscure / irregular / bizarre / unusual / odd
+weird / strange / abnormal / obscure / irregular / bizarre / unusual / odd / anomaly
 stranger "don't talk to them!"
 werewolf
 wither
@@ -22975,7 +23284,7 @@ zombie / undead
 & love languages
 able / ability
 adorable / cute
-amazing / wonderful / awesome / fabulous / legendary / legend / terrific / magnificent / lovely / remarkable / spectacular / fantastic / cocacolastic
+amazing / wonderful / awesome / fabulous / legendary / legend / terrific / magnificent / lovely / remarkable / spectacular / fantastic / cocacolastic / superb
 angel
 angelic
 apostle
@@ -23011,7 +23320,7 @@ buddha
 celebration / ceremony
 charisma
 clean / hygiene / tidy / neat
-comfort / comfortable / comforted / cozy
+comfort / comfortable / comforted / cozy / snug
 correct / right
 creativity
 culture / cultural
@@ -23161,7 +23470,7 @@ impulsive / capricious
 certainty
 desperate
 cheerfulness / cheerful
-comfort / comfortable / comforted / cozy
+comfort / comfortable / comforted / cozy / snug
 concern / concerned
 confidence / confident / charisma / charismatic / secure / security / gall / bold
 confused / confusion / bewildered / bewilderment / lost / perplexed
@@ -23478,6 +23787,7 @@ maverique
 mogai
 multisexual
 neurogender
+autigender / autisgender
 unlabeled
 abimegender
 amaregender / amare
@@ -23906,16 +24216,16 @@ ra' / ra / raa / ر
 zay / ز
 sin / seen / س
 shin / ش
-sad / ص
+sad / saad / ص
 dad / ض
 za' / za / zaa / xaa / dh / ظ
 'ayn / 'ain / ayn / ain / ayin / ein / ع
 gayn / ghayn / غ
 fa' / fa / faa / ف
 qaf / ق
-kaf / ك
+kaf / kaaf / ك
 lam / laam / ل
-mim / م
+mim / mem / meem / meme / م
 nun / ن
 waw / و
 ya' / ya / yaa / ي
@@ -23936,7 +24246,6 @@ lamed / lamedh / ל
 mem / ם / מ
 samek / samekh / samech / ס
 ayin / ain / ע
-pe / peh / fe / feh / ף / פ / פּ
 tsade / tsadi / sadi / sade / sadhe / ץ / צ
 qof / qoph / koph / ק
 resh / ר
@@ -23948,6 +24257,7 @@ nun / ן / נ
 gimel / ג / גּ
 he / hei / heh / ה
 shin / sin / שׂ / שׁ
+pe / peh / fe / feh / ף / פ / פּ
 
 [symbols]
 = punctuation / special characters
@@ -24217,6 +24527,7 @@ phighting
 agar.io / agar
 slither.io / slither
 i wanna be the guy / iwbtg
+superhot
 dandy's world / dandy
 boshy
 soup
@@ -24425,7 +24736,7 @@ mass effect
 medal of honor
 metal gear solid
 metroid / metroidvania
-minecraft / mc / steve / herobrine "i am typing words and stuff cus i am playing wordslop"
+minecraft / minceraft / mc / steve / herobrine "i am typing words and stuff cus i am playing wordslop"
 minesweeper
 monster hunter
 mortal kombat
@@ -24689,7 +25000,7 @@ inuyasha
 invader zim
 invincible / omniman "are you sure?"
 itzy
-jojo's / jojo / jojo's bizarre adventure / joestar "yare yare daze.."
+jojo's / jojo / jojo's bizarre adventure / jjba / joestar "yare yare daze.."
 jujutsu kaisen / jjk / gojo
 jurassic park / jurassic world
 kagurabachi
@@ -24961,6 +25272,10 @@ leet
 clout
 cocacolastic
 graggle
+shawty
+yumeship
+carcinization
+airhorns
 naur
 despacito
 wawario / wawaluigi
@@ -25406,42 +25721,43 @@ ronaldo / cr7
 тoтя / totya / тотя / totr
 
 [long words]
-antidisestablishmentarianism
+antidisestablishmentarianism / antidisestablishmentarian
 chargoggagoggmanchauggagoggchaubunagungamaugg / chargoggagoggmanchauggauggagoggchaubunagungamaugg
 counterrevolutionaries
 deinstitutionalization
 demisemihemidemisemiquaver
 disproportionableness
+dichlorodiphenyltrichloroethane
+eellogofusciouhipoppokunurious
 electroencephalograph / electroencephalographically
 floccinaucinihilipilification
+fluorotetraferriphlogopite
+gastrocnemiosemimembranous
+hexahectaenneacontakaiheptagon
+hexakosioihexekontahexaphobia
 hippopotomonstrosesquippedaliophobia / hippopotomonstrosesquipedaliophobia / hippopotomonstrosessquipedeliaphobia / sesquipedalophobia
 honorificabilitudinitatibus
 humuhumunukunukuāpuaʻa
 hydrochlorofluorocarbon / difluoromonochloromethane / chlorodifluoromethane
+hyperapobetalipoproteinemia
 immunoelectrophoresis / radioimmunoelectrophoresis
 immunoelectrophoretically
 incomprehensibilities
 laryngotracheobronchitis
+lauwiliwilinukunukuʻoiʻoi
 methionylthreonylthreonylglutaminyl
 methylenedioxymethamphetamine
+nonanonacontanonactanonaliagon
 otorhinolaryngological
 otorhinolaryngologist
 pneumonoultramicroscopicsilicovolcanoconiosis
 prostatoseminalvesiculectomy
-rhombicosidodecahedron / quasirhombicosidodecahedron
 pseudohermaphroditism
 pseudohypoparathyroidism / pseudopseudohypoparathyroidism
+psychophysicotherapeutics / psychophysicotherapeutically
+rhombicosidodecahedron / quasirhombicosidodecahedron
 supercalifragilisticexpialidocious
 transinstitutionalization
-gastrocnemiosemimembranous
-psychophysicotherapeutics / psychophysicotherapeutically
-hyperapobetalipoproteinemia
-hexakosioihexekontahexaphobia
-fluorotetraferriphlogopite
-nonanonacontanonactanonaliagon
-eellogofusciouhipoppokunurious
-hexahectaenneacontakaiheptagon
-lauwiliwilinukunukuʻoiʻoi
 
 [types of words]
 = parts of speech / part of speech / grammar / word types
@@ -25454,6 +25770,7 @@ aptronym / aptonym / euonym
 imperative
 article
 adjunct
+ligature
 keyword
 auxiliary
 isogram
@@ -25651,6 +25968,7 @@ rubik
 alegreya
 font awesome
 albertus
+merriweather
 oswald
 zapfino
 noto

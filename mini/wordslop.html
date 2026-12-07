@@ -1700,7 +1700,7 @@
     a.href = URL.createObjectURL(file);
     const date = new Date();
 
-    const time = date.toLocaleTimeString(undefined, {hour: "numeric"}).replace(/ /g,"").toLowerCase();
+    const time = date.toLocaleTimeString(undefined, {hour: "numeric", minute: "numeric"}).replace(/:/g,";").replace(/ /g,"").toLowerCase();
     const name = `${date.getDate()}-${date.toLocaleDateString(undefined, {month: "long"})}-${time}${time.match(/[a-z]/) ? "" : "00"}`;
     a.download = name+".slop";
     a.click();
@@ -3477,8 +3477,10 @@
     if (saveData.collapsed) panel4.classList.add("collapsed");
     else panel4.classList.remove("collapsed");
 
-    if (saveData.locked) lockInput();
-    else unlockInput();
+    if (!saveData.locked || !hardcore) {
+      unlockInput();
+    }
+    else lockInput();
 
     updateTheme();
     mainInput.value = "";
@@ -3592,6 +3594,7 @@
     let mainForms = [word];
     let formsToCheck = [];
     let isSpecial = {};
+    let fallbackForms = [];
     
     let split = word.split(" ");
     let baseLength = split.length;
@@ -3647,7 +3650,11 @@
             formsToCheck.push(form.slice(0,-1));
             formsToCheck.push(form.slice(0,-1)+"e");
             formsToCheck.push(form.slice(0,-1)+"s");
-            if (form[form.length-2] === form[form.length-3]) formsToCheck.push(form.slice(0,-2));
+            if (form[form.length-2] === form[form.length-3]) {
+              formsToCheck.push(form.slice(0,-2));
+              formsToCheck.push(form.slice(0,-2)+"e");
+              formsToCheck.push(form.slice(0,-2)+"s");
+            }
           }
           formsToCheck.push(form.replace(/[^ \-]ae[^ \-]/g, (m) => m.replace("ae","e")));
           formsToCheck.push(form.replace(/ae$/g, "a"));
@@ -3744,11 +3751,14 @@
           formsToCheck.push(form + "ment");
           formsToCheck.push(form.replace(/a$/g, "ae"));
           formsToCheck.push(form.replace(/ice$/g, "ouse"));
+          formsToCheck.push(form.replace(/yer/g, "ier"));
+          formsToCheck.push(form.replace(/ier/g, "yer"));
         }
         if (form.length >= 5) {
           formsToCheck.push(form.replace(/ly$/g, ""));
           if (form.endsWith("er")) {
             formsToCheck.push(form.replace(/er$/g, ""));
+            formsToCheck.push(form.replace(/ier$/g, "y"));
             if (form[form.length-3] === form[form.length-4]) formsToCheck.push(form.replace(/.er$/g, ""));;
           }
           formsToCheck.push(form + "ist");
@@ -3959,6 +3969,20 @@
         formsToCheck.push(form.replace(/ʻ/g, ""));
         formsToCheck.push(form.replace(/'/g, "ʻ"));
 
+        // compound words
+        if (form.length >= 7 && form.length < 20 && !SPA.data.wordIndex[form]) {
+          for (let length = form.length-3; length >= 3; length--) {
+            // console.log(length)
+            let start = form.slice(0,length);
+            let end = form.slice(length);
+            if (SPA.data.wordIndex[start] && SPA.data.wordIndex[end]) {
+              fallbackForms.push(end);
+              fallbackForms.push(start);
+              // console.log("COMPOUND:",start,end);
+            }
+          }
+        }
+
         const dupeMatch = form.match(/^(.+)\1+$/);
         if (dupeMatch !== null) {
           formsToCheck.push(dupeMatch[1]);
@@ -4023,7 +4047,14 @@
     saveData.changedWords = {};
     mainForms.forEach(m => delete forms[m]);
     let formKeys = mainForms.concat(Object.keys(forms));
-    for (let i = 0; i < formKeys.length; i++) {
+    for (let i = 0; i <= formKeys.length; i++) {
+      if (i === formKeys.length) {
+        if (fallbackForms.length && !resultCount) {
+          formKeys = formKeys.concat(fallbackForms);
+          fallbackForms = [];
+        }
+        else break;
+      }
       const form = formKeys[i];
       const groups = SPA.data.wordIndex[form];
       if (SPA.data.groups[form] !== undefined) {
@@ -4745,10 +4776,13 @@
           updateInputOverlay();
         }
       }
+      else if (e.key === "Enter") {
+        playAudio("type3");
+      }
 
 
       if ((e.metaKey && e.key !== "Backspace") || e.ctrlKey) return;
-      if (e.key.length !== 1 && (e.key !== "Backspace" || !e.target.value)) return;
+      if (e.key.length !== 1 && (e.key !== "Backspace" || !e.target.value) && !(e.target.hasAttribute("contenteditable"))) return;
 
       if (keyIsDown[e.key] && e.key !== "Backspace") return;
       keyIsDown[e.key] = Date.now();
