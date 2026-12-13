@@ -1637,7 +1637,10 @@
     updateTheme(undefined);
 
     for (const group in saveData.found) {
-      if (!SPA.data.groups[group]) delete saveData.found[group];
+      if (!SPA.data.groups[group]) {
+        if (SPA.data.groupRenames[group]) saveData.found[SPA.data.groupRenames[group]] = saveData.found[group];
+        delete saveData.found[group];
+      }
     }
 
     try {
@@ -1667,7 +1670,7 @@
   function resetUnrecognized(confirmed) {
     if (!confirmed) {
       closeTab();
-      if (resetting !== "unrecognized") logMessage(`do you want to erase all unrecognized words? type "**clear unrecognized**"" to confirm`, 1);
+      if (resetting !== "unrecognized") logMessage(`do you want to erase all unrecognized words? type "**clear unrecognized**" to confirm`, 1);
       resetting = "unrecognized";
       return;
     }
@@ -1736,6 +1739,11 @@
     if (!data.found) return;
 
     for (const group in data.found) {
+      if (SPA.data.groupRenames[group]) {
+        data.found[SPA.data.groupRenames[group]] = data.found[group];
+        delete data.found[group]
+        continue;
+      }
       for (const word in data.found[group]) {
         if (data.found[group][word] === 1) data.found[group][word] = true;
       }
@@ -2957,8 +2965,11 @@
     panel4.querySelectorAll("span.clickable").forEach(span => {
       const group = span.getAttribute("data-group");
       const word = span.getAttribute("data-word");
+      span.addEventListener("mousedown", () => {
+        lastHoverT = Date.now() + 50;
+      })
       span.addEventListener("mouseover", (e) => {
-        if (mouseIsDown && lastHover !== span && Date.now() - lastHoverT > 30) {
+        if (mouseIsDown && lastHover !== span && lastHoverT && Date.now() - lastHoverT > 50) {
           lastHover = span;
           lastHoverT = Date.now();
           if (word !== null && !keyIsDown["Alt"]) inspectWord(word, group);
@@ -3401,6 +3412,10 @@
           const v = saveData.found[group][word];
           delete saveData.found[group][word];
           if (SPA.data.wordIndex[word]) sendWord(word, true);
+          if (Array.isArray(v)) v.forEach(form => {
+            if (form === "_main") return;
+            sendWord(form, true)
+          })
         }
         else if (Array.isArray(saveData.found[group][word]) && !Array.isArray(value)) {
           const v = saveData.found[group][word];
@@ -3633,6 +3648,7 @@
         }
         if (form.match(/[shx]$/)) formsToCheck.push(form+"es");
         else if (form.length >= 3) formsToCheck.push(form+"s");
+        if (form.length === 3) formsToCheck.push(form.replace(/([b-df-hj-np-tv-z])s/g,"$1"));
         if (form.length >= 4) {
           formsToCheck.push(form.replace(/er$/g, "e"));
         }
@@ -3671,10 +3687,15 @@
           formsToCheck.push(form.replace(/u[lr]/g, m => "ou"+m.slice(-1)));
           formsToCheck.push(form.replace(/ou[lr]/g, m => "o"+m.slice(-1)));
           formsToCheck.push(form.replace(/o[lr]/g, m => "ou"+m.slice(-1)));
+          formsToCheck.push(form.replace(/ve$/g, "ution"));
+          formsToCheck.push(form.replace(/([b-df-hj-np-tv-z])re/g,"$1er"));
+          formsToCheck.push(form.replace(/([b-df-hj-np-tv-z])er/g,"$1re"));
+          formsToCheck.push(form + "ity");
         }
         if (form.length >= 6) {
           if (form.endsWith("ing")) {
             formsToCheck.push(form.replace(/ing$/g, ""));
+            formsToCheck.push(form.replace(/ings$/g, ""));
             if (form[form.length - 4] === form[form.length - 5]) formsToCheck.push(form.replace(/.ing$/g, ""));
           }
           if (form.endsWith("ity")) {
@@ -3696,9 +3717,12 @@
             formsToCheck.push(form.replace(/uous$/, ""));
             formsToCheck.push(form.replace(/ious$/, "ion"));
             formsToCheck.push(form.replace(/ious$/, "y"));
+            formsToCheck.push(form.replace(/ious$/, "iant"));
           }
           formsToCheck.push(form.replace(/uously$/, ""));
           formsToCheck.push(form.replace(/sis$/, "size"));
+          formsToCheck.push(form.replace(/sis$/, "se"));
+          formsToCheck.push(form.replace(/se$/, "sis"));
           formsToCheck.push(form.replace(/sis$/, "tic"));
           formsToCheck.push(form.replace(/tic$/, "sis"));
           formsToCheck.push(form.replace(/tic$/, "size"));
@@ -3719,11 +3743,35 @@
           formsToCheck.push(form.replace(/ing$/g, "ition"));
           formsToCheck.push(form.replace(/sis$/g, "ses"));
           formsToCheck.push(form.replace(/ses$/g, "sis"));
+          formsToCheck.push(form.replace(/able$/g, "ability"));
+          formsToCheck.push(form.replace(/able$/g, ""));
+          formsToCheck.push(form.replace(/ary$/g, "arize"));
+          formsToCheck.push(form.replace(/le$/g, "lity"));
+          formsToCheck.push(form + "iture");
+          formsToCheck.push(form.replace(/ings$/g, "s"));
+          formsToCheck.push(form.replace(/ings$/g, ""));
+          formsToCheck.push(form.replace(/ings$/g, "e"));
+          formsToCheck.push(form.replace(/ings$/g, "es"));
+          formsToCheck.push(form.replace(/tions$/g, "t"));
+          formsToCheck.push(form.replace(/iant$/g, "ious"));
+          formsToCheck.push(form.replace(/^en/g, "in"));
+          formsToCheck.push(form.replace(/^in/g, "en"));
+          formsToCheck.push(form.replace(/ en/g, " in"));
+          formsToCheck.push(form.replace(/ in/g, " en"));
+          formsToCheck.push(form.replace(/^em/g, "im"));
+          formsToCheck.push(form.replace(/^im/g, "em"));
+          formsToCheck.push(form.replace(/ em/g, " im"));
+          formsToCheck.push(form.replace(/ im/g, " em"));
         }
         formsToCheck.push(form.replace(/in'$/g, ""));
         formsToCheck.push(form.replace(/in'$/g, "e"));
+        if (form.length >= 2) {
+          formsToCheck.push(form + "able");
+          formsToCheck.push(form + "ability");
+        }
         if (form.length >= 3) {
           formsToCheck.push(form + "ing");
+          formsToCheck.push(form + "ings");
           if (form.endsWith("y")) {
             formsToCheck.push(form.slice(0,-1) + "ies");
             formsToCheck.push("the " + form.slice(0,-1) + "ies");
@@ -3735,24 +3783,32 @@
           formsToCheck.push(form.replace(/ze/g, "se"));
           formsToCheck.push(form.replace(/se/g, "ze"));
           formsToCheck.push(form.replace(/ie$/g, "ying"));
+          formsToCheck.push(form + "ment");
         }
         if (form.length >= 4) {
           formsToCheck.push(form + form.slice(-1) + "ing");
-          if (form.endsWith("e")) formsToCheck.push(form.slice(0,-1) + "ing");
+          formsToCheck.push(form + form.slice(-1) + "ings");
+          if (form.endsWith("e")) {
+            formsToCheck.push(form.slice(0,-1) + "ing");
+            formsToCheck.push(form.slice(0,-1) + "ings");
+          }
           formsToCheck.push(form.replace(/ted$/g, "tion"));
-          formsToCheck.push(form.replace(/tion$/g, "ted"));
-          formsToCheck.push(form.replace(/tion$/g, "t"));
           formsToCheck.push(form.replace(/t$/g, "tion"));
           formsToCheck.push(form.replace(/y$/g, "iness"));
           formsToCheck.push(form.replace(/te$/g, "ted"));
           formsToCheck.push(form.replace(/ted$/g, "te"));
           formsToCheck.push(form + "ence");
           formsToCheck.push(form + "ance");
-          formsToCheck.push(form + "ment");
           formsToCheck.push(form.replace(/a$/g, "ae"));
           formsToCheck.push(form.replace(/ice$/g, "ouse"));
           formsToCheck.push(form.replace(/yer/g, "ier"));
           formsToCheck.push(form.replace(/ier/g, "yer"));
+          formsToCheck.push(form + "ish");
+          formsToCheck.push(form.replace(/y$/g, "iance"));
+          formsToCheck.push(form.replace(/y$/g, "iant"));
+          formsToCheck.push(form + "io");
+          formsToCheck.push(form + "!");
+          formsToCheck.push(form + "!!");
         }
         if (form.length >= 5) {
           formsToCheck.push(form.replace(/ly$/g, ""));
@@ -3761,6 +3817,8 @@
             formsToCheck.push(form.replace(/ier$/g, "y"));
             if (form[form.length-3] === form[form.length-4]) formsToCheck.push(form.replace(/.er$/g, ""));;
           }
+          formsToCheck.push(form.replace(/tion$/g, "ted"));
+          formsToCheck.push(form.replace(/tion$/g, "t"));
           formsToCheck.push(form + "ist");
           formsToCheck.push(form + "ism");
           formsToCheck.push(form + "istic");
@@ -3772,6 +3830,11 @@
           formsToCheck.push(form.replace(/u/g, "you"));
           formsToCheck.push(form.replace(/ur/g, "your"));
           formsToCheck.push(form.replace(/ur/g, "you're"));
+          formsToCheck.push(form.replace(/ing$/g, "in'"));
+          formsToCheck.push(form.replace(/in'$/g, "ing'"));
+          formsToCheck.push(form.replace(/ing$/g, "s"));
+          formsToCheck.push(form + "y");
+          formsToCheck.push(form + "ily");
         }
         formsToCheck.push(form.replace(/'s/g, "s"));
         formsToCheck.push(form.replace(/'s ?/g, ""));
@@ -3793,9 +3856,6 @@
         }
         formsToCheck.push(form.replace(/^(an?|the) +/g, ""));
         if (!form.startsWith(".") && !form.match(/^[\d\.e\-+]+$/)) formsToCheck.push(form.replace(/[,\.]/g, ""));
-        formsToCheck.push(form.replace(/ing$/g, "in'"));
-        formsToCheck.push(form.replace(/in'$/g, "ing'"));
-        formsToCheck.push(form.replace(/ing$/g, "s"));
         if (form.length >= 7) {
           formsToCheck.push(form.replace(/ion$/g, "ing'"));
           formsToCheck.push(form.replace(/ion$/g, ""));
@@ -3840,6 +3900,10 @@
           formsToCheck.push(form.replace(/ise$/g, "isation"));
           formsToCheck.push(form.replace(/ize$/g, "isation"));
           formsToCheck.push(form.replace(/ise$/g, "ization"));
+          formsToCheck.push(form.replace(/ize$/g, "ist"));
+          formsToCheck.push(form.replace(/ise$/g, "ist"));
+          formsToCheck.push(form.replace(/ist$/g, "ize"));
+          formsToCheck.push(form.replace(/ist$/g, "ise"));
           formsToCheck.push(form.replace(/e$/g, "ing"));
           formsToCheck.push(form.replace(/ation$/g, ""));
           formsToCheck.push(form.replace(/ation$/g, "e"));
@@ -3847,6 +3911,9 @@
           formsToCheck.push(form.replace(/ations$/g, "es"));
           formsToCheck.push(form.replace(/ations$/g, ""));
           formsToCheck.push(form.replace(/ations$/g, "e"));
+          formsToCheck.push(form.replace(/ations$/g, "at"));
+          formsToCheck.push(form.replace(/ations$/g, "ate"));
+          formsToCheck.push(form.replace(/ations$/g, "ates"));
           formsToCheck.push(form.replace(/e$/g, "ation"));
           formsToCheck.push(form.replace(/ence$/g, ""));
           formsToCheck.push(form.replace(/ence$/g, "ent"));
@@ -3855,7 +3922,13 @@
           formsToCheck.push(form.replace(/ia$/g, "ic"));
           formsToCheck.push(form.replace(/ia$/g, "ical"));
           formsToCheck.push(form.replace(/ic$/g, "ia"));
+          formsToCheck.push(form.replace(/ic$/g, "ical"));
           formsToCheck.push(form.replace(/ical$/g, "ia"));
+          formsToCheck.push(form.replace(/ical$/g, "ic"));
+          formsToCheck.push(form.replace(/ric$/g, "ry"));
+          formsToCheck.push(form.replace(/rical$/g, "ry"));
+          formsToCheck.push(form.replace(/ry$/g, "ric"));
+          formsToCheck.push(form.replace(/ry$/g, "rical"));
           formsToCheck.push(form.replace(/sm$/g, "stic"));
           formsToCheck.push(form.replace(/stic$/g, "sm"));
           formsToCheck.push(form.replace(/ption$/g, "e"));
@@ -3899,6 +3972,19 @@
             formsToCheck.push(form.replace(/ition$/g, ""));
             if (form.slice(-6,-5) === form.slice(-7,-6)) formsToCheck.push(form.replace(/ition$/g,"").slice(0,-1));
           }
+          formsToCheck.push(form.replace(/arize$/g, "ary"));
+          formsToCheck.push(form.replace(/ish$/g, ""));
+          formsToCheck.push(form + "cy");
+          formsToCheck.push(form.replace(/cy$/g, ""));
+          formsToCheck.push(form.replace(/ution$/g, "ve"));
+          formsToCheck.push(form.replace(/nent$/g, "se"));
+          formsToCheck.push(form.replace(/iance$/g, "y"));
+          formsToCheck.push(form.replace(/ance$/g, "ant"));
+          formsToCheck.push(form.replace(/nce$/g, "ncy"));
+          formsToCheck.push(form.replace(/ncy$/g, "nce"));
+          formsToCheck.push(form.replace(/ant$/g, "ance"));
+          formsToCheck.push(form.replace(/ant$/g, "ancy"));
+          formsToCheck.push(form.replace(/iant$/g, "y"));
         }
         if (form.length >= 9) {
           formsToCheck.push(form.replace(/tration$/g, "ter"));
@@ -3906,6 +3992,14 @@
           formsToCheck.push(form.replace(/ate$/g, ""));
           formsToCheck.push(form.replace(/ate$/g, "e"));
           formsToCheck.push(form.replace(/ation$/g, "e"));
+          formsToCheck.push(form.replace(/ability$/g, "able"));
+          formsToCheck.push(form.replace(/ability$/g, ""));
+          formsToCheck.push(form.replace(/ization$/g, ""));
+          formsToCheck.push(form.replace(/ization$/g, "ize"));
+          formsToCheck.push(form.replace(/isation$/g, ""));
+          formsToCheck.push(form.replace(/isation$/g, "ize"));
+          formsToCheck.push(form.replace(/iture$/g, "se"));
+          formsToCheck.push(form.replace(/iture$/g, ""));
         }
         if (form.length >= 3) {
           formsToCheck.push(form + "ness");
@@ -4049,7 +4143,7 @@
     let formKeys = mainForms.concat(Object.keys(forms));
     for (let i = 0; i <= formKeys.length; i++) {
       if (i === formKeys.length) {
-        if (fallbackForms.length && !resultCount) {
+        if (fallbackForms.length && !resultCount && !duplicate && !duplicateGroup) {
           formKeys = formKeys.concat(fallbackForms);
           fallbackForms = [];
         }
@@ -4354,7 +4448,7 @@
     let warnings = [];
     for (let i = 0; i < lines.length; i++) {
       let line = lines[i].trim();
-      if (!line) continue;
+      if (line.length === 0) continue;
 
       line = line.replace(/\[\[/g, "ESCAPE-1");
       line = line.replace(/\]\]/g, "ESCAPE-2");
@@ -4364,7 +4458,7 @@
       line = line.replace(/""/g, "ESCAPE-8");
       line = line.replace(/::/g, "ESCAPE-9");
 
-      if (line[0] === "#") { //#comments
+      if (line[0].charCodeAt(0) === 35) { //#comments
         if (line[1] === "#") {
           if (line[2] === "#") { //multiline comment
             comment = !comment;
@@ -4420,13 +4514,13 @@
       let desc;
       let propstring;
       
-      if (word.match(/ : /)) {
+      if (word.match(/ : /) !== null) {
         word = word.replace(/ : [^"]+/, (r) => {
           propstring = r.slice(3).trim();
           return " ";
         }).trim();
       }
-      if (word.match(/ "/)) {
+      if (word.match(/ "/) !== null) {
         const split = word.split(/\s+"/);
         word = split[0];
         desc = split[1].slice(0,-1);
@@ -4471,18 +4565,18 @@
         warnings.push(`duplicate in ${group}: ${word}`);
       }
       // pseudo-aliases
-      if (word.match(/ /)) {
+      if (word.match(/ /) !== null) {
         const form = word.replace(/ /g,"");
         if (wordIndex[form] === undefined) wordIndex[form] = {};
         if (wordIndex[form][group] === undefined) wordIndex[form][group] = [word];
       }
       let nfd = word.normalize("NFD");
       if (nfd !== word) {
-        const form = nfd.replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+        const form = nfd.replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/ı/g, "i");
         if (wordIndex[form] === undefined) wordIndex[form] = {};
         if (wordIndex[form][group] === undefined) wordIndex[form][group] = [word];
       }
-      if (word.match(/-/)) {
+      if (word.match(/-/) !== null) {
         const form = word.replace(/-/g," ");
         if (wordIndex[form] === undefined) wordIndex[form] = {};
         if (wordIndex[form][group] === undefined) wordIndex[form][group] = [word];
@@ -4490,16 +4584,16 @@
         if (wordIndex[form2] === undefined) wordIndex[form2] = {};
         if (wordIndex[form2][group] === undefined) wordIndex[form2][group] = [word];
       }
-      if (word.match(/['ʻ]/)) {
+      if (word.match(/['ʻ]/) !== null) {
         const form = word.replace(/['ʻ]/g,"");
         if (wordIndex[form] === undefined) wordIndex[form] = {};
         if (wordIndex[form][group] === undefined) wordIndex[form][group] = [word];
-        if (word.match(/ /)) {
+        if (word.match(/ /) !== null) {
           const form2 = form.replace(/ /g,"");
           if (wordIndex[form2] === undefined) wordIndex[form2] = {};
           if (wordIndex[form2][group] === undefined) wordIndex[form2][group] = [word];
         }
-        if (word.match(/ʻ/)) {
+        if (word.match(/ʻ/) !== null) {
           const form2 = form.replace(/ʻ/g,"'");
           if (wordIndex[form2] === undefined) wordIndex[form2] = {};
           if (wordIndex[form2][group] === undefined) wordIndex[form2][group] = [word];
@@ -4510,7 +4604,7 @@
           }
         }
       }
-      if (word.match(/[.?!]/)) {
+      if (word.match(/[.?!]/) !== null) {
         const form = word.replace(/[.?!] ?/g,"");
         if (wordIndex[form] === undefined) wordIndex[form] = {};
         if (wordIndex[form][group] === undefined) wordIndex[form][group] = [word];
@@ -4527,17 +4621,17 @@
         }
         wordIndex[alias][group] = word;
         let nfd = alias.normalize("NFD");
-        if (nfd !== alias) {
-          const form = nfd.replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+        if (nfd !== alias || alias.match(/[ıđ]/) !== null) {
+          const form = nfd.replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/ı/g, "i");
           if (wordIndex[form] === undefined) wordIndex[form] = {};
           if (wordIndex[form][group] === undefined) wordIndex[form][group] = [word, alias];
         }
-        if (alias.match(/ /)) {
+        if (alias.match(/ /) !== null) {
           const form = alias.replace(/ /g,"");
           if (wordIndex[form] === undefined) wordIndex[form] = {};
           if (wordIndex[form][group] === undefined) wordIndex[form][group] = [word, alias];
         }
-        if (alias.match(/-/)) {
+        if (alias.match(/-/) !== null) {
           const form = alias.replace(/-/g," ");
           if (wordIndex[form] === undefined) wordIndex[form] = {};
           if (wordIndex[form][group] === undefined) wordIndex[form][group] = [word, alias];
@@ -4545,7 +4639,7 @@
           if (wordIndex[form2] === undefined) wordIndex[form2] = {};
           if (wordIndex[form2][group] === undefined) wordIndex[form2][group] = [word, alias];
         }
-        if (alias.match(/'/)) {
+        if (alias.match(/'/) !== null) {
           const form = alias.replace(/'/g,"");
           if (wordIndex[form] === undefined) wordIndex[form] = {};
           if (wordIndex[form][group] === undefined) wordIndex[form][group] = [word, alias];
@@ -4555,7 +4649,7 @@
             if (wordIndex[form2][group] === undefined) wordIndex[form2][group] = [word, alias];
           }
         }
-        if (alias.match(/\./)) {
+        if (alias.match(/\./) !== null) {
           const form = alias.replace(/\. ?/g,"");
           if (wordIndex[form] === undefined) wordIndex[form] = {};
           if (wordIndex[form][group] === undefined) wordIndex[form][group] = [word, alias];
@@ -4810,8 +4904,8 @@
     });
     document.querySelector(".doodle.mute").addEventListener("click", () => {
       setTimeout(() => {
-        saveState();
         playAudio("mouse1");
+        saveState();
       }, 10);
     });
     document.querySelector(".doodle.theme").addEventListener("click", () => {

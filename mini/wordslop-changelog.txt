@@ -1,3 +1,13 @@
+[12 Dec 2026]
+- 3 new groups: ||finance, medical conditions (containing disorders and disease), headwear (split from accessories)||
+- over 800 words
+- 1 new selfie by Cirsqn
+- improved support for Turkish letter ı
+- renamed ||money|| group to ||currencies||
+- renamed ||storage mediums|| group to ||storage media||
+- more word inflections: ||fibre -> fiber|| ||enquire -> inquire|| ||availability -> available|| ||summary -> summarize|| ||wealth -> wealthy|| ||volatile -> volatility|| ||capitalization -> capitalize|| ||expenditure -> expend|| ||bull -> bullish|| ||save -> savings|| ||ratings -> rate|| ||resolution -> resolve|| ||synergist -> synergize|| ||deviant -> deviance|| ||deviance -> deviancy|| ||ads -> ad|| ||symmetrical -> symmetry||
+- fix: some synonyms are removed if main word is moved to a new group
+
 [6 Dec 2026]
 - new groups: ||vehicle parts||
 - supergroup ||playthings||, containing ||toys and sports equipment||
