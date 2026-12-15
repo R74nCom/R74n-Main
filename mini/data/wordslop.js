@@ -27266,7 +27266,6 @@ SPA.data.dailyExamples = {
 "holidays": "christmas|🎄",
 "prints": "newspaper|🗞️",
 "constellations": "big dipper|♎️",
-"cats": "jaguar|🐈",
 "furniture": "chair|🪑",
 "symbols": "comma|🔣",
 "cooking methods": "broil|🍳",
