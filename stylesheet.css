@@ -64,6 +64,11 @@ body {
 	src: url('https://r74n.com/cook/fonts/VT323-Regular.ttf') format('truetype');
 	font-feature-settings: "liga" 0;
 }
+@font-face {
+	font-family: 'Pixel';
+	src: url('https://r74n.com/NicoClean.ttf') format('truetype');
+	font-feature-settings: "liga" 0;
+}
 
 *:focus {
   outline: none;
@@ -568,7 +573,7 @@ h2.linkcategory, h3.linkcategory {
 	flex-grow: 0;
     text-align: justify;
 	margin-right: 1em;
-	font-family: 'VT323', Arial, Helvetica, sans-serif;
+	font-family: 'Pixel', 'VT323', Arial, Helvetica, sans-serif;
     font-size: 1em;
     line-height: 0.9;
 }
@@ -996,8 +1001,11 @@ nav.subpages a:hover {
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
 	text-decoration-thickness: 2px;
-	font-family: 'VT323', Helvetica, Arial, sans-serif;
+	font-family: 'Pixel', 'VT323', Helvetica, Arial, sans-serif;
 	font-size: 30px;
+
+	/* font-size: 20px;
+    letter-spacing: 1.5px; */
 }
 .tree details > ul a em.news,
 a .news {
@@ -1129,7 +1137,7 @@ form .honeypot {
 	align-items: center;
 	/* justify-content: center; */
 	flex-direction: column;
-	font-family: 'VT323', 'Courier New', Courier, monospace;
+	font-family: 'Pixel', 'VT323', 'Courier New', Courier, monospace;
 	font-variant-ligatures: no-common-ligatures;
 	font-size: 35px;
 	text-shadow: 0 0 10px black, 0 0 10px black, 0 0 10px black;
@@ -1273,10 +1281,11 @@ body.light:not(.darktheme) .globalDialog {
 	background-size: cover;
 	background-repeat: no-repeat;
 	color: white;
-	font-family: 'VT323';
+	font-family: 'Pixel', 'VT323';
 	font-variant-ligatures: no-common-ligatures;
 	text-align: center;
 	font-size: 40px;
+	/* font-size: 30px; */
 	-webkit-text-stroke: 10px black;
     paint-order: stroke fill;
 	/* text-shadow: 0px 0px 20px black; */
@@ -1351,6 +1360,7 @@ body.light:not(.darktheme) .globalDialog {
 	color: var(--t-text);
 	padding-left: 5px;
 	padding-right: 5px;
+	padding-bottom: 4px;
 	line-height: 1;
 	-webkit-text-stroke: transparent;
 	-webkit-text-stroke: unset;
@@ -1471,11 +1481,11 @@ body.light:not(.darktheme) .globalDialog {
 		scale: 1.01;
 	}
 	.projectGallery > a.new::after {
-		opacity: 1;
+		opacity: 0.9;
 		font-size: 24px;
 	}
 	.projectGallery > a.new.small::after {
-		opacity: 1;
+		opacity: 0.9;
 		font-size: 20px;
 		padding-top: 1px;
 		padding-bottom: 1px;

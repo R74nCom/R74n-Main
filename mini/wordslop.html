@@ -114,6 +114,9 @@
       <span class="clickable needsProgress" onclick="saveFile();">save</span>
       <span class="clickable" onclick="loadFile();">load</span>
     </div>
+    <div id="dailyControls">
+      <span class="clickable" onclick="debugCommands.back();">exit DAILY SLOP</span>
+    </div>
     <input type="file" id="saveUpload" style="display: none;" accept="application/vnd.R74n.wordslop+json, .slop, application/json, .json">
     <input type="file" id="saveMerge" style="display: none;" accept="application/vnd.R74n.wordslop+json, .slop, application/json, .json">
     <!-- <span>settings</span> -->
@@ -337,13 +340,20 @@
     color: rgb(142, 116, 0);
     color: var(--t-l-msg-yellow);
   }
+  main[data-mode="daily"] #panel3 > span.green {
+    color: var(--t-l-msg-yellow);
+  }
+  main[data-mode="daily"] #panel3 > span.green.daily {
+    color: var(--t-l-msg-green);
+  }
   #panel3 {
     padding-bottom: 0.5em;
     margin-top: auto;
     overflow-y: scroll;
     align-items: flex-end;
     height: 37%;
-    flex-direction: column-reverse
+    flex-direction: column-reverse;
+    position: relative;
   }
   #panel7 {
     justify-content: flex-end;
@@ -359,6 +369,9 @@
   }
   main.noProgress #panel6 {
     opacity: 0;
+  }
+  #panel8 {
+    flex-grow: 0;
   }
   #col2, #col3 {
     background: rgba(0, 0, 50, 0.2);
@@ -416,6 +429,7 @@
   #inputOverlay {
     color: rgb(111, 0, 128);
     color: var(--t-l-input);
+    white-space: pre-wrap;
   }
   #panel6 button {
     padding: 1em;
@@ -488,6 +502,9 @@
     background: rgba(255,255,0,0.5);
     background: var(--t-l-new);
   }
+  #panel4 > span.daily {
+    background: var(--t-l-progress);
+  }
   #panel4 > span.meta {
     justify-content: flex-end;
     text-align: right;
@@ -511,10 +528,32 @@
   }
   #panel5 .daily {
     align-items: center;
+    flex-wrap: wrap;
+  }
+  #panel5 .daily.new {
+    color: var(--t-l-input);
+    font-weight: bold;
+  }
+  #panel5 .daily:active span {
+    transform-origin: unset!important;
   }
   #panel5 .daily > span:first-child {
-    margin-right: 0.5em;
+    /* margin-right: 0.5em; */
     text-wrap: nowrap;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  #panel5 .daily.new > span:first-child {
+    text-decoration-thickness: 3px;
+  }
+  #panel5 .daily > span {
+    width: 100%;
+    text-align: center!important;
+  }
+  #panel5 .daily.done {
+    opacity: 0.7;
+    cursor: not-allowed
   }
   #panel4 .iconimg {
     filter: invert(1);
@@ -595,6 +634,7 @@
     margin-bottom: 0.3em;
     overflow-y: scroll;
     word-wrap: anywhere;
+    white-space: pre-wrap;
   }
   #panel5 .menuContent[data-menu="notes"]:empty:after,
   #panel5 .menuContent[data-menu="notes"]:has(br:only-child):after {
@@ -614,8 +654,40 @@
   #panel5 .menuContent:focus-visible {
     outline: none!important;
   }
+  #dailyControls {
+    display: none;
+  }
+  main[data-mode="daily"] #dailyControls {
+    display: unset;
+  }
+  main[data-mode="daily"] #saveControls {
+    display: none;
+  }
+  #panel3 > .dailyTimer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 5px 10px;
+    background: var(--t-l-panel-main);
+    border: solid 3px var(--t-l-panel-3rd);
+    font-size: 1.5em;
+    text-align: left;
+  }
+  #panel2 span button {
+    background: var(--t-l-panel-main);
+    border: 3px solid var(--t-l-panel-3rd);
+    transition: none;
+  }
+  #panel2 span button:hover {
+    filter: none
+  }
+  #panel2 span button:active {
+    filter: none;
+    background: var(--t-l-panel-3rd);
+  }
   .submenu #sidebarLinks,
-  .submenu #saveControls {
+  .submenu #saveControls,
+  .submenu #dailyControls {
     display: none;
   }
   #panel4 > .subtitle {
@@ -668,8 +740,15 @@
   #panel4 .indicator > span {
     margin-left: 4px;
   }
+  
+  main[data-mode="daily"] #statsNotes,
+  main[data-mode="daily"] #progressShare {
+    pointer-events: none;
+    opacity: 0;
+  }
 
-  main[setting-showsloppy="false"] #panel5 .selfies {
+  main[setting-showsloppy="false"] #panel5 .selfies,
+  main[setting-showsloppy="false"] #panel5 .bling {
     display: none;
   }
 
@@ -832,6 +911,7 @@
   .sprite.dupe {
     opacity: 0;
     height: 0px;
+    pointer-events: none;
   }
   .sprite img {
     -webkit-user-drag: none;
@@ -1158,6 +1238,14 @@
       width: 90%;
       max-width: 90%;
     }
+    #panel2 span button {
+      width: 100%;
+      min-width: 100%;
+    }
+    #panel2 > span:has(button) {
+      flex-wrap: wrap;
+      gap: 0;
+    }
   }
 
   @media only screen and (min-width: 900px) {
@@ -1358,13 +1446,15 @@
   let lastInput = "";
   function updateInputOverlay() {
     if (mainInput.value === lastInput) return;
+    if (mainInput.value.trim().length === 0) mainInput.value = "";
     lastInput = mainInput.value;
 
     inputOverlay.innerText = lastInput;
   }
 
   let db;
-
+  let goingBack = false;
+  
   debugCommands = {
     init: () => initGame(),
     promo: (n) => promo(n),
@@ -1374,6 +1464,120 @@
       skipSaving = true;
       saveData.temp = true;
       // debugCommands.clear();
+      closeTab();
+    },
+    back: () => {
+      goingBack = true;
+
+      if (saveData.daily && dailyStarted) {
+        debugCommands.dailyend();
+      }
+
+      let data = R74n.get("Wordslop");
+      
+      if (data) {
+        skipSaving = false;
+        saveData = data;
+        loadFileData(JSON.parse(saveData));
+      }
+    },
+    daily: () => {
+      saveState();
+      commenceDaily = true;
+      tempSettings = JSON.parse(JSON.stringify(saveData.settings));
+      debugCommands.temp();
+    },
+    dailystart: () => {
+      if (dailyInterval) clearInterval(dailyInterval);
+      if (!saveData.daily) return;
+      dailyInterval = setInterval(() => {
+        let now = Date.now();
+        let seconds = 60 - Math.max(0, (now - dailyStarted) / 1000) + dailyTimeAdd;
+        seconds = Math.max(0, seconds);
+        if (seconds <= 0) {
+          debugCommands.dailyend();
+        }
+        let minutes = Math.floor(seconds/60);
+        seconds = Math.floor(seconds-minutes*60);
+        dailyTimer.innerHTML = "<u>"+dailyGroup+"</u><br>"+minutes+":"+seconds.toString().padStart(2,"0");
+      }, 200);
+    },
+    age: () => {
+      document.querySelectorAll("span[data-age]").forEach(m => {
+        let age = parseInt(m.getAttribute("data-age"));
+        age ++;
+        m.setAttribute("data-age", age);
+      });
+      updateMessages();
+    },
+    dailyend: () => {
+      if (dailyInterval) clearInterval(dailyInterval);
+      if (!saveData.daily) return;
+      lockInput();
+      dailyTimer.classList.add("end");
+      debugCommands.age();
+
+      // load data from localstorage
+      let data = R74n.get("Wordslop");
+      // don't parse, just set data.dailyGains to an array of the sent messages
+      if (data) {
+        data = JSON.parse(data);
+        data.dailyGains = saveData.dailySent;
+        data.dailyUnrecognized = saveData.dailyUnrecognize;
+        data.lastDailyDone = dailyNumber;
+        R74n.set("Wordslop", JSON.stringify(data));
+      }
+      // set data.lastDailyDone to dailyNumber
+
+      let r = logMessage("yo", 1);
+      r.innerHTML = "";
+
+      let score = getGroupFound(dailyGroup);
+      let total = getGroupTotal(dailyGroup);
+      let face = score >= 100 ? "🏆" : score >= 60 ? "😏" : score >= 40 ? "😌" : score >= 20 ? "😒" : score >= 10 ? "😔" : "🥺";
+      let coolest = saveData.dailyCoolest || "idk";
+      let message = `#TheDailySlop [${dailyNumber}]
+category: ${dailyGroup} ${(SPA.data.dailyExamples[dailyGroup]||"").replace(/^[^\|]+\|?/, "")}
+score: ${score}/${total} ${face}
+coolest word: ${coolest}`;
+
+      let stop = document.createElement("button");
+      stop.innerText = "< return";
+      stop.addEventListener("click", () => {
+        debugCommands.back();
+      });
+      r.appendChild(stop);
+
+      let copy = document.createElement("button");
+      copy.innerText = "copy results";
+      copy.addEventListener("click", () => {
+        const clipboardItemData = {
+          "text/plain": message,
+        };
+        const clipboardItem = new ClipboardItem(clipboardItemData);
+        navigator.clipboard.write([clipboardItem]);
+        copy.innerText = "copied!";
+      });
+      r.appendChild(copy);
+
+      let share = document.createElement("button");
+      share.innerText = "share";
+      share.addEventListener("click", () => {
+        R74n.share(message);
+      });
+      r.appendChild(share);
+
+      if (!goingBack) {
+        if (score) logMessage(`new words will be added to your progress.`, 1);
+        logMessage(`PAUSE!! you got **${score} words** in **${dailyGroup}**.`, 1);
+      }
+      else goingBack = false;
+    },
+    dailyreset: () => {
+      delete saveData.lastDaily;
+      delete saveData.lastDailyDone;
+      updateStats();
+      saveState();
     },
     t: () => debugCommands.temp(),
     video: (group, reset=true) => {
@@ -1613,7 +1817,7 @@
   skipSaving = false;
   function saveState() {
     if (skipSaving || statGet("score") < 10 || saveData.temp) return;
-    
+
     // let data = JSON.parse(JSON.stringify(saveData));
     let data = saveFile(true);
 
@@ -1777,7 +1981,7 @@
 
     newData = loadFileData(newData, true);
 
-    console.log(newData);
+    // console.log(newData);
     let wordCount = 0;
     for (const group in newData.found) {
       if (!saveData.found[group]) saveData.found[group] = {};
@@ -2195,7 +2399,7 @@
     let btn = panel4.querySelector(`span[data-word="${word.replace(/"/g, "\\\"")}"][data-group="${group.replace(/"/g, "\\\"")}"]`);
     if (!btn) btn = panel4.querySelector(`span[data-word="${word.replace(/"/g, "\\\"")}"]`);
     if (btn) {
-      btn.scrollIntoViewIfNeeded()
+      if (btn.scrollIntoViewIfNeeded) btn.scrollIntoViewIfNeeded()
       popup.style.top = Math.min(btn.offsetTop - panel4.scrollTop, panel4.clientHeight - popup.clientHeight) + "px";
       btn.classList.add("active");
     }
@@ -2240,6 +2444,7 @@
   let hintCooldown = 20;
   function doHint(group, fallback) {
     closeTab();
+    if (saveData.daily) return;
     if (saveData.lastHint && (Date.now() - saveData.lastHint) < hintCooldown*1000) {
       narrate("noHint", "don't be greedy, wait your turn!");
       return;
@@ -2396,7 +2601,6 @@
 
     let given = 0;
     if (!saveData.changedSelfies) saveData.changedSelfies = {};
-    console.log(toGive);
     for (const id in SPA.data.selfies) {
       if (saveData.selfies[id]) continue;
       saveData.selfies[id] = true;
@@ -2495,7 +2699,7 @@
   function lockInput() {
     saveData.locked = true;
     mainInput.disabled = true;
-    mainInput.placeholder = "game over";
+    mainInput.placeholder = saveData.daily ? "time's up!" : "game over";
   }
   function unlockInput() {
     if (saveData.locked) delete saveData.locked;
@@ -2675,15 +2879,16 @@
       e.remove();
     })
 
+    // progress
+    let title = panel4Title;
+    title.classList.remove("group");
+    title.classList.remove("clickable");
+
     if (!saveData.stats.score) {
       checkJumpButton();
       return;
     }
 
-    // progress
-    let title = panel4Title;
-    title.classList.remove("group");
-    title.classList.remove("clickable");
     if (selectedGroup || currentQuery === null) title.classList.remove("search");
     
     if (selectedGroup) {
@@ -2714,7 +2919,7 @@
       if (currentQuery !== null) {
         title.classList.add("search");
       }
-      title.querySelector(".text").innerText = "progress"
+      title.querySelector(".text").innerText = saveData.daily ? "daily slop" : "progress"
     }
 
     title.classList.add("title");
@@ -2751,7 +2956,8 @@
       }
 
       if (SPA.data.groups[selectedGroup] && SPA.data.groups[selectedGroup].subsets) {
-        html += `<span class="clickable filter" onclick="saveData.filterSub = !saveData.filterSub; updateStats(); saveState()">${saveData.filterSub ? "show" : "hide"} subgroups</span>`;
+        let subsets = SPA.data.groups[selectedGroup].subsets.filter(g => saveData.found[g]);
+        if (subsets.length) html += `<span class="clickable filter" onclick="saveData.filterSub = !saveData.filterSub; updateStats(); saveState()">${saveData.filterSub ? "show" : "hide"} subgroups</span>`;
       }
 
       items.sort((a,b) => {
@@ -2773,7 +2979,7 @@
         if (SPA.data.groups[selectedGroup] !== undefined) {
           if (!items.length) html += `<span>nothing yet..</span>`;
           html += `<span class="meta">${getGroupProgress(selectedGroup)}% of ${getGroupTotal(selectedGroup)}</span>`;
-          if (saveData.settings.hints !== false) html += `<span class="clickable hint meta" onclick='doHint("${escapeHTML(selectedGroup)}")'><span class="timer"></span> help me!</span>`
+          if (saveData.settings.hints !== false && saveData.daily !== true) html += `<span class="clickable hint meta" onclick='doHint("${escapeHTML(selectedGroup)}")'><span class="timer"></span> help me!</span>`
         }
         else if (selectedGroup === "themes") {
           let themesCount = 0;
@@ -2893,7 +3099,7 @@
             // html += `<span class="clickable noSelect collapse">${saveData.collapsed ? "" : "^ "}completed ${saveData.collapsed ? "&gt;" : "^"}</span>`;
           }
         }
-        html += `<span class="clickable noSelect${saveData.changedGroups[group] ? " changed" : ""}${percent >= 100 ? " complete" : ""}" data-group="${group}" style="background: linear-gradient(to right, ${saveData.changedGroups[group] ? "var(--t-l-new)" : "var(--t-l-panel-3rd)"} ${100-percent}%, ${saveData.changedGroups[group] ? "var(--t-l-progress-new)" : "var(--t-l-progress)"} ${100-percent}%)"><span>${escapeHTML(group)}</span><span>${percent < 100 ? percent+"%" : "done"}</span></span>`
+        html += `<span class="clickable noSelect${saveData.changedGroups[group] ? " changed" : ""}${percent >= 100 ? " complete" : ""}${(saveData.daily && group === dailyGroup) ? " daily" : ""}" data-group="${group}" ${saveData.daily ? "" : `style="background: linear-gradient(to right, ${saveData.changedGroups[group] ? "var(--t-l-new)" : "var(--t-l-panel-3rd)"} ${100-percent}%, ${saveData.changedGroups[group] ? "var(--t-l-progress-new)" : "var(--t-l-progress)"} ${100-percent}%)"`}><span>${escapeHTML(group)}</span><span>${saveData.daily ? getGroupFound(group) : (percent < 100 ? percent+"%" : "done")}</span></span>`
       })
       let foundCount = 0;
       for (const group in saveData.found) {
@@ -2910,7 +3116,7 @@
         let themesPercent = Math.floor(themesCount / Object.keys(SPA.data.themes).length * 100);
         html += `<span class="clickable noSelect" data-group="themes" style="font-style:italic; background: linear-gradient(to right, var(--t-l-panel-3rd) ${100-themesPercent}%, var(--t-l-progress) ${100-themesPercent}%)"><span>themes</span><span>${themesPercent < 100 ? themesPercent+"%" : "done"}</span></span>`
       }
-      html += `<span class="clickable noSelect" data-group="all" style="font-style:italic; background: linear-gradient(to right, var(--t-l-panel-3rd) ${100-foundPercent}%, var(--t-l-progress) ${100-foundPercent}%)"><span>total</span><span>${foundPercent < 100 ? foundPercent+"%" : "done"}</span></span>`
+      html += `<span class="clickable noSelect" data-group="all" style="font-style:italic; background: linear-gradient(to right, var(--t-l-panel-3rd) ${100-foundPercent}%, var(--t-l-progress) ${100-foundPercent}%)"><span>total</span><span>${saveData.daily ? foundCount : (foundPercent < 100 ? foundPercent+"%" : "done")}</span></span>`
       if (Object.keys(saveData.unrecognized).length) html += `<span class="clickable noSelect${saveData.changedGroups["unrecognized"] === true ? " changed" : ""}" data-group="unrecognized" style="font-style:italic${saveData.changedGroups["unrecognized"] === true ? ';background:var(--t-l-new)' : ''}"><span>unrecognized</span><span>${Object.keys(saveData.unrecognized).length}</span></span>`
       if (saveData.rescued.length) html += `<span class="clickable noSelect${saveData.changedGroups["rescued"] === true ? " changed" : ""}" data-group="rescued" style="font-style:italic${saveData.changedGroups["rescued"] === true ? ';background:var(--t-l-new)' : ''}"><span>rescued</span><span>${saveData.rescued.length}</span></span>`
       // console.log(groups)
@@ -2995,8 +3201,9 @@
         html += `<span class="noSelect" data-stat="${key}"><span>${key}</span> <span>${escapeHTML(value+"")}</span></span>`;
       })
       html += `<span style="height:0">&nbsp;</span>`;
-      html += `<span class="clickable noSelect daily" style="${saveData.lastDaily !== dailyGroup ? "background:var(--t-l-new)" : ""}"><span>DAILY:</span> <span>${dailyGroup}</span></span>`;
-      if (saveData.settings.hints !== false) {
+      if (saveData.daily) html += `<span class="clickable noSelect daily"><span>return to slopping</span></span>`;
+      else html += `<span class="noSelect daily${saveData.lastDaily !== dailyGroup ? " new" : ""}${saveData.lastDailyDone === dailyNumber ? " done" : " clickable"}" style="${saveData.lastDaily !== dailyGroup ? "background:var(--t-l-new)" : ""}"><span>DAILY SLOP #${dailyNumber}:</span><span>${dailyGroup} &gt;</span></span>`;
+      if (saveData.settings.hints !== false && saveData.daily !== true) {
         html += `<span style="height:0">&nbsp;</span>`;
         html += `<span class="clickable noSelect hint"><span>hint please!</span> <span class="timer"></span></span>`;
       }
@@ -3018,12 +3225,30 @@
       panel5.insertAdjacentHTML("beforeend", html);
       let daily = panel5.querySelector("span.daily");
       daily.addEventListener("click", () => {
-        let r = narrate("daily", "words in the **DAILY GROUP** are worth double points!");
+        if (saveData.daily) {
+          debugCommands.back();
+          return;
+        }
+        if (saveData.lastDailyDone === dailyNumber) {
+          logMessage("you already did today's **daily slop**! come back tomorrow?", 1);
+          playAudio("boo");
+          return;
+        }
+
         saveData.lastDaily = dailyGroup;
-        if (saveData.found[dailyGroup] !== undefined) selectedGroup = selectedGroup===dailyGroup ? null : dailyGroup;
-        else if (r === false) narrate("dailyno", "you haven't found **"+dailyGroup+"** yet, try typing one!");
-        updateStats();
+
+        debugCommands.daily();
       });
+      daily.addEventListener("contextmenu", (e) => {
+        if (saveData.found[dailyGroup] !== undefined) {
+          selectedGroup = selectedGroup===dailyGroup ? null : dailyGroup;
+          narrate("daily", "words in the **DAILY GROUP** are worth double points!");
+        }
+        else narrate("dailyno", "you haven't found **"+dailyGroup+"** yet, try typing one!");
+        updateStats();
+        showProgress();
+        e.preventDefault();
+      })
       let hint = panel5.querySelector("span.hint");
       if (hint) hint.addEventListener("click", () => {
         doHint();
@@ -3046,7 +3271,7 @@
           updateStats();
           showProgress();
           e.preventDefault();
-        })
+        });
       }
       let bling = panel5.querySelector("span.bling");
       if (bling) {
@@ -3126,6 +3351,7 @@
 
   function narrate(step, text) {
     if (saveData.messaged[step] === true) return false;
+    if (saveData.daily) return false;
     const msg = logMessage(text);
     saveData.messaged[step] = true;
     saveState();
@@ -3159,7 +3385,7 @@
     text = text.replace(/r74/g, "R74");
 
     let html = escapeHTML(text);
-    html = html.replace(/\*\*\[new\]\*\*/g, (m) => "<strong style='color:darkred;font-style:italic'>[new]</strong>");
+    html = html.replace(/\*\*\[new\]\*\*/g, (m) => saveData.daily ? "" : "<strong style='color:darkred;font-style:italic'>[new]</strong>");
     html = html.replace(/\*\*[^\*]+\*\*/g, (m) => "<strong>"+m.slice(2,-2)+"</strong>");
     html = html.replace(/\*{5}/, "<strong>*</strong>");
     let msg = document.createElement("span");
@@ -3171,6 +3397,8 @@
 
     if (args.group) {
       msg.classList.add("clickable");
+      msg.setAttribute("data-group", args.group);
+      if (saveData.daily && (args.group === dailyGroup || isOfGroup(args.group, dailyGroup))) msg.classList.add("daily");
       msg.addEventListener("click", (e) => {
         if (selectedGroup === args.group) {
           selectedGroup = null;
@@ -3183,7 +3411,7 @@
         panel4.scrollTop = 0;
         panel4Scroll = 0;
         let changedItem = panel4.querySelector("span.changed");
-        if (changedItem) changedItem.scrollIntoViewIfNeeded();
+        if (changedItem && changedItem.scrollIntoViewIfNeeded) changedItem.scrollIntoViewIfNeeded();
       })
     }
 
@@ -3296,14 +3524,25 @@
 
   const dailyStart = new Date(2026, 4, 24);
   let dailyGroup = "animals";
+  const date = new Date();
+  const dailyToday = Math.floor((date - dailyStart) / 1000 / 86400 + 1);
+  // subtract from 610 to "go back in time"
+  const dailyNumber = (dailyToday + 610)-815;
   function updateDaily() {
-    const date = new Date();
-    let dailyToday = Math.floor((date - dailyStart) / 1000 / 86400 + 1);
-    dailyGroup = seedChoose(dailyChoices, dailyToday + 605);
+    dailyGroup = seedChoose(dailyChoices, dailyToday + 610);
   }
   let dailyChoices = [];
+  let letterCoolness = {
+    " ":0,e:1,a:1,i:1,o:1,n:1,r:1,t:1,l:1,s:1,u:1,d:2,g:2,b:3,c:3,m:3,p:3,f:4,h:4,v:4,w:4,y:4,k:5,j:8,x:8,q:10,z:10
+  }
 
   hasProgress = false;
+  commenceDaily = false;
+  dailyTimer = null;
+  dailyInterval = null;
+  dailyStarted = null;
+  dailyTimeAdd = null;
+  tempSettings = null;
   function initGame() {
     skipSaving = true;
     lastMessage = null;
@@ -3316,9 +3555,18 @@
       messaged: {}
       // charms: 0
     }
+
+    if (commenceDaily) {
+      saveData.daily = true;
+      commenceDaily = false;
+    }
+    SPA.main.setAttribute("data-mode", saveData.daily ? "daily" : "normal");
+    if (document.body.classList.contains("darktheme")) saveData.dark = true;
+    if (SPA.muted) saveData.muted = true;
+
     if (!saveData.lastInput) saveData.lastInput = [];
 
-    if (!saveData.settings) saveData.settings = {};
+    if (!saveData.settings) saveData.settings = tempSettings || {};
     settings = saveData.settings;
     const attributes = SPA.main.attributes;
     let removeAttributes = [];
@@ -3331,8 +3579,14 @@
       SPA.main.setAttribute("setting-"+key, settings[key]);
     }
 
-    document.getElementById("panel2").innerHTML = "";
-    document.getElementById("panel3").innerHTML = "";
+    panel2.innerHTML = "";
+    panel3.innerHTML = "";
+    if (saveData.daily) {
+      dailyTimer = document.createElement("span");
+      dailyTimer.className = "dailyTimer";
+      dailyTimer.innerHTML = "<u>"+dailyGroup+"</u><br>1:00";
+      panel3.appendChild(dailyTimer);
+    }
     saveData.messages = saveData.messages.filter(m => m);
     if (saveData.messages.length) {
       saveData.messages.forEach(m => {
@@ -3352,7 +3606,21 @@
       })
     }
     else if (statGet("tries") === 0) {
-      logMessage("ready to make wordslop? try entering **bat** or **rock**.", 1);
+      if (saveData.daily) {
+        let r = logMessage("yo", 1);
+        r.innerHTML = "";
+        let stop = document.createElement("button");
+        stop.classList.add("clickable");
+        stop.innerText = "< cancel";
+        stop.addEventListener("click", () => {
+          debugCommands.back();
+        });
+        r.appendChild(stop);
+        logMessage(`at the end, all new words will be added to your progress!`, 1);
+        logMessage(`this is a timed challenge.`, 1);
+        logMessage(`Daily Slop #${dailyNumber}: **${dailyGroup}**! type words from the group${SPA.data.dailyExamples[dailyGroup] ? ", like **"+SPA.data.dailyExamples[dailyGroup].replace(/\|.+/,"")+"**" : ""}.`, 1);
+      }
+      else logMessage("ready to make wordslop? try entering **bat** or **rock**.", 1);
     }
     updateDaily();
 
@@ -3448,7 +3716,7 @@
     if (currentVersion > saveData.version) {
       const diff = currentVersion - saveData.version;
       news = SPA.data.news.slice(0, diff).concat(news);
-      console.log(news);
+      // console.log(news);
       saveData.version = currentVersion;
     }
     let addedMessage = "";
@@ -3462,6 +3730,7 @@
     saveData.lastGroupTotal = groupTotal;
     if (addedMessage) news.push("since you last played, we added " + addedMessage);
     if (news.length) {
+      news = news.slice(0,6);
       updateMessages();
       if (news.length === 1) logMessage(`news flash! `+news[0], 1);
       else {
@@ -3472,6 +3741,31 @@
         logMessage(`news flash: `+news[news.length-1], 1);
       }
       saveState();
+    }
+
+    if (saveData.dailyGains) {
+      // when returning (init), check if data.dailyGains exists
+      // go through and send each one without a message
+      // log message how many were added from the daily slop
+        // sendWord("a",true) returns a string if word went through, otherwise false
+
+      let count = 0;
+      saveData.dailyGains.forEach(word => {
+        let r = sendWord(word, true);
+        if (r) {
+          count ++;
+          if (count === 1) logMessage("**daily slop**!", 2);
+          logMessage("+"+word, 2);
+        }
+      });
+      if (count) logMessage(`you found **${count} word${count === 1 ? "" : "s"}** during that daily slop!`);
+      delete saveData.dailyGains;
+    }
+    if (saveData.dailyUnrecognized) {
+      saveData.dailyUnrecognized.forEach(word => {
+        saveData.unrecognized[word] = true;
+      });
+      delete saveData.dailyUnrecognized;
     }
 
     saveData.typos = {}; // clear typos
@@ -3517,7 +3811,7 @@
     word = word.replace(/…/g, "...");
     return word;
   }
-  function sendWord(word, skipMessage) {
+  function sendWord(word, skipMessage, skipForms) {
     if (saveData.locked) {
       if (!skipMessage) playAudio("boo");
       return false;
@@ -3536,6 +3830,14 @@
       narrate("blank", "spit it out!");
       return false;
     }
+    if (saveData.daily === true) {
+      if (!dailyStarted) {
+        dailyStarted = Date.now();
+        debugCommands.dailystart();
+      }
+      if (saveData.dailySent === undefined) saveData.dailySent = [];
+      saveData.dailySent.push(word);
+    }
     updateInputOverlay();
 
     if (saveData.sloppy < 0) saveData.sloppy++;
@@ -3553,7 +3855,8 @@
           else playAudio("success");
           saveState();
         }
-        catch {
+        catch (e) {
+          console.log("debug error",e);
           playAudio("boo");
         }
         return;
@@ -3626,6 +3929,8 @@
         // mainForms.push(form);
         formsToCheck.push(form);
 
+        if (skipForms === true) continue;
+
         if (form.length < 4) {}
         else if (form.endsWith("s") && !form.endsWith("ss")) {
           if (form.endsWith("es")) {
@@ -3649,6 +3954,9 @@
         if (form.match(/[shx]$/)) formsToCheck.push(form+"es");
         else if (form.length >= 3) formsToCheck.push(form+"s");
         if (form.length === 3) formsToCheck.push(form.replace(/([b-df-hj-np-tv-z])s/g,"$1"));
+        if (form.length === 4) {
+          formsToCheck.push(form.replace(/y$/g, "e"));
+        }
         if (form.length >= 4) {
           formsToCheck.push(form.replace(/er$/g, "e"));
         }
@@ -3668,8 +3976,10 @@
             formsToCheck.push(form.slice(0,-1)+"s");
             if (form[form.length-2] === form[form.length-3]) {
               formsToCheck.push(form.slice(0,-2));
-              formsToCheck.push(form.slice(0,-2)+"e");
               formsToCheck.push(form.slice(0,-2)+"s");
+            }
+            else {
+              formsToCheck.push(form.slice(0,-2)+"e");
             }
           }
           formsToCheck.push(form.replace(/[^ \-]ae[^ \-]/g, (m) => m.replace("ae","e")));
@@ -3765,10 +4075,6 @@
         }
         formsToCheck.push(form.replace(/in'$/g, ""));
         formsToCheck.push(form.replace(/in'$/g, "e"));
-        if (form.length >= 2) {
-          formsToCheck.push(form + "able");
-          formsToCheck.push(form + "ability");
-        }
         if (form.length >= 3) {
           formsToCheck.push(form + "ing");
           formsToCheck.push(form + "ings");
@@ -3784,6 +4090,8 @@
           formsToCheck.push(form.replace(/se/g, "ze"));
           formsToCheck.push(form.replace(/ie$/g, "ying"));
           formsToCheck.push(form + "ment");
+          formsToCheck.push(form + "able");
+          formsToCheck.push(form + "ability");
         }
         if (form.length >= 4) {
           formsToCheck.push(form + form.slice(-1) + "ing");
@@ -4136,6 +4444,8 @@
     let base;
     let groupAlias;
     let hasActualWord = false;
+    let foundAGroup = false;
+    let foundDaily = false;
     saveData.newGroups = {};
     saveData.changedGroups = {};
     saveData.changedWords = {};
@@ -4157,7 +4467,10 @@
           results[form] = true;
           saveData.newGroups[form] = true;
           saveData.changedGroups[form] = true;
-          statAdd("score", isOfGroup(form, dailyGroup) ? 10 : 5);
+          foundAGroup = true;
+          let isDaily = isOfGroup(form, dailyGroup);
+          if (saveData.daily === true && foundDaily === false && isDaily) foundDaily = form;
+          statAdd("score", isDaily ? 10 : 5);
           narrate("group0", "that's actually an entire group, wow");
         }
         else {
@@ -4172,7 +4485,10 @@
           results[group] = true;
           saveData.newGroups[group] = true;
           saveData.changedGroups[group] = true;
-          statAdd("score", isOfGroup(group, dailyGroup) ? 10 : 5);
+          foundAGroup = true;
+          let isDaily = isOfGroup(group, dailyGroup);
+          if (saveData.daily === true && foundDaily === false && isDaily) foundDaily = group;
+          statAdd("score", isDaily ? 10 : 5);
           narrate("group0", "that's actually an entire group, wow");
         }
         else {
@@ -4209,6 +4525,8 @@
           }
         }
 
+        if (found[word] === 1) found[word] = true;
+        
         if (!alias && Array.isArray(found[word])) {
           if (found[word].includes("_main")) {
             if (!duplicate) duplicate = word;
@@ -4257,6 +4575,7 @@
         resultCount ++;
         saveData.changedWords[word] = true;
         returnWord = returnWord||alias||word;
+        if (saveData.daily === true && foundDaily === false && (group === dailyGroup || isOfGroup(group, dailyGroup))) foundDaily = returnWord;
         hasActualWord = true;
 
         if (!hasFoundGroup && Object.keys(found).length === 1 && (found[Object.keys(found)[0]] === true || found[Object.keys(found)[0]].length === 1)) saveData.newGroups[group] = true;
@@ -4287,7 +4606,11 @@
     }
     if (skipMessage) {}
     else if (Object.keys(results).length) {
-      logMessage(`**${word}** is new!`, 2); //use first form
+      if (saveData.daily && saveData.changedGroups[dailyGroup]) {
+        dailyTimeAdd += 3;
+      }
+      // logMessage(`**${word}** ${saveData.daily ? ((saveData.changedGroups[dailyGroup] || (saveData.newGroups && Object.keys(saveData.newGroups).filter(g => isOfGroup(g, dailyGroup)).length)) ? "counts!" : "doesn't count.") : "is new!"}`, 2);
+      logMessage(`**${word}** ${saveData.daily ? (foundDaily ? "counts!" : "doesn't count.") : "is new!"}`, 2);
       statAdd("forms", 1);
       statAdd("streak", 1);
       if ((!statGet("top streak") || statGet("streak") > statGet("top streak")) && statGet("streak") > 1) statSet("top streak", statGet("streak"));
@@ -4321,22 +4644,22 @@
         }
         if (dailyGroup === group) {
           narrate("daily", "you got a word in the **DAILY GROUP**, so you get double points!")
-          saveData.lastDaily = dailyGroup;
+          // saveData.lastDaily = dailyGroup;
         }
       }
       if (hasAlias) narrate("alias", "you found a synonym of a previous word.");
-      playAudio(hasNewGroup ? "yay" : "success");
+      if (!saveData.daily) playAudio(hasNewGroup ? "yay" : "success");
     }
     else if ((duplicate || saveData.unrecognized[word] || (base && saveData.unrecognized[base])) && !(isSpecial[duplicate] || isSpecial[word || base])) {
       logMessage(`**${duplicate || word || base}**${(duplicate || base) && (duplicate || base) !== word ? " ("+stripQualifier(word, duplicate || base)+")" : ""} already ${saveData.unrecognized[word] ? "tried" : "said"}`, 2);
       statAdd("repeats", 1);
-      playAudio("boo");
+      if (!saveData.daily) playAudio("boo");
       lostStreak = true;
     }
     else if (duplicateGroup && !isSpecial[duplicateGroup]) {
       logMessage(`**${duplicateGroup}** ${(groupAlias || word) !== duplicateGroup ? " ("+stripQualifier(word || groupAlias, duplicateGroup)+")" : ""} already found`, 2, false, {group: duplicateGroup});
       statAdd("repeats", 1);
-      playAudio("boo");
+      if (!saveData.daily) playAudio("boo");
       lostStreak = true;
     }
     else {
@@ -4370,8 +4693,12 @@
         saveData.unrecognized[word] = true;
         saveData.changedGroups["unrecognized"] = true;
         saveData.lastUnrecognized = word;
+        if (saveData.daily === true) {
+          if (saveData.dailyUnrecognize === undefined) saveData.dailyUnrecognize = [];
+          saveData.dailyUnrecognize.push(word);
+        }
       }
-      playAudio("boo");
+      if (!saveData.daily) playAudio("boo");
       lostStreak = true;
     }
 
@@ -4392,10 +4719,10 @@
         else if (streak >= 20) narrate("streaklost", "yikes.. that's a major streak to fumble.");
         delete saveData.stats["streak"];
       }
-      else if (streak >= 40) narrate("streak"+streak, streak+" in a row! i can't handle this anymore!");
-      else if (streak === 30) narrate("streak30", "30 in a row! you're unstoppable.");
-      else if (streak === 20) narrate("streak20", "20 in a row! keep it up.");
-      else if (streak === 10) narrate("streak10", "10 in a row! you're on a roll.");
+      else if (streak >= 40) narrate("streak"+streak, "**"+streak+"** in a row! i can't handle this anymore!");
+      else if (streak === 30) narrate("streak30", "**30** in a row! you're unstoppable.");
+      else if (streak === 20) narrate("streak20", "**20** in a row! keep it up.");
+      else if (streak === 10) narrate("streak10", "**10** in a row! you're on a roll.");
 
       // saveData.charms += Math.min(statGet("streak"), 10);
   
@@ -4404,15 +4731,19 @@
         narrate("plea", "please, just try **bat** or **rock**..")
       }
       if (unrecognized >= 10) {
-        narrate("submit", "you have a lot of unrecognized words.. try using the 'submit' button!");
+        narrate("submit", "you have a lot of **unrecognized** words.. try using the 'submit' button!");
       }
+    }
+
+    if (saveData.daily === true) {
+      playAudio(foundDaily ? "success" : "boo");
     }
 
     checkSelfies();
     updateStats();
     if (!skipMessage) {
       let changedItem = panel4.querySelector("span.changed");
-      if (changedItem) changedItem.scrollIntoViewIfNeeded();
+      if (changedItem && changedItem.scrollIntoViewIfNeeded) changedItem.scrollIntoViewIfNeeded();
     }
     if (!hasProgress && statGet("score")) {
       hasProgress = true;
@@ -4423,9 +4754,26 @@
     }
     saveState();
 
-    updateDaily();
+    if (Object.keys(results).length && (saveData.daily !== true || foundDaily)) {
+      let r = (returnWord||word||true);
 
-    return Object.keys(results).length ? (returnWord||word||true) : false;
+      if (saveData.daily === true && r !== true) {
+        let coolness = 0;
+        coolness += r.length;
+        [...r].forEach(letter => {
+          coolness += letterCoolness[letter] === undefined ? 10 : letterCoolness[letter];
+        });
+        if (coolness > (saveData.dailyCoolness||0)) {
+          saveData.dailyCoolness = coolness;
+          saveData.dailyCoolest = returnWord||word;
+        }
+      }
+      
+      return r;
+    }
+    return false;
+
+    // return Object.keys(results).length ? (returnWord||word||true) : false;
 
     // console.log(formsToCheck);
   }
@@ -4671,16 +5019,14 @@
       })
     }
 
+    dailyChoices = Object.keys(SPA.data.dailyExamples);
+
     SPA.data.total = 0;
     for (const group in SPA.data.groups) {
       const length = Object.keys(SPA.data.groups[group].words).length;
       SPA.data.total += length;
 
       // console.log(group+": "+length)
-
-      if (length >= 20) {
-        dailyChoices.push(group);
-      }
 
       // inverse subsets to supersets
       if (!SPA.data.groups[group].subsets) continue;
@@ -4703,10 +5049,18 @@
           searchBox.focus();
           searchBox.value = "";
           e.preventDefault();
+          playAudio("type2");
         }
         else if (e.code === "Backslash") {
           if (currentMenu === "settings") closeMenu();
           else openSettings();
+          playAudio("type2");
+        }
+        else if (e.code === "Quote") {
+          openStatsMenu("notes");
+          playAudio("type2");
+          let notepad = document.querySelector('.menuContent[data-menu="notes"]');
+          if (notepad) notepad.focus();
         }
         return;
       };
@@ -4838,10 +5192,19 @@
         SPA.main.classList.add("keydown-alt");
       }
 
-      if (currentMenu) {
+      if (e.key === "Escape" && e.target.classList.contains("menuContent")) {
+        closeStatsMenu();
+        mainInput.focus();
+        playAudio("type3");
+      }
+      else if (currentMenu) {
         if (e.key === "Escape") closeMenu();
         if (e.metaKey || e.ctrlKey) return;
         if (e.key.length === 1 || e.key === "Enter") closeMenu();
+        playAudio("type3");
+      }
+      else if (saveData.daily === true && dailyStarted === null && e.key === "Escape" && !mainInput.value) {
+        debugCommands.back();
       }
       else if (e.target === mainInput) {
         if (e.key === "Escape" && !selectedGroup && mainInput.value) {

@@ -1,3 +1,18 @@
+[15 Dec 2026 - THE DAILY SLOP]
+- new mode: the daily slop
+   - starts over with zero words
+   - limited time to type as many words as possible in a group
+   - any new words are unlocked automatically after the round ends
+   - share your daily results!
+   - daily groups still give double points
+- ctrl+quote to open notepad
+- escape to close notepad
+- hiding sloppy in settings also hides bling toggle
+- general polishing
+- fix: notepad removes newlines on firefox
+- fix: some older saves don't load correctly
+- fix: "hide subgroups" button shows even if none are unlocked
+
 [12 Dec 2026]
 - 3 new groups: ||finance, medical conditions (containing disorders and disease), headwear (split from accessories)||
 - over 800 words

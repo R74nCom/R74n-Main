@@ -1,5 +1,6 @@
 SPA.data = {}
 SPA.data.news = [
+   "have you heard? the DAILY SLOP has been revamped!",
    "happy slopmas! like my hat?",
    "a changelog, a feedback form, save merging and more! pls give us ideas",
    "woah, wordslop has **settings** now",
@@ -304,6 +305,7 @@ mischief "a group of magpies"
 batch
 squad
 audience
+posse
 cult
 fleet
 guild
@@ -447,6 +449,7 @@ boy
 nauplius "the larval stage of crustaceans"
 girl
 child
+youngin
 lamb
 smolt
 peachick
@@ -504,7 +507,7 @@ polyp
 puggle / platypup "a baby platypus"
 pup
 pupa / pupate
-puppy
+puppy / ouppy
 sapling
 seedling
 shoat / shote
@@ -569,7 +572,7 @@ clack
 strum
 pop
 bang / bam / pow / boom / kaboom / blam / kablam / kapow
-ching / cha-ching
+ching / cha-ching / ka-ching
 chomp
 choo / choo choo
 clink / clank
@@ -1113,25 +1116,29 @@ sike
 mb
 d'oh
 chill / chillax
+awesomesauce
+awkwardsauce
 lord / lor
+mfw
+dni
 indeed
 abracadabra
 hella
 merry christmas / feliz navidad / joyeux noël / slopmas
 yessir
 oho
-bro / bruh / brah / bruv
+bro / bruh / brah / bruv / bru
 btw
 wololo
 congratulations / congrats "for making the best game of the century?"
 bravo
-cool / rad / awesome / nice / noice / sick / sweet / coolio / tubular / dope / groovy / kool
+cool / rad / awesome / nice / noice / sick / sweet / coolio / tubular / dope / groovy / kool / amazing / amazeballs
 damn / damnit / dammit / dayum / drat / goddamn
 durr
 touché
 dang / dangit
 darn / darnit
-dude
+dude / dood
 duh / duhh / duhhh
 fire
 bingo
@@ -1139,7 +1146,7 @@ exactly
 eh / ehh / ehhh / ehhhh
 booyah / booya
 erm / ermm / ermmm / err / er
-eek / ee / eee
+eek / ee / eee / squee
 mayday
 save our ship / save our souls / sos
 uh huh / yuh huh
@@ -1149,15 +1156,16 @@ eureka
 sksksksk / sksksk / sksk
 ew / eww / ewww / ewwww
 yessum
-for real / fr
+for real / fr / true / tru
 gah
 by jove
 blimey / gorblimey
 gg / good game / gg ez "i'm glad you've enjoyed thus far"
+ez / ezpz
 golly
 good morning / gm "ready to start your day with wordslop?"
 goodbye / bye / bye-bye / farewell / adios / sayonara "see u later"
-goodnight / gn / g'night / gnite "sleep tight!"
+goodnight / gn / g'night / gnite / nighty / nitey / nite "sleep tight!"
 gosh / goodness
 mwah
 brr / brrr / brrrr
@@ -1167,7 +1175,8 @@ rah / rahh / rahhh / rahhhh
 glhf
 i love you / love you / ily / ilysm "as a friend..?"
 fafo "okay tough guy"
-guh / gwuh / buh
+guh / gwuh / buh / bweh / bwuh
+kyaa / kya
 gyatt / gyat "stick it out for the rizzler baaaaahhaahha"
 nevermind / nvm
 ig
@@ -1206,11 +1215,11 @@ y'know / yk
 rsvp
 hallelujah / hallel
 xo / xoxo / xoxoxo
-huh / huhh / huhhh
+huh / huhh / huhhh / whuh
 idc
 idk / i don't know / idunno / dunno "if you need help, try using the **hint** button!"
 ik
-wdym
+wdym / wym / fym
 ikr
 gtg
 jeez / geez / gee
@@ -1223,14 +1232,16 @@ yolo
 huzzah
 sh / shh / shhh / shhhh / shush / hush
 ngl
-no / nope / nah / nahh / nahhh / nay / naw / naur / nein
+no / nope / nah / nahh / nahhh / na / nay / naw / naur / nawr / nein
 oh / ohh / ohhh / ohhhh
 oi / oy
-okay / ok / k / kk / okie / oki
+okay / ok / k / kk / kay / okie / oki / otay
+cowabunga
 omg / omfg / oh my god
 heck
 omw
-oof
+oof / ough
+yadda
 ooh / oooh / ooooh / oo / ooo / oooo / oohh / ooohh
 oops / oopsie / oopsy / whoops / whoopsie / whoopsy
 welp
@@ -1242,7 +1253,9 @@ pst / psst / pssst / pstt / psstt / psssst
 r.i.p.
 rofl / roflmao
 agh / argh / ack / aargh
-arr / arrr / ar "settle down, matey!"
+arr / arrr / ar / yarr / yar / yargh "settle down, matey!"
+awa
+ayaya
 oop
 ofc / of course
 ayo "pause.."
@@ -1255,14 +1268,16 @@ see you later / see you / cya / l8r "alligator"
 toodeloo
 gee willikers
 shoot / shit / crap / shi / shucks
-sorry "it's okay, friend :)"
+sorry / apologies / apolocheese "it's okay, friend :)"
 stfu
 sure / sho
-tbh
+tbh / tbqh
+tmi
 teehee
 thanks / thank you / thx / ty / tysm / gracias / merci "you're welcome!"
 you're welcome / yw
-smh
+smh / smdh
+idgi
 imo / imho
 ttyl
 iirc
@@ -1276,15 +1291,16 @@ yeehaw
 uh / uhh / uhhh
 um / umm / ummm / uhm / uhhm / uhmm
 welcome
-what's up / wassup / wazzup / waddup / 'sup / wsg / wsp "nothing much, you?"
-whatever
+what's up / wassup / wazzup / wazza / waddup / 'sup / wsg / wsp "nothing much, you?"
+whatever / whatevs
+work it / werk it
 woah / whoa
 wow / wowza / waow / wowie / wowzers
 gadzooks
 wtf / wth
 yahoo / wahoo
 yay
-yes / yep / ya / yeah / yea / yup / yuh / yh / ye / yas / yass / eeyup / si / oui
+yes / yep / ya / yeah / yea / yup / yuh / yah / yh / ye / yas / yass / eeyup / si / oui
 yikes
 yippee / yippie "YIPPEEEEE"
 yo "yo"
@@ -1318,7 +1334,7 @@ over
 roger
 period / periodt
 neato / neat
-what / wat / wut / wot / pardon
+what / wat / whut / wut / wot / pardon
 attaboy
 geronimo
 zoinks
@@ -1341,7 +1357,7 @@ ae|aer|aerself|aers
 eir|eirs|emself
 hir|hirs|hirself
 catself|dogself
-nothing
+nothing/nada
 everything
 something / smth
 anything
@@ -1370,7 +1386,7 @@ colonel
 admiral
 lieutenant
 general
-sergeant
+sergeant / sgt
 dear
 chancellor
 esquire / esq
@@ -1703,7 +1719,7 @@ b.c. / b.c.e.
 a.d.
 c.e.
 new / recent / newly / recently / novel / novelty
-old
+old / olden
 tonight
 bedtime
 teatime
@@ -1737,6 +1753,7 @@ coming of age
 wedding
 powwow
 songkran
+mid-autumn / moon festival / mooncake festival
 walpurgisnacht / walpurgis night
 diwali / dipawali / deepavali / deepawali
 lūʻau
@@ -1899,11 +1916,30 @@ halfway
 [actions]
 = verbs / activities
 & cooking methods
+abscond
+conceal
+conclude
+preclude
+corrode
+impeach
+extrude
+siege
+kowtow
+excel
+croon
+flog
+flagellate
+fluctuate
+furnish
+refine
+repent
+avenge
 abandon
 abate
 abduct
 suspect
 predate
+hyperfixate
 trash
 agitate
 abet
@@ -2047,7 +2083,6 @@ barter
 base
 bash
 bask
-bat
 bathe
 battle
 be / been
@@ -2539,7 +2574,7 @@ encode
 encourage
 encroach
 encrypt
-end
+end / cease
 endanger
 endure / endurance
 enforce / mandate
@@ -2852,7 +2887,7 @@ host
 house
 hover
 huddle
-hug / embrace
+hug / embrace / glomp
 hum "you can't hum while plugging your **nose**"
 humiliate
 hump
@@ -3264,7 +3299,7 @@ ply
 pogo
 poison
 poke
-polish
+polish / burnish
 pollinate
 pollute
 ponder
@@ -3570,7 +3605,7 @@ session
 set
 settle
 sever
-sew
+sew / suture
 shag
 shake / shook / shaken
 shame
@@ -3734,7 +3769,7 @@ stitch
 stock
 stomp
 stoop
-stop / cease "can't stop the slop!"
+stop "can't stop the slop!"
 stot
 stow
 strain
@@ -3785,7 +3820,7 @@ swap
 swat
 sway
 swear / swore / sworn
-sweat
+sweat / perspire
 sweep / swept
 sweeten
 swell / swole / swollen
@@ -5040,7 +5075,7 @@ short-faced / arctodus / short-faced bear
 glacier bear / glacier / blue bear
 
 [dogs]
-= dog / doggy / puppy / doggo / pupper / pupperino / canine / canid / pooch / canis / pup / bitch
+= dog / doggy / puppy / ouppy / doggo / pupper / pupperino / canine / canid / pooch / canis / pup / bitch
 "dogs, in the broadest sense"
 aardwolf / maanhaarjakkals
 affenpinscher
@@ -7315,7 +7350,7 @@ lyngbakr
 roc
 krampus
 slugfish
-erinyes / eumenides / furies / dirae
+erinys / erinyes / eumenides / fury / dirae
 pocong
 bonnacon
 kitsune / kittysune
@@ -7349,7 +7384,8 @@ creeper
 skeleton "👀"
 catperson / catboy / catgirl
 wraith
-puppyperson / puppyboy / puppygirl
+puppyperson / puppyboy / puppygirl / dogperson / doyboy / doggirl
+dullahan
 lich
 fursona
 king kong / kong
@@ -9601,7 +9637,7 @@ chop
 ribs
 salami
 salmon
-sausage / frankfurter / frank / hotdog / glizzy / wiener / weiner / banger
+sausage / frankfurter / frank / hotdog / glizzy / wiener / weiner / banger / wurst
 scampi
 scrapple
 seafood / shellfish
@@ -9643,6 +9679,7 @@ keşkek / kashkak / kashkek / keške
 takeout / takeaway / to-go
 barm
 bulgur / borghol
+tartare
 kibbeh
 cabbage roll
 kofta / köfte
@@ -9946,6 +9983,7 @@ water pie
 bear claw
 dariole
 malawah
+twinkie
 tarte tatin
 bagel
 bazlama
@@ -10714,6 +10752,7 @@ peanut butter
 preserve
 ranch
 relish
+pickle
 sauce
 soy / soy sauce / soya / soya sauce
 teriyaki
@@ -11003,6 +11042,7 @@ graph paper
 greeting card / birthday card
 calendar / schedule / agenda
 manuscript
+light novel
 manifesto
 waiver
 catalog / catalogue / menu
@@ -11011,6 +11051,10 @@ mook
 guestbook
 scrapbook
 breviary
+affidavit
+scripture
+recipe
+prenuptial / prenup
 biography
 autobiography
 memoir
@@ -11111,6 +11155,7 @@ prose
 animatic
 trope
 preamble
+visual novel
 canon
 fanon
 edition / version
@@ -11514,6 +11559,8 @@ amulet
 anklet
 hook
 strap
+bustle
+grommet / rivet / eyelet
 henna
 drawstring
 bangle
@@ -11609,6 +11656,7 @@ agal
 babushka
 beanie
 beret
+hood
 bifocals
 blindfold
 bonnet
@@ -11676,9 +11724,12 @@ anorak
 apron
 fursuit
 cowl
-hood
 balaclava
 bandana / bandanna
+hanfu
+babytee
+halter top / halter neck
+mockneck
 shift
 binder
 bralette
@@ -11883,6 +11934,7 @@ gaelic football
 acrobatics
 athletics
 rallycross
+sharpshooting
 broomball
 poohsticks
 bocking / powerbocking
@@ -13240,7 +13292,7 @@ checkerboard / chequerboard
 checker / chequer / draught
 dartboard / dart
 diabolo
-die / dice / d20
+die / dice / d6 / d20
 doll / dolly / barbie
 rock 'em sock 'em
 meeple
@@ -13277,7 +13329,7 @@ kite
 laser / lazer / pointer
 lego / duplo
 marble
-puppet / marionette
+puppet / marionette / animatronic
 needoh "you're a weirdo if you don't have one"
 nes "now you're playing with power!"
 newton's cradle
@@ -13729,7 +13781,7 @@ hardware
 hdmi
 heat sink
 jack
-key
+key / keycap
 keyboard
 pcb / circuit board
 microphone / mic
@@ -14225,6 +14277,7 @@ airlock
 wall / stonewall
 hometown
 xyst / portico
+colosseum
 booth
 rental
 cistern
@@ -14304,6 +14357,7 @@ dwelling
 aviary
 oil rig
 farmland / cropland
+barnyard / farmyard
 dumpster
 cairn
 thrift store / thrift shop
@@ -14512,7 +14566,10 @@ porch
 port / haven
 porta-potty / porta john / portable toilet
 post office / postal
-prison / jail / gaol
+prison / jail / gaol / slammer
+ziggurat
+overpass
+underpass
 pylon
 rail / railway / railroad
 ramp
@@ -14893,6 +14950,7 @@ adam's apple
 adenoid
 acl
 acnestis
+nose bridge
 radula
 orifice
 blemish
@@ -14998,7 +15056,7 @@ meninx / meninges
 choroid plexus
 vomer
 gladiolus
-breast / boob / tit / titty / teet / mammary / booby / bosom / cleavage
+breast / boob / tit / titty / teet / mammary / booby / bosom / cleavage / moob
 pituitary
 bronchi
 bronchiole
@@ -15107,7 +15165,7 @@ glute / gluteal / gluteus
 goosebump "every mammal gets these!"
 gullet
 gums
-gut
+gut / entrails
 hair / bristle / tuft / hackle
 hairline
 hamate
@@ -15280,6 +15338,7 @@ shell
 shin
 shoulder
 shoulder blade
+cellulite
 side
 sideburn
 sinus
@@ -15351,7 +15410,7 @@ voicebox
 vulva / vulvae
 waist
 wart
-wenis / weenus / weenis
+wenis / weenus / weenis / wenus
 whisker
 wing
 wrinkle
@@ -15807,6 +15866,7 @@ as a service / saas
 automation / automate / automated / automatization
 autonomous / robot / robotics
 bluetooth / wireless
+grindset
 cloud
 cryptocurrency / crypto / blockchain / bitcoin / btc / memecoin / shitcoin "$SLOPCOIN TO THE MOON"
 token
@@ -16594,6 +16654,7 @@ karat
 tonne / megagram
 siemens
 tumbler
+ream
 myr
 voxel
 arcminute
@@ -16810,6 +16871,11 @@ portillo's
 allstate
 papa johns
 abc
+sanyo
+fromsoftware
+rhode
+sheglam
+skims
 abcya
 sprouts
 abercrombie
@@ -17227,7 +17293,7 @@ menards
 menchie's
 mentos
 mercedes-benz / mercedes
-meta / facebook
+meta / facebook / fb
 metro-goldwyn-mayer / mgm
 michaels
 michelin
@@ -21252,6 +21318,13 @@ caroler
 quality assurance / qa
 marionettist
 tattooist / tattoo artist / mambabatok
+sharpshooter
+keyboardist
+percussionist
+virtuoso
+geisha / geiko / geigi
+vice president / VP
+cheesemonger
 methodologist
 debater
 batter
@@ -21540,7 +21613,7 @@ archeologist
 goalkeeper / goalie
 flutist / flautist
 parkourist
-client / consumer / customer
+client / consumer / customer / buyer
 clown / zany
 pierrot
 cna
@@ -21874,12 +21947,13 @@ scriptwriter / playwright / screenwriter
 sculptor
 secretary
 senator
-sergeant
+sergeant / sgt
 servant / slave
 server / waiter / waitress / waitstaff
 sheriff
 shogun
 singer / vocalist
+crooner
 broker / dealer
 prophet
 guide
@@ -21899,7 +21973,7 @@ steward / stewardess
 stonemason / mason
 storyteller
 streamer / livestreamer
-student
+student / learner
 graduate / alumnus
 superhero / supe
 supervillain
@@ -21948,10 +22022,11 @@ baby
 boyfriend / bf
 brother / bro / fraternal
 brother-in-law
-child / kid / children / adolescent / minor / offspring / childhood
+child / children / kid / adolescent / minor / offspring / childhood / youngin
 descendant / scion / progeny / lineage
 classmate
 teammate
+metamour
 godbrother
 godsister
 guest
@@ -22015,6 +22090,7 @@ parent / birther
 partner / mate / datemate / theyfriend / joyfriend / darling / sweetheart / sweetie / courtship / significant other / s.o.
 pet
 relationship
+situationship
 roommate
 bridesmaid
 groomsman / usher
@@ -22051,7 +22127,7 @@ teenager / teen
 triplet
 tweenager / tween / preteen
 twin
-uncle
+uncle / unc
 wife / wifey / waifu / housewife
 breadwinner
 middle child
@@ -22059,7 +22135,7 @@ youngest
 bff
 bestie / best friend
 nanny
-adoptee
+adoptee / adopted
 
 [space]
 = cosmos
@@ -22472,6 +22548,7 @@ artemis / diana
 nyx
 theia
 athena / minerva / pallas
+amaterasu
 thetis
 cronus / kronos / saturn
 ægir / hlér / gymir
@@ -23050,6 +23127,7 @@ aspirin / acetylsalicylic acid / asa / ecotrin / bayer
 nyquil
 euthanasia
 phentermine
+anesthesia
 emetic
 suppository
 vicodin
@@ -23173,7 +23251,7 @@ amphetamine / benzedrine / benny / upper
 ayahuasca
 barbiturate / barb
 bath salt
-benzodiazepine / benzo / downer / rohypnol / flunitrazepam / roofie
+benzodiazepine / benzo / downer / rohypnol / flunitrazepam / roofie / lorazepam / ativan
 thc / delta-8
 cbd
 depressant
@@ -23381,6 +23459,7 @@ spiking / roofie
 pin prick
 stabbing
 stalking / doxxing / doxing / creeping
+ddos
 tampering
 tax evasion
 terrorism / terrorist
@@ -24239,7 +24318,7 @@ worship
 
 [love languages]
 service
-touch / physical
+touch / physical / skinship
 time
 gift / present / gift-giving
 affirmation / words / verbal / vocal
@@ -24454,6 +24533,7 @@ abrosexual / abro
 achillean / vincian
 apagender / inersgender / anvisgender
 cupioromantic
+acespec
 aegoromantic
 lunarian
 endogender
@@ -25707,6 +25787,8 @@ animation vs animator / animator vs animation / alan becker
 anime
 chiikawa
 blame!
+bratz
+tmnt / ninja turtles
 arcane
 yu-gi-oh! / yu-gi-oh
 ateez
@@ -25839,7 +25921,7 @@ hololive
 euphoria
 love island
 my hero academia / mha / deku
-my little pony / mlp
+my little pony / mlp / brony
 tally hall
 naruto / boruto
 newjeans
@@ -26076,6 +26158,20 @@ baby boo "she don't call me"
 baby gronk / livvy dunne
 backrooms "i like it in here"
 haaland
+robert loggia
+vaguepost
+3 am "never play wordslop after 3 AM"
+beast mode
+blj / backwards long jump
+bedrotting
+harlem shake
+banger
+side eye
+joever "we're so jack"
+pwn
+sadge
+5head
+tracer "i'm already tracer"
 based
 gloving / degloving
 covfefe "despite the constant negative press"
@@ -26292,7 +26388,7 @@ dat boi "waddup"
 deadass / deadahh
 deez / deez nuts "got em.."
 delulu
-derp
+derp / derpina
 dih
 doge "so word very wow"
 doggo
@@ -26369,12 +26465,12 @@ job application "AHHHHH!"
 john cena "why did you enter a blank word?"
 john pork "will you answer his call?"
 joker / jonkler "why so serious?"
-jumpscare "AHHHHH!"
+jumpscare / screamer "AHHHHH!"
 just walk around / simply walk around "well, it depends on the stud count"
 yessir
-oomf
+oomf / oomfie
 kai cenat
-kappa "everybody spam Kappa in the chat"
+kappa / kapp "everybody spam Kappa in the chat"
 karen "someone call the manager.."
 kawaii
 kendrick / kendrick lamar
@@ -26503,7 +26599,7 @@ tiktokification
 toothless dance
 tralalero / tralala / tralalelo
 bobrito bandito
-troll / trollface / trololo
+troll / trollface / trololo / trolololo
 trolley problem
 ts
 tuff "ts is so tuff"
@@ -26585,7 +26681,10 @@ antonym / opposite
 aptronym / aptonym / euonym
 imperative
 article
+countable
+uncountable
 adjunct
+dingbat
 ligature
 agent
 keyword
@@ -26779,6 +26878,7 @@ courier
 garamond
 georgia
 ubuntu
+curlz
 montserrat
 menlo
 cinzel
@@ -27144,6 +27244,105 @@ SPA.data.selfies = {
 }
 
 SPA.data.bling = {}
+
+SPA.data.dailyExamples = {
+"nuts": "peanut|🥜",
+"cell organelles": "mitochondria|🦠",
+"microorganisms": "bacteria|🧫",
+"footwear": "shoe|👞",
+"us states": "texas|🇺🇸",
+"apples": "granny smith|🍏",
+"headwear": "hat|🎩",
+"stationery": "pencil|✏️",
+"primates": "gorilla|🐒",
+"directions": "right|➡️",
+"biomes": "desert|🏜️",
+"condiments": "ketchup|🫙",
+"appliances": "blender|⏲️",
+"young nouns": "kitten|🐥",
+"bodies of water": "river|💧",
+"seasonings": "pepper|🧂",
+"personal care": "soap|🧼",
+"holidays": "christmas|🎄",
+"prints": "newspaper|🗞️",
+"constellations": "big dipper|♎️",
+"cats": "jaguar|🐈",
+"furniture": "chair|🪑",
+"symbols": "comma|🔣",
+"cooking methods": "broil|🍳",
+"sports equipment": "racket|🏀",
+"size": "large|🤏",
+"containers": "box|📦",
+"animal sounds": "meow|👂",
+"insects": "ant|🐝",
+"computer parts": "cpu|💿",
+"vehicle parts": "wheel|🛞",
+"kitchenware": "pan|🍲",
+"mythological gods": "zeus|🏛️",
+"family": "sibling|🧑‍🧑‍🧒‍🧒",
+"board games": "chess|♟️",
+"periodic table": "oxygen|🧪",
+"shapes": "circle|⭕",
+"types of words": "verb|🏷️",
+"meats": "beef|🥩",
+"bugs": "millipede|🪲",
+"weather": "rain|🌦️",
+"colors": "green|🌈",
+"cheeses": "cheddar|🧀",
+"collective nouns": "flock|👥",
+"dogs": "terrier|🐕",
+"vegetables": "carrot|🥕",
+"gemstones": "diamond|💎",
+"clothing": "shirt|👕",
+"contractions": "it's|💬",
+"trees": "oak|🌳",
+"crimes": "stealing|🚓",
+"currencies": "euro|💴",
+"units": "second|📏",
+"sports": "golf|🥅",
+"mythical creatures": "dragon|🐉",
+"emotions": "sad|🥹",
+"sounds": "bang|🎶",
+"music genres": "pop|🎷",
+"sweets": "lollipop|🍬",
+"dinosaurs": "t-rex|🦖",
+"drinks": "tea|🥤",
+"vehicles": "car|🚗",
+"weapons": "sword|⚔️",
+"landforms": "hill|🌋",
+"fruits": "apple|🍌",
+"instruments": "piano|🥁",
+"baked goods": "bread|🍞",
+"toys": "yo-yo|🪀",
+"countries": "japan|🇺🇳",
+"reptiles": "snake|🦎",
+"furnishings": "stairs|🛋️",
+"accessories": "belt|👓",
+"flowers": "rose|💐",
+"stones": "basalt|🗿",
+"math": "radius|🟰",
+"specific waters": "pacific|🌊",
+"fish": "goldfish|🐟",
+"structures": "house|🏠",
+"fields of study": "psychology|🧑‍⚖️",
+"medical conditions": "jaundice|🩻",
+"tools": "hammer|⚒️",
+"body parts": "lungs|🫀",
+"common names": "bob|🪪",
+"languages": "russian|🗣️",
+"mammals": "moose|🫎",
+"games": "bowling|🎳",
+"jobs": "teacher|🧑‍🏫",
+"companies": "nokia|🏢",
+"birds": "pigeon|🐦",
+"materials": "wood|🪵",
+"plants": "flytrap|🌱",
+"household objects": "television|📺",
+"geography": "versailles|🌐",
+"food": "pizza|🍕",
+"actions": "walk|🚶",
+"animals": "cow|🐄"
+};
 
 function rescue(str, includeExisting, threshold=1) {
    let newWords = {"unknown":{}};
