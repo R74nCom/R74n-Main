@@ -2290,6 +2290,7 @@ coolest word: ${coolest}`;
     let groupSpan = popup.querySelector(".group");
     groupSpan.innerText = group;
     groupSpan.onclick = () => {
+      if (selectedGroup === group) return;
       selectedGroup = group;
       updateStats();
       groupSpan.style.cursor = "";
@@ -2352,8 +2353,7 @@ coolest word: ${coolest}`;
     let groupsSpan = popup.querySelector(".also");
     let groups = {};
     forms.forEach(alias => {
-      if (!SPA.data.wordIndex[alias]) return;
-      for (const group2 in SPA.data.wordIndex[alias]) {
+      if (SPA.data.wordIndex[alias]) for (const group2 in SPA.data.wordIndex[alias]) {
         if (!saveData.found[group2] || group2 === group || groups[group2]) continue;
 
         let value = SPA.data.wordIndex[alias][group2];
@@ -2366,6 +2366,9 @@ coolest word: ${coolest}`;
         if (saveData.found[group2][word2] === true || (Array.isArray(saveData.found[group2][word2]) && (saveData.found[group2][word2].includes(alias) || saveData.found[group2][word2].includes(value)))) {
           groups[group2] = word2;
         }
+      }
+      if (saveData.rescued && saveData.rescued.includes(alias)) {
+        groups["rescued"] = alias;
       }
     })
     if (Object.keys(groups).length) {
@@ -2827,6 +2830,7 @@ coolest word: ${coolest}`;
   searchBox = document.getElementById("searchBox");
   searchBox.addEventListener("input", () => {
     currentQuery = normalizeWord(searchBox.value).replace(/\s/g, "");
+    currentQuery = currentQuery.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/ı/g, "i");
     updateStats();
   })
   searchBox.addEventListener("blur", () => {
@@ -3011,7 +3015,10 @@ coolest word: ${coolest}`;
     }
     else if (currentQuery) {
       let query = escapeRegex(currentQuery);
-      if (currentQuery.match(/^-/) && !currentQuery.match(/-$/)) query = query.slice(1)+"$";
+      if (query.length > 1 && query.startsWith('"')) {
+        query = "(^|\\/)" + query.slice(1).replace(/"$/,"") + "($|\\/)";
+      }
+      else if (currentQuery.match(/^-/) && !currentQuery.match(/-$/)) query = query.slice(1)+"$";
       else if (currentQuery.match(/-$/)) query = "^"+query.slice(0,-1);
       query = new RegExp(query, "gi");
 
@@ -3042,6 +3049,10 @@ coolest word: ${coolest}`;
             display = forms.join(" / ");
           }
           let norm = display.replace(/\s/g, "");
+          let nfd = norm.normalize("NFD");
+          if (nfd !== norm) {
+            norm = nfd.replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/ı/g, "i");
+          }
           if (norm.match(query)) {
             results[group][word] = display;
             count ++;
@@ -3049,15 +3060,25 @@ coolest word: ${coolest}`;
         }
         if (!Object.keys(results[group]).length && !group.replace(/\s/g, "").match(query)) delete results[group];
       }
-      let groups = Object.keys(results).sort();
+      results["unrecognized"] = {};
+      for (const word in saveData.unrecognized) {
+        if (word.match(query)) results["unrecognized"][word] = word;
+      }
+      if (!Object.keys(results["unrecognized"]).length && !"unrecognized".match(query)) delete results["unrecognized"];
+      let groups = Object.keys(results).sort((a,b) => {
+        return a.localeCompare(b) - ((a === currentQuery || results[a][currentQuery] !== undefined) ? 100000 : a.startsWith(currentQuery) ? 10000 : -10000);
+      });
       currentGroupOrder = groups;
       let html = "";
       groups.forEach(group => {
         html += `<span class="subtitle clickable" data-group="${escapeHTML(group)}">${escapeHTML(group)}</span>`;
-        for (const word in results[group]) {
+        let words = Object.keys(results[group]).sort((a,b) => {
+          return a.localeCompare(b) - (a === currentQuery ? 100000 : a.startsWith(currentQuery) ? 10000 : -10000);
+        });
+        words.forEach(word => {
           const display = results[group][word];
           html += renderWord(word, group, display);
-        }
+        })
       })
       panel4.insertAdjacentHTML("beforeend", html);
       panel4.querySelectorAll(".subtitle").forEach(subtitle => {
@@ -3398,7 +3419,7 @@ coolest word: ${coolest}`;
     if (args.group) {
       msg.classList.add("clickable");
       msg.setAttribute("data-group", args.group);
-      if (saveData.daily && (args.group === dailyGroup || isOfGroup(args.group, dailyGroup))) msg.classList.add("daily");
+      if (saveData.daily && SPA.data.groups[args.group] && (args.group === dailyGroup || isOfGroup(args.group, dailyGroup))) msg.classList.add("daily");
       msg.addEventListener("click", (e) => {
         if (selectedGroup === args.group) {
           selectedGroup = null;
@@ -3412,6 +3433,22 @@ coolest word: ${coolest}`;
         panel4Scroll = 0;
         let changedItem = panel4.querySelector("span.changed");
         if (changedItem && changedItem.scrollIntoViewIfNeeded) changedItem.scrollIntoViewIfNeeded();
+      })
+    }
+    else if (args.query) {
+      msg.classList.add("clickable");
+      msg.addEventListener("click", (e) => {
+        if (currentQuery === args.query) {
+          currentQuery = null;
+          updateStats();
+          return;
+        }
+        searchBox.value = args.query;
+        currentQuery = args.query;
+        updateStats();
+        showProgress();
+        panel4.scrollTop = 0;
+        panel4Scroll = 0;
       })
     }
 
@@ -3643,7 +3680,8 @@ coolest word: ${coolest}`;
     let changedGroups = {};
     let changedWords = {};
     if (!saveData.rescued) saveData.rescued = [];
-    for (const word in saveData.unrecognized) { //give rescued words
+    for (let word in saveData.unrecognized) { //give rescued words
+      if (SPA.data.typos[word] !== undefined) word = SPA.data.typos[word];
       if (SPA.data.wordIndex[word] !== undefined) {
         let r = sendWord(word, true);
         if (r === false) continue;
@@ -4293,6 +4331,12 @@ coolest word: ${coolest}`;
           formsToCheck.push(form.replace(/ant$/g, "ance"));
           formsToCheck.push(form.replace(/ant$/g, "ancy"));
           formsToCheck.push(form.replace(/iant$/g, "y"));
+          formsToCheck.push(form.replace(/ish$/g, "ition"));
+          formsToCheck.push(form.replace(/ition$/g, "ish"));
+          formsToCheck.push(form.replace(/sive$/g, "sion"));
+          formsToCheck.push(form.replace(/sion$/g, "sive"));
+          formsToCheck.push(form.replace(/sive$/g, "de"));
+          formsToCheck.push(form.replace(/ment$/g, "ing"));
         }
         if (form.length >= 9) {
           formsToCheck.push(form.replace(/tration$/g, "ter"));
@@ -4308,6 +4352,7 @@ coolest word: ${coolest}`;
           formsToCheck.push(form.replace(/isation$/g, "ize"));
           formsToCheck.push(form.replace(/iture$/g, "se"));
           formsToCheck.push(form.replace(/iture$/g, ""));
+          formsToCheck.push(form.replace(/ious$/g, "e"));
         }
         if (form.length >= 3) {
           formsToCheck.push(form + "ness");
@@ -4372,7 +4417,7 @@ coolest word: ${coolest}`;
         formsToCheck.push(form.replace(/'/g, "ʻ"));
 
         // compound words
-        if (form.length >= 7 && form.length < 20 && !SPA.data.wordIndex[form]) {
+        if (form.length >= 7 && form.length < 20 && !SPA.data.wordIndex[form] && !SPA.data.typos[form]) {
           for (let length = form.length-3; length >= 3; length--) {
             // console.log(length)
             let start = form.slice(0,length);
@@ -4392,15 +4437,18 @@ coolest word: ${coolest}`;
 
         // special
         let prefix = form.match(new RegExp(`^(${(
-          Object.keys(SPA.data.groups.prefixes.words).filter(v => v.length >= 4).join("|").replace(/-/g,"") + "|" +
+          Object.keys(SPA.data.groups.prefixes.words).filter(v => v.length >= 3).join("|").replace(/-/g,"") + "|" +
           Object.values(SPA.data.groups.prefixes.words).filter(v => v !== true).join(",").split(",").filter(v => v.length >= 4).join("|")
         ).replace(/-/g,"")})`));
         if (prefix && form.length > 5) {
           isSpecial[prefix[0]+"-"] = true;
-          formsToCheck.push(prefix[0]+"-");
           let root = form.slice(prefix[0].length);
           isSpecial[root] = true;
-          if (root.length >= 5) formsToCheck.push(root);
+          console.log(root);
+          if (root.length >= 4 && SPA.data.wordIndex[root]) {
+            formsToCheck.push(prefix[0]+"-");
+            if (root.length >= 5) formsToCheck.push(root);
+          }
         }
       }
     }
@@ -4446,6 +4494,7 @@ coolest word: ${coolest}`;
     let hasActualWord = false;
     let foundAGroup = false;
     let foundDaily = false;
+    let themed = null;
     saveData.newGroups = {};
     saveData.changedGroups = {};
     saveData.changedWords = {};
@@ -4563,8 +4612,12 @@ coolest word: ${coolest}`;
 
         results[group] = [word,alias,isNewAlias];
         if (!skipMessage && (SPA.data.themes[word] || SPA.data.themes[alias])) {
-          if (settings.autotheme !== false) updateTheme(SPA.data.themes[word] ? word : alias);
-          narrate("theme", "you found a theme! see the word list to swap it out");
+          let newTheme = SPA.data.themes[word] ? word : alias;
+          if (themed === null || newTheme.length > themed.length) {
+            themed = newTheme;
+            if (settings.autotheme !== false) updateTheme(themed);
+            narrate("theme", `you found a theme! see the word list to ${settings.autotheme ? "apply it" : "swap it out"}`);
+          }
         }
         if (base === undefined || base.length < (alias || word).length) base = alias || word;
         if (isNewAlias) {
@@ -4647,11 +4700,16 @@ coolest word: ${coolest}`;
           // saveData.lastDaily = dailyGroup;
         }
       }
-      if (hasAlias) narrate("alias", "you found a synonym of a previous word.");
+      if (saveData.typoCorrect && saveData.typoCorrect[0] === word) {
+        logMessage("nice job! i restored your streak.");
+        statSet("streak", saveData.typoCorrect[1]);
+        lostStreak = false;
+      }
+      else if (hasAlias) narrate("alias", "you found a synonym of a previous word");
       if (!saveData.daily) playAudio(hasNewGroup ? "yay" : "success");
     }
     else if ((duplicate || saveData.unrecognized[word] || (base && saveData.unrecognized[base])) && !(isSpecial[duplicate] || isSpecial[word || base])) {
-      logMessage(`**${duplicate || word || base}**${(duplicate || base) && (duplicate || base) !== word ? " ("+stripQualifier(word, duplicate || base)+")" : ""} already ${saveData.unrecognized[word] ? "tried" : "said"}`, 2);
+      logMessage(`**${duplicate || word || base}**${(duplicate || base) && (duplicate || base) !== word ? " ("+stripQualifier(word, duplicate || base)+")" : ""} already ${saveData.unrecognized[word] ? "tried" : "said"}`, 2, false, saveData.unrecognized[word] ? {group:"unrecognized"} : {query:duplicate || word || base});
       statAdd("repeats", 1);
       if (!saveData.daily) playAudio("boo");
       lostStreak = true;
@@ -4663,7 +4721,15 @@ coolest word: ${coolest}`;
       lostStreak = true;
     }
     else {
-      logMessage(`**${word}** not recognized :(`, 2);
+      logMessage(`**${word}** not recognized :(`, 2, false, {group:"unrecognized"});
+      if (SPA.data.typos[word]) {
+        let correction = SPA.data.typos[word];
+        let streak = statGet("streak");
+        saveData.typoCorrect = [correction, streak];
+
+        logMessage(`pssst.. that's actually spelled "**${correction}**". try typing it!`);
+      }
+      else {
       if (!narrate("unrecognized", "not all words will be recognized. that's okay.") && word.length > 4) {
         if (!saveData.typos) saveData.typos = {};
         const length = word.length;
@@ -4697,6 +4763,7 @@ coolest word: ${coolest}`;
           if (saveData.dailyUnrecognize === undefined) saveData.dailyUnrecognize = [];
           saveData.dailyUnrecognize.push(word);
         }
+      }
       }
       if (!saveData.daily) playAudio("boo");
       lostStreak = true;
@@ -4884,7 +4951,7 @@ coolest word: ${coolest}`;
       word = word[0];
       if (!word || group === null) continue;
       if (desc) {
-        desc = desc.replace(/ESCAPE-4/gi, "/");
+        desc = desc.replace(/ESCAPE-4/gi, "/").replace(/ESCAPE-9/gi, ":");
         if (!SPA.data.groups[group].wordDesc) SPA.data.groups[group].wordDesc = {};
         SPA.data.groups[group].wordDesc[word] = desc;
         SPA.data.blurbTotal ++;
@@ -5035,6 +5102,14 @@ coolest word: ${coolest}`;
         SPA.data.groups[subset].supersets.push(group);
       });
     }
+
+    let typoLines = SPA.data.typos.split("\n");
+    SPA.data.typos = {};
+    typoLines.forEach(line => {
+      const split = line.split(/: ?/);
+      if (split.length !== 2) return;
+      SPA.data.typos[split[0]] = split[1];
+    })
 
     backtrackIndex = null;
     if (!R74n.state.mobile) window.addEventListener("paste", (e) => {

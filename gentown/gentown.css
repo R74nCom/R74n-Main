@@ -14,7 +14,7 @@ html, body {
 }
 
 #gameLoading {
-	font-family: 'VT323', Arial, Helvetica, sans-serif;
+	font-family: 'Pixel', 'VT323', Arial, Helvetica, sans-serif;
 	position: absolute;
 	left: 50%;
 	top: 50%;
@@ -522,7 +522,7 @@ tr.total {
 }
 .nextDay {
 	height: 2em;
-	max-width: 7em;
+	max-width: 8em;
 	padding-top: 15px;
 	padding-bottom: 15px;
 	padding-left: 15px;

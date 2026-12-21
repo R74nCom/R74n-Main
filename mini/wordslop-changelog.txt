@@ -1,3 +1,20 @@
+[21 Dec 2026]
+- common typo handling
+   - common misspellings are corrected for you by sloppy
+   - typing the correct spelling from sloppy will restore your streak
+   - previous typos will automatically be rescued if applicable
+   - 240 corrections to start with
+   - any submitted typos will be considered for this new feature
+- search improved
+   - search shows most relevant results higher
+   - surround search queries with quotes for exact match
+   - search shows unrecognized words
+   - search ignores accent marks (i.e. ||cafe -> café||)
+- "already said", "already tried", and "not recognized" messages are clickable
+- word inspector shows if word was rescued
+- prefixes are unlocked less frequently (only if combined with a valid word, i.e. ||bicycle, not binder||)
+- 400 new words
+
 [15 Dec 2026 - THE DAILY SLOP]
 - new mode: the daily slop
    - starts over with zero words

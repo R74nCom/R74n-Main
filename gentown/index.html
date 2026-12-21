@@ -47,12 +47,17 @@
         font-family: 'PublicPixel';
         src: url('fonts/PublicPixel.ttf') format('truetype');
       }
+      @font-face {
+        font-family: 'Pixel';
+        src: url('../Pixellari.ttf') format('truetype');
+        ascent-override: 100%;
+      }
       body {
-        font-family: 'VT323';
-        font-size: 25px
+        font-family: 'Pixel', 'VT323';
+        font-size: 22px;
       }
       .font2 {
-        font-family: 'PublicPixel', 'VT323', monospace;
+        font-family: 'PublicPixel', 'Pixel', 'VT323', monospace;
         font-variant-emoji: text;
         font-size: 14px;
         direction: ltr;

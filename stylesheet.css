@@ -66,8 +66,9 @@ body {
 }
 @font-face {
 	font-family: 'Pixel';
-	src: url('https://r74n.com/NicoClean.ttf') format('truetype');
+	src: url('https://r74n.com/Pixellari.ttf') format('truetype');
 	font-feature-settings: "liga" 0;
+	ascent-override: 100%;
 }
 
 *:focus {
@@ -989,7 +990,9 @@ nav.subpages a:hover {
 	transition: 0.2s color, 0.1s transform;
 	padding-right: 10px;
 	font-family: Helvetica, Arial, sans-serif;
+	font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     font-size: 22px;
+	letter-spacing: -1px;
 }
 .tree details > ul a:active {
 	color: unset;
@@ -1002,7 +1005,11 @@ nav.subpages a:hover {
 	text-underline-offset: 0.2em;
 	text-decoration-thickness: 2px;
 	font-family: 'Pixel', 'VT323', Helvetica, Arial, sans-serif;
-	font-size: 30px;
+	font-size: 24px;
+	font-weight: normal;
+	letter-spacing: 1px;
+	translate: 0px -2px;
+	display: inline-block;
 
 	/* font-size: 20px;
     letter-spacing: 1.5px; */
@@ -1139,7 +1146,7 @@ form .honeypot {
 	flex-direction: column;
 	font-family: 'Pixel', 'VT323', 'Courier New', Courier, monospace;
 	font-variant-ligatures: no-common-ligatures;
-	font-size: 35px;
+	font-size: 32px;
 	text-shadow: 0 0 10px black, 0 0 10px black, 0 0 10px black;
 	color: white;
 	color: var(--t-text);
@@ -1284,7 +1291,8 @@ body.light:not(.darktheme) .globalDialog {
 	font-family: 'Pixel', 'VT323';
 	font-variant-ligatures: no-common-ligatures;
 	text-align: center;
-	font-size: 40px;
+	font-size: 34px;
+	letter-spacing: 1px;
 	/* font-size: 30px; */
 	-webkit-text-stroke: 10px black;
     paint-order: stroke fill;
@@ -1324,7 +1332,8 @@ body.light:not(.darktheme) .globalDialog {
 	/* transition: 0.1s background-position; */
 }
 .projectGallery > a.small {
-	font-size: 35px
+	font-size: 35px;
+	font-weight: bold;
 }
 .projectGallery > a:hover {
 	filter: none;
@@ -1359,7 +1368,7 @@ body.light:not(.darktheme) .globalDialog {
 	color: white;
 	color: var(--t-text);
 	padding-left: 5px;
-	padding-right: 5px;
+	padding-right: 4px;
 	padding-bottom: 4px;
 	line-height: 1;
 	-webkit-text-stroke: transparent;
@@ -1403,12 +1412,12 @@ body.light:not(.darktheme) .globalDialog {
 		border: solid 4px;
 		border-top: none;
 		border-bottom-width: 5px;
-		font-size: 24px;
+		font-size: 20px;
 		text-shadow: none;
 		color: white;
 		color: rgb(241, 183, 255);
 		pointer-events: none;
-		padding-top: 5px;
+		padding-top: px;
 		padding-bottom: 5px;
 	}
 	.projectGallery > a:hover > span {
@@ -1467,8 +1476,8 @@ body.light:not(.darktheme) .globalDialog {
 		height: 80px;
 		margin-top: 0;
 		margin-bottom: 0;
-		line-height: 0.8;
-		font-size: 30px;
+		line-height: 1;
+		font-size: 26px;
 		/* -webkit-hyphens: auto; */
 		/* -moz-hyphens: auto;
 		-ms-hyphens: auto;

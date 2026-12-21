@@ -1,3 +1,14 @@
+@font-face {
+	font-family: 'Pixel';
+	src: url('https://r74n.com/Pixellari.ttf') format('truetype');
+	font-feature-settings: "liga" 0;
+	ascent-override: 100%;
+}
+@font-face {
+	font-family: 'VT323';
+	src: url('../cook/fonts/VT323-Regular.ttf') format('truetype');
+}
+
 .spa {
 	display: flex;
 	flex-direction: column;
@@ -262,4 +273,9 @@ header.min .doodle:active {
 	max-height: 100%;
 	position: unset;
 	translate: none;
+}
+
+.pagetitle {
+	font-size: 26pt;
+	letter-spacing: 1px;
 }
