@@ -27658,6 +27658,11 @@ SPA.data.selfies = {
       name: "r u slopping me",
       author: "RiftedInk"
    },
+   f9: {
+      file: "sloppy-f9.png",
+      name: "straw",
+      author: "Anonymous"
+   }
 }
 
 SPA.data.bling = {}
