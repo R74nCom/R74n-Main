@@ -27662,6 +27662,11 @@ SPA.data.selfies = {
       file: "sloppy-f9.png",
       name: "straw",
       author: "Anonymous"
+   },
+   f10: {
+      file: "sloppy-f10.png",
+      name: "pondering",
+      author: "GoobOrSomething"
    }
 }
 
