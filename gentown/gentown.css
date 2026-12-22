@@ -489,6 +489,7 @@ tr.total {
 	flex-grow: 1;
 	overflow-y: scroll;
 	max-height: 383.594px;
+	font-size: 0.9em;
 }
 #statsMain .panelSubtitle, #statsMain .panelSubtitle span {
 	text-decoration: underline;
@@ -609,7 +610,7 @@ tr.total {
 }
 .panelTitle {
 	width: 100%;
-	font-size: 30px;
+	font-size: 26px;
 	color: yellow;
 	padding-bottom: 5px;
 }
