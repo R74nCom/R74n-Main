@@ -3683,8 +3683,11 @@ coolest word: ${coolest}`;
     let changedWords = {};
     if (!saveData.rescued) saveData.rescued = [];
     for (let word in saveData.unrecognized) { //give rescued words
-      if (SPA.data.typos[word] !== undefined) word = SPA.data.typos[word];
-      if (SPA.data.wordIndex[word] !== undefined) {
+      if (SPA.data.typos[word] !== undefined) {
+        sendWord(SPA.data.typos[word], true);
+        delete saveData.unrecognized[word];
+      }
+      else if (SPA.data.wordIndex[word] !== undefined) {
         let r = sendWord(word, true);
         if (r === false) continue;
         let rescued = r === true ? word : (r||word);
