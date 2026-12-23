@@ -1,3 +1,8 @@
+[23 Dec 2026]
+- about 200 words
+- 2 new selfies
+- more word inflections: ||defence -> defense||, ||intimacy -> intimate||, ||competition -> compete||, ||comparison -> compare||
+
 [21 Dec 2026]
 - common typo handling
    - common misspellings are corrected for you by sloppy

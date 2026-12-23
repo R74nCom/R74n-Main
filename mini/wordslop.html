@@ -3427,6 +3427,7 @@ coolest word: ${coolest}`;
           return;
         }
         selectedGroup = args.group;
+        currentQuery = null;
         updateStats();
         showProgress();
         panel4.scrollTop = 0;
@@ -3445,6 +3446,7 @@ coolest word: ${coolest}`;
         }
         searchBox.value = args.query;
         currentQuery = args.query;
+        selectedGroup = null;
         updateStats();
         showProgress();
         panel4.scrollTop = 0;
@@ -4230,6 +4232,8 @@ coolest word: ${coolest}`;
           formsToCheck.push(form.replace(/fulness$/g, "ing"));
           formsToCheck.push(form.replace(/fulness$/g, "fully"));
           formsToCheck.push(form.replace(/ism$/g, ""));
+          formsToCheck.push(form.replace(/ism$/g, "ize"));
+          formsToCheck.push(form.replace(/ize$/g, "ism"));
           formsToCheck.push(form.replace(/ible$/g, "ibility"));
           formsToCheck.push(form.replace(/ibility$/g, "ible"));
           formsToCheck.push(form.replace(/fully$/g, "ful"));
@@ -4337,6 +4341,10 @@ coolest word: ${coolest}`;
           formsToCheck.push(form.replace(/sion$/g, "sive"));
           formsToCheck.push(form.replace(/sive$/g, "de"));
           formsToCheck.push(form.replace(/ment$/g, "ing"));
+          formsToCheck.push(form.replace(/ence/g, "ense"));
+          formsToCheck.push(form.replace(/enci/g, "ensi"));
+          formsToCheck.push(form.replace(/acy$/g, "ate"));
+          formsToCheck.push(form.replace(/ate$/g, "acy"));
         }
         if (form.length >= 9) {
           formsToCheck.push(form.replace(/tration$/g, "ter"));
@@ -4353,6 +4361,8 @@ coolest word: ${coolest}`;
           formsToCheck.push(form.replace(/iture$/g, "se"));
           formsToCheck.push(form.replace(/iture$/g, ""));
           formsToCheck.push(form.replace(/ious$/g, "e"));
+          formsToCheck.push(form.replace(/tition$/g, "te"));
+          formsToCheck.push(form.replace(/rison$/g, "re"));
         }
         if (form.length >= 3) {
           formsToCheck.push(form + "ness");
