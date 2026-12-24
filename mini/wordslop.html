@@ -3865,8 +3865,9 @@ coolest word: ${coolest}`;
     }
     saveData.lastInput = saveData.lastInput.slice(0,10);
     delete saveData.lastUnrecognized;
-    if (typeof word !== "string") return;
+    console.log(typeof word)
     word = word || normalizeWord(mainInput.value);
+    if (typeof word !== "string") return;
     mainInput.value = "";
     backtrackIndex = null;
     if (!word) {
