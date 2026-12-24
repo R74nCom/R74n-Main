@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="Have our state-of-the-art algorithm determine your current age in just 1 question!">
+    <meta name="keywords" content="R74n, R47n">
+    <meta name="author" content="R74n">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="twitter:image:alt" content="R74n">
+    <meta name="twitter:image" content="/icons/avatar.png">
+    <title>Guess My Age - R74n</title>
+    <link rel="stylesheet" type="text/css" href="../normalize.css">
+    <link rel="stylesheet" type="text/css" href="../stylesheet.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#00ffff">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="discord:component-embed" type="application/json" href="https://r74n.com/schema/discord/Handwriting.json">
+
+    <script src="../load.js"></script>
+
+    <style>
+
+      body {
+        font-family: 'Pixel', 'VT323', 'Courier New', Courier, monospace;
+        font-size: 32px;
+        font-variant-ligatures: none;
+      }
+
+      .page .pop {
+        padding-top: 0.25em;
+        width: 100%;
+      }
+      .page .pop > img {
+        image-rendering: pixelated;
+        image-rendering: -moz-crisp-edges;
+        image-rendering: crisp-edges;
+        width: 1.5em;
+        height: 1.5em;
+        cursor: pointer;
+        padding: 10px;
+      }
+      .page .pop > img:hover {
+        scale: 1.2
+      }
+      .page .pop > img:active {
+        scale: 0.9
+      }
+      .page canvas {
+        margin-top: 1em;
+        max-width: 500px;
+        width: 100%;
+      }
+
+      .page .subtitle {
+        margin-top: 0.5em;
+      }
+      .page .pop button {
+        font-size: 30px;
+      }
+      .page.final.correct #endFeedback {
+        display: none;
+      }
+    </style>
+
+    <link rel="stylesheet" type="text/css" href="spa.css">
+    <script src="spa.js"></script>
+
+</head>
+
+<body class="spa clicky paths">
+
+<header>
+<a href="/" class="home"></a>
+<h1 class="pagetitle">Guess My Age</h1>
+<img class="doodle info" src="../doodle/info.gif" role="button">
+</header>
+
+<main class="content">
+
+
+<p class="loading">Loading...<br><br>Have our state-of-the-art algorithm determine your current age in just 1 question!</p>
+
+<div class="controls">
+  <img src="../doodle/left.gif" alt="&lt;" class="left" onclick="SPA.prev()" role="button">
+  <img src="../doodle/right.gif" alt="&gt;" class="right" onclick="SPA.next()" role="button">
+  <img src="../doodle/up.gif" alt="^" class="up mobile" onclick="SPA.prev()" role="button">
+  <img src="../doodle/down.gif" alt="v" class="down mobile" onclick="SPA.next()" role="button">
+</div>
+
+<div class="page centered" data-current="true" data-name="intro">
+  <div>
+    <div class="title">This page will guess YOUR AGE</div>
+    <div class="subtitle">..using an advanced chrono-algorithmic model.</div>
+    <div class="pop">
+      <button onclick="SPA.next()">Begin Test</button>
+    </div>
+    <!-- <div class="subtitle">We just have 1 question.</div> -->
+  </div>
+</div>
+
+<div class="page centered" data-name="year">
+  <div>
+    <div class="title">#1. Enter your year of birth :</div>
+    <div class="pop">
+      <input id="yearInput" type="number" style="min-width: 5em;" placeholder="YYYY">
+    </div>
+    <div class="subtitle">
+      <button onclick="SPA.next()">Next question</button>
+    </div>
+  </div>
+</div>
+
+<div class="page centered" data-name="waiting">
+  <div>
+    <div class="title">Processing <img class="doodle" src="../doodle/loading.gif"></div>
+    <div class="subtitle"><span id="waitingBlurb">determining age at birth</span><span id="waitingDots">.</span></div>
+  </div>
+</div>
+
+<div class="page centered" data-name="invalid">
+  <div>
+    <div class="title" id="invalidTitle"></div>
+    <div class="subtitle" id="invalidSubtitle"></div>
+    <div class="pop"><button onclick="SPA.snap(1)">Try again</button></div>
+    <div class="subtitle" id="invalidYear"></div>
+  </div>
+</div>
+
+<div class="page centered final" data-name="end">
+  <div>
+    <div class="title">Your age is...</div>
+    <div class="pop" id="endAge">99</div>
+    <div class="subtitle">Was this correct?</div>
+    <div class="subtitle" id="endFeedback">
+      <button id="endCorrect">Yes</button>
+      <button id="endRedo">No</button>
+    </div>
+  </div>
+  <div class="controls">
+    <img class="doodle" src="../doodle/share.gif" role="button" onclick="SPA._handleShare();">
+    <img class="doodle" src="../doodle/reset.gif" role="button" onclick="SPA.snap(1);">
+    <img class="doodle" src="../doodle/more.gif" role="button" onclick="R74n.more();">
+  </div>
+</div>
+
+<script>
+  SPA._skippable = false;
+
+  // document.querySelector("main .final .promo").innerHTML = choose([
+  //   `Missed a glyph? <a href="https://discord.com/invite/R74n" style="color:#00e5ff">Join our Discord!</a>`,
+  //   `Like words? <a href="/mini/wordslop" style="color:#00e5ff">Try Wordslop!</a>`
+  // ]);
+
+  yearInput = document.getElementById("yearInput");
+  yearInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") SPA.next();
+  });
+  waitingBlurb = document.getElementById("waitingBlurb");
+  waitingDots = document.getElementById("waitingDots");
+  invalidTitle = document.getElementById("invalidTitle");
+  invalidSubtitle = document.getElementById("invalidSubtitle");
+  invalidYear = document.getElementById("invalidYear");
+  endAge = document.getElementById("endAge");
+  endCorrect = document.getElementById("endCorrect");
+  endRedo = document.getElementById("endRedo");
+
+  blurbInterval = null;
+  dotsInterval = null;
+  waitingTimeout = null;
+  newYear = null;
+  lastYear = 0;
+  currentYear = (new Date()).getYear() + 1900;
+  blurbs = [
+    "determining age at birth",
+    "contacting credit bureau",
+    "factoring leap years",
+    "emulating clockwork",
+    "converting to UTC",
+    "fetching time server",
+    "deploying agent swarm",
+    "transmitting temporal data",
+    "determining calendar",
+    "simulating solar system",
+    "querying time API",
+    "adding leap seconds",
+    "triangulating star position",
+    "consulting horoscope",
+    "parsing almanac",
+    "multiplying equinoxes"
+  ]
+  
+  function invalid(title, subtitle) {
+    invalidTitle.innerText = title;
+    invalidSubtitle.innerText = subtitle;
+    invalidYear.innerText = "Birth year: "+lastYear;
+    SPA.snap("invalid");
+  }
+
+  SPA.onPage = (page) => {
+    if (blurbInterval) {
+      clearInterval(blurbInterval);
+      clearInterval(dotsInterval);
+      clearTimeout(waitingTimeout);
+    }
+
+    if (page.getAttribute("data-name") === "waiting") {
+      blurbInterval = setInterval(() => {
+        waitingBlurb.innerText = choose(blurbs);
+        waitingDots.innerText = "";
+      }, 3000);
+      waitingDots.innerText = ".";
+      dotsInterval = setInterval(() => {
+        waitingDots.innerText += "."
+      }, 750);
+      waitingTimeout = setTimeout(() => {
+        SPA.snap("end");
+      // }, 10);
+      }, 7500);
+    }
+
+    let input = page.querySelector("input");
+    if (input) input.focus();
+
+    if (page.getAttribute("data-name") === "invalid") {
+    }
+
+    if (page.classList.contains("final")) {
+      page.classList.remove("correct");
+      let year = newYear === null ? parseInt(yearInput.value) : newYear;
+      lastYear = year;
+      if (newYear !== null) newYear = null;
+      let age = currentYear - year;
+      yearInput.value = null;
+
+      if (isNaN(year) || year === null || year === undefined) return invalid("Never born", "Give us something to work with...")
+      if (year === currentYear) return invalid("Not enough data", "What, were you born yesterday?")
+      if (year === 123 || year === 1234 || year === 12345) return invalid("Invalid data type", "Enter your birth year, not your passcode");
+      if (year > 9999) return invalid("No age found", "Humanity has ceased to exist.")
+      if (year > currentYear) return invalid("Continuum error", "Cannot predict the future.")
+      if (age < 13) return invalid("Not old enough", "You must be 13 or older to use this service.");
+      if (year === 0) return invalid("B.C. or A.D.?", "Really, zero? At least try to lie.");
+      if (year < 0) return invalid("Records missing", "We got tired of writing IF statements.");
+      if (year < 1910) return invalid("Too old", "Unless you're the oldest person alive.");
+
+      endAge.innerText = Math.floor(age);
+
+      endCorrect.onclick = () => {
+        page.classList.add("correct");
+      }
+      endRedo.onclick = () => {
+        newYear = year - 1;
+        SPA.snap("waiting");
+      }
+
+      // if (ramp && ramp.destroyUnits) ramp.destroyUnits("all");
+    }
+  }
+
+  SPA._handleShare = () => {
+    // R74n.share(`My handwriting personality type is ${SPA.main.querySelector(".page.final .pop").innerText}! What's yours?`)
+  }
+</script>
+
+
+</main>
+
+<div class="globalDialog" id="globalDialog-info">
+  <div>
+    <div>
+      <span>Info...</span>
+      <span><img class="doodle x" src="../doodle/x.gif" alt="X" role="button"></span>
+    </div>
+    <div>
+      <div>
+        <small>Our model is too complex to comprehend. We don't know how it works either.</small>
+        <span class="infoControls"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-93720349-6"></script>
+<script>
+  window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-93720349-6');
+</script>
+
+</body>
+</html>

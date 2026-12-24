@@ -221,6 +221,9 @@ window.SPA = {
 	},
 
 	snap: (pageNumber, fast) => {
+		if (typeof pageNumber === "string") {
+			pageNumber = [...SPA.pages].indexOf(document.querySelector('.page[data-name="'+pageNumber+'"]')) + 1;
+		}
 		if (SPA._paths) {
 			if (pageNumber-1 > SPA.pages.length || pageNumber < 1) return;
 			let newPage = SPA.pages[pageNumber - 1];
@@ -356,10 +359,10 @@ window.SPA = {
 		if (controls && !controls.querySelector("button")) {
 			controls.innerHTML = `
 			<button onclick="R74n.more()">More Games</button>
-			<button onclick="location.href='https:\/\/r74n.com/contact?message=My%20minigame%20suggestion:%20'">Submit Your Ideas</button>
+			<button onclick="location.href='https:\/\/r74n.com/contact?message=My%20minigame%20suggestion:%20'">Submit Your Idea</button>
 			<div>
 				<span><small>Get notified of new games by our <a href="https://news.r74n.com/" target="_blank">free Newsletter</a>!</small></span>
-				<span style="display:inline-block"><input type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Email"><button onclick="R74n.newsletter(this.previousElementSibling.value)">Subscribe</button></span>
+				<span style="display:inline-block; padding-top:0.25em"><input type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Email"><button onclick="R74n.newsletter(this.previousElementSibling.value)">Subscribe</button></span>
 			</div>
 			`;
 
