@@ -1482,7 +1482,7 @@
       }
     },
     daily: () => {
-      saveState();
+      saveState(true);
       commenceDaily = true;
       tempSettings = JSON.parse(JSON.stringify(saveData.settings));
       debugCommands.temp();
@@ -1815,8 +1815,8 @@ coolest word: ${coolest}`;
   saveData = null;
   settings = null;
   skipSaving = false;
-  function saveState() {
-    if (skipSaving || statGet("score") < 10 || saveData.temp) return;
+  function saveState(force=false) {
+    if ((skipSaving || statGet("score") < 10 || saveData.temp) && force !== true) return;
 
     // let data = JSON.parse(JSON.stringify(saveData));
     let data = saveFile(true);
@@ -2890,6 +2890,24 @@ coolest word: ${coolest}`;
 
     if (!saveData.stats.score) {
       checkJumpButton();
+      if (!saveData.daily) {
+        panel5.insertAdjacentHTML("beforeend", `<span class="noSelect daily${saveData.lastDaily !== dailyGroup ? " new" : ""}${saveData.lastDailyDone === dailyNumber ? " done" : " clickable"}" style="${saveData.lastDaily !== dailyGroup ? "background:var(--t-l-new)" : ""}"><span>DAILY SLOP #${dailyNumber}:</span><span>${dailyGroup} &gt;</span></span>`);
+        panel5.querySelector("span.daily").addEventListener("click", () => {
+          if (saveData.daily) {
+            debugCommands.back();
+            return;
+          }
+          if (saveData.lastDailyDone === dailyNumber) {
+            logMessage("you already did today's **daily slop**! come back tomorrow?", 1);
+            playAudio("boo");
+            return;
+          }
+  
+          saveData.lastDaily = dailyGroup;
+  
+          debugCommands.daily();
+        });
+      }
       return;
     }
 
@@ -3787,10 +3805,6 @@ coolest word: ${coolest}`;
     }
 
     if (saveData.dailyGains) {
-      // when returning (init), check if data.dailyGains exists
-      // go through and send each one without a message
-      // log message how many were added from the daily slop
-        // sendWord("a",true) returns a string if word went through, otherwise false
 
       let count = 0;
       saveData.dailyGains.forEach(word => {
