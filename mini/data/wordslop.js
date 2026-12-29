@@ -316,7 +316,10 @@ audience
 posse
 cult
 fleet
+assortment
 guild
+clade
+entourage
 abundance
 variety
 synod
@@ -750,6 +753,7 @@ despite
 according
 otherwise
 overall
+wherever
 methinks
 everywhere
 such
@@ -888,7 +892,7 @@ nothing / nuffin
 now
 of
 off
-often / oftentimes / ofttimes
+often / oftentimes / ofttimes / oft
 okay / ok
 on
 once
@@ -955,6 +959,7 @@ i'm
 i'll
 i've
 'em / em / ey
+ne'er-do-well
 i'd
 here's
 d'ya
@@ -1144,7 +1149,7 @@ btw
 wololo
 congratulations / congrats "for making the best game of the century?"
 bravo
-cool / rad / awesome / nice / noice / sick / sweet / coolio / tubular / dope / groovy / kool / amazing / amazeballs
+cool / rad / awesome / nice / noice / sick / sweet / coolio / tubular / dope / groovy / kewl / kool / amazing / amazeballs
 damn / damnit / dammit / dayum / drat / goddamn
 durr
 touché
@@ -1172,6 +1177,8 @@ for real / fr / true / tru
 gah
 by jove
 blimey / gorblimey
+good job / great job / well done
+good luck
 gg / good game / gg ez "i'm glad you've enjoyed thus far"
 easy / peasy / ez / ezpz
 golly
@@ -1247,7 +1254,7 @@ ngl
 no / nope / nah / nahh / nahhh / na / nay / naw / naur / nawr / nein
 oh / ohh / ohhh / ohhhh
 oi / oy
-okay / ok / k / kk / kay / okie / oki / otay / a-okay / a-ok
+okay / ok / k / kk / kay / okey / okie / oki / otay / a-okay / a-ok
 cowabunga
 omg / omfg / oh my god
 heck
@@ -1341,6 +1348,7 @@ wallahi / wallah "say wallahi bro"
 inshallah / in sha allah
 bismillah / basmala / basmalah
 astaghfirullah / astagafirullah / astagfirullah
+alhamdulillah
 copy
 over
 roger
@@ -1396,7 +1404,7 @@ prof / professor
 count
 noble
 father
-captain
+captain / capt
 officer
 saint / st.
 sensei
@@ -1443,6 +1451,7 @@ sheikh
 shah
 maharajah / maharaja / maharaj / maharani / maharajin
 presbyter
+mullah
 
 [solfège]
 = solfeggio
@@ -1674,6 +1683,14 @@ evening / vespertine
 century
 dawn / daybreak
 day / daytime / daily / diurnal / daylight
+trian
+semicentennial
+centennial
+bicentennial
+semiquincentennial
+tricentennial
+quadricentennial
+quincentennial
 decade
 dusk / nightfall
 twilight / crepuscular
@@ -1768,6 +1785,8 @@ eid al-adha / eid
 eid al-fitr / eid ul-fitr
 eid mubarak
 eve
+midsummer / midsommar
+hogmanay
 anniversary / jubilee
 coming of age
 wedding
@@ -1849,11 +1868,11 @@ january | february | march | april | may | june | july | august | september | oc
 [moon phases]
 new
 waxing crescent / crescent / waxing
-first quarter / quarter
+first quarter / 1st quarter / quarter
 waxing gibbous / gibbous
 full "a full moon is 9x brighter than a half moon"
 waning gibbous
-last quarter / third quarter / final quarter / decrescent
+last quarter / final quarter / third quarter / 3rd quarter / decrescent
 waning crescent / waning
 supermoon / super / perigee
 micromoon / micro / apogee
@@ -1934,6 +1953,10 @@ uphill
 downstairs
 upstairs
 halfway
+atop / on-top
+sideward
+ascending
+descending
 
 [actions]
 = verbs / activities
@@ -1946,8 +1969,23 @@ pasteurize
 dilute
 preclude
 corrode
+deem
+hibernate
+tenderize
 embed
 empanel
+strafe
+nill
+presume
+blare
+stray
+renovate
+graft
+shimmy
+taut
+obsess
+devote
+bulk
 endorse
 invigorate
 verge
@@ -2002,6 +2040,7 @@ abduct
 suspect
 predate
 hyperfixate
+fixate
 trash
 agitate
 abet
@@ -2067,7 +2106,7 @@ ally
 alphabetize
 alter
 alternate
-amaze
+amaze / astound
 amble
 ambush
 amend
@@ -2075,7 +2114,7 @@ amputate
 amuse
 analyze
 anchor
-anger
+anger / aggravate
 annex
 annihilate
 annotate
@@ -2128,6 +2167,7 @@ aviation
 avoid / elude
 avow
 await
+abide
 award
 babysit / babysat
 backflip
@@ -2151,7 +2191,7 @@ battle
 be / been
 beam
 bear / borne
-beat / beaten / batter / thrash / strike / struck / stricken
+beat / beaten / batter / thrash / strike / struck / stricken / slat
 beatbox
 beautify
 beckon / beck
@@ -2303,7 +2343,7 @@ clap
 clarify
 clash
 claw
-clean
+clean / cleanse
 clear
 cleave
 click
@@ -2326,7 +2366,7 @@ collaborate / collab
 collapse
 collect
 color
-combine
+combine / junction
 combust
 come / came
 comfort
@@ -2335,7 +2375,7 @@ commission
 commit
 compare
 compel
-compete / tournament
+compete / contest / tournament
 compile
 complain
 complete / finish
@@ -2717,7 +2757,8 @@ express
 expunge
 extend
 exterminate
-extinguish
+extinguish / snuff
+snub
 extoll
 extort
 extract / elute
@@ -3149,7 +3190,7 @@ locate
 lockpick
 login / logon
 loiter
-look / gaze
+look / gaze / glimpse
 loop
 loosen
 loot
@@ -3248,7 +3289,8 @@ need
 neg
 neglect
 negotiate
-nerf
+nerf / debuff
+buff
 nestle
 network
 nibble
@@ -3538,7 +3580,7 @@ rent
 repeal
 repeat / reiterate
 repel
-replace
+replace / supersede
 replay
 replicate
 reply
@@ -3735,7 +3777,8 @@ slash
 slather
 slaughter
 slay / slew / slain
-sleep / slept
+sleep / slept / slumber / eep
+gwip "we all do this during **trian**"
 slide / slid
 sling
 slink
@@ -4050,7 +4093,7 @@ vanish / disappear
 vanquish
 vape
 varnish
-vary
+vary / variation
 vault
 venerate
 venture
@@ -4251,8 +4294,13 @@ visual
 homogeneous
 heterogeneous
 auditory / audible
+barefoot
+burry
+extravagant / flashy
+dual
 fundamental / foundational
 offline
+plenty / plentiful / enough / apt
 unripe
 slanted
 sleek
@@ -4272,8 +4320,8 @@ healthy
 intimate
 partial
 fluent
-absent
-present
+absent / absence
+present / presence
 chronological
 alphabetical
 vegetal
@@ -4304,6 +4352,7 @@ empty / unoccupied
 limp / floppy / flaccid
 intentional / purposeful
 unintentional / unpurposeful
+arbitrary
 conscious
 unconscious
 comprehensive
@@ -4368,16 +4417,17 @@ lax / lenient
 detail
 final
 firm
-important / urgent
+important / urgent / priority / essential
 unimportant
 necessary / required
 unnecessary / optional
+uplift
 particular
 performance / performant
 personal
 quality / qualia
-specific / unambiguous
-vague / unclear / ambiguous
+specific / unambiguous / precise
+vague / unclear / ambiguous / general
 style
 various
 several / multiple / many
@@ -4399,7 +4449,7 @@ unquestionable / guaranteed
 luster
 edible
 subtle
-obvious
+obvious / indiscreet / imprudent / blatant
 inedible
 open / ajar
 closed / shut
@@ -4407,6 +4457,7 @@ blunt
 bouncy
 agile / nimble
 oblong
+obloid
 unexpected
 expected
 lush
@@ -4427,14 +4478,14 @@ urban
 rural
 suburban
 stray
-private / secret / secretive
+private / secret / secretive / discreet
 fizzy / bubbly / effervescent
 symmetrical
 asymmetrical
 rough / coarse / grit / gritty
 viscous
 difficult
-easy / ez
+easy / ease / ez
 simple / simplistic / simplicity / basic / plain / ordinary
 special / extraordinary / unique / quirky
 hue
@@ -4483,7 +4534,7 @@ artificial / manmade
 natural
 shiny / reflective / shine
 aromatic / aroma
-goopy / slimy
+goopy / gooey / slimy
 strong / buff / durable / tough / robust / built / macho / almighty / powerful / op / overpowered
 worldwide
 unbreakable
@@ -4672,19 +4723,34 @@ angle / angular
 antiprism
 apeirogon
 indicatrix
+monohedron
 arrow
 capsule
+spheroid
+geoid
 balbis
+ovaloid
+glome
+enneagram / nonagram / nonangle / enneangle
 toroid
 tridecahedron / triskaidecahedron
+muoctahedron
+reuleaux
 bipyramid
+pentadecagon
+tridecagon / triskaidecagon
 parallelepiped
 cardioid
+pentadecahedron / pentakaidecahedron
 corner
 hectogon / hectagon
+cusp
 hyperpyramid
 hypercone
+octadecagon
+octadecahedron  / octakaidecahedron
 einstein
+sinusoid
 hypercylinder
 heptagram / septagram / septegram / septogram
 wedge
@@ -4702,7 +4768,7 @@ enneadecagon
 centigon
 chevron
 circle / round / circular
-cone / conic
+cone / conic / conical
 crescent / moon
 cross / plus / +
 cube / cubic
@@ -4734,9 +4800,11 @@ hexahedron
 hyperbola
 hypercube
 hypersphere
+bicone
 icosagon
 icosahedron
 icosidodecahedron
+penteract / 5-cube
 kite
 klein bottle
 lemniscate
@@ -4746,13 +4814,22 @@ milligon
 mobius strip
 monogon / henagon
 nonagon / enneagon
+spherinder
 noperthedron
+megagon
 octagon / octagonal
 octahedron
 oloid
 oval / ellipse
+duocylinder / bidisc
+duoprism
 parabola
+trihedron
+triacontahedron
+triacontagon
+tetradecagon
 geodesic
+tetracontagon
 decahedron
 cycloid
 parallelogram
@@ -4767,6 +4844,7 @@ quatrefoil
 rectangle / rectangular
 rhombicosidodecahedron / quasirhombicosidodecahedron
 rhombicuboctahedron "erm what the slop"
+pseudo-rhombicuboctahedron
 rhombohedron
 rhomboid
 rhombus
@@ -4774,7 +4852,7 @@ scutoid
 sector
 semicircle
 semisphere / hemisphere / dome
-sphere / orb
+sphere / orb / spherical
 spiral
 spirolateral
 square "that's right, the square hole!"
@@ -4785,10 +4863,18 @@ superellipse
 tesseract / 8-cell
 tetrahedron
 tetromino "these shapes from **Tetris** are all made of 4 squares"
+pentomino
+polyomino
+polyominoid / minoid
+tetrahedroid
+hyperplane
+polytope
+tromino / triomino
+polychoron / polycell / polyhedroid
 torus / ring / annulus
 trapezoid / trapezium
 trefoil
-triangle / trigon "the most structurally sound shape!"
+triangle / triangular / trigon "the most structurally sound shape!"
 tube
 undecagon / hendecagon
 nonanonacontanonactanonaliagon
@@ -4809,6 +4895,11 @@ halobacterium
 yersinia pestis
 haloquadratum
 shigella
+coxsackievirus / coxsackie
+candida
+rotavirus
+cytomegalovirus / cmv
+parvovirus / parvo
 listeria
 vibrio
 bacillus
@@ -5211,10 +5302,14 @@ afghan hound / afghan
 aidi
 akita
 arctic fox
+schnoodle
 terri-poo
+foxhound
 azawakh
 puggle
+podengo
 pomsky
+cavapoo
 schnauzer
 goldendoodle
 cur
@@ -5287,7 +5382,7 @@ dire wolf
 dobermann / doberman
 pinscher
 doodle
-fennec fox
+fennec fox / fennec
 fox / vixen / vulpine / vulpes "the **Scandinavian red fox** has the scientific name 'Vulpes vulpes vulpes'"
 great dane / dane
 greyhound / grayhound
@@ -5298,6 +5393,7 @@ havanese
 hokkaido / ainu / ainu-ken / seta
 hound
 husky
+tervueren
 jackal
 kelpie
 klee kai
@@ -5329,7 +5425,7 @@ shar pei
 sheepdog
 shepherd / australian shepherd / aussie
 alsatian / german shepherd / gsd
-shiba inu / shibe
+shiba inu / shibe / shiba
 shih tzu / shitzu
 spaniel / cocker
 staffordshire / staffie / staffy
@@ -5400,6 +5496,7 @@ brumby
 friesian
 chincoteague
 kiang
+akhal-teke
 mustang
 unicorn / pegasus / alicorn "we'll count this one"
 clydesdale
@@ -5575,14 +5672,64 @@ foliage-gleaner
 rockfinch
 scrubbird
 grasswren
+snowcap
+recurvebill
+ʻōmaʻo
+barbtail
+plushcrown
+thornbird
+olomaʻo
+stipplethroat
+shorttail
+geomalia
+gnateater
+bushbird
+bristlefront
+gallito
+prickletail
+mountaingem
+cacholote
+rushbird
+blossomcrown
+antthrush
+bamboowren
+straightbill
+bleeding-heart
+wrybill
+hardhead
+kikau
+myza
+fireback
+sheldgoose
+tattler
+plumeleteer
+starthroat
+helmetcrest
 ʻanianiau
 antvireo
 marabou
 chlorospingus
 weka / māori hen
+chinstrap
 piha
 elachura / wren-babbler
 rock-thrush
+monklet
+goldenthroat
+avocetbill
+piedtail
+trainbearer
+visorbearer
+yellownape
+bush-hen
+nunlet
+besra
+shikra
+ringneck
+graveteiro
+racket-tail
+softtail
+corella
 watercock
 antwren
 apostlebird
@@ -6214,7 +6361,7 @@ nigrita
 quailfinch
 grenadier
 waxwing
-weaver
+weaver / weaverbird
 whimbrel
 whistling-duck
 widowbird
@@ -6341,6 +6488,7 @@ bat eater
 basilisk
 boa / constrictor
 sea snake
+shorttail
 stinkpot
 perentie
 leatherback
@@ -6665,6 +6813,7 @@ kelpfish
 lloyd
 burrfish
 floyd
+shorttail
 legskate
 catalufa
 loosejaw
@@ -7041,7 +7190,7 @@ wrasse / slippery dick
 combfish
 warmouth
 xiphactinus
-yellowfin
+yellowfin / ʻahi
 zander
 zebrafish
 zope
@@ -7068,21 +7217,33 @@ bee / honeybee / bumblebee "^s have 5 eyes (including 3 very simple ones)"
 beefly
 beewolf
 blackfly
+horntail / wood wasp
+icebug / ice crawler
 forktail
+bagworm
+jewel bug
 headlouse / nit
 jassid
 rhinoceros beetle / rhino beetle
 stag
 ichneumon
+hangingfly
 plant louse / psyllid
 bogong
 longhorn
+notopteran
 owlfly
 robber fly / assassin fly
 toe-biter / giant water bug
+fishfly
 leaf miner
-tsetse fly
+skipper
+zyzzyva
+hawk moth
+tsetse
+tigertail
 firebrat
+strepsipteran
 beetle "beetles make up 40% of all arthropod species"
 boxelder / box bug
 blowfly / greenbottle / bluebottle / carrion fly
@@ -7112,10 +7273,14 @@ fly
 fruit fly
 gladiator / rock crawler / heelwalker / mantophasmid / manto
 griffinfly
-gnat / nat
+gnat / knat / nat
+greenfly
+dust mite
 grasshopper
 hornet "SHAW!"
+leafcutter
 horsefly / deer fly
+kissing bug / conenose
 housefly
 hoverfly
 inchworm
@@ -7135,8 +7300,9 @@ mayfly
 mealworm
 mealybug
 midge
+darner
 monarch
-mosquito / skeeter "the deadliest animal in the world, if you count disease transmission"
+mosquito / skeeter / mozzie "the deadliest animal in the world, if you count disease transmission"
 moth
 palmetto bug / wood cockroach
 planthopper
@@ -7146,7 +7312,7 @@ sawfly
 scarab
 scorpionfly
 shieldbug
-silkworm
+silkworm / silkmoth
 silverfish / fishmoth
 froghopper / spittlebug
 whitefly
@@ -7295,6 +7461,7 @@ liger / ligre
 leguar / lepjag
 jagulep
 zonkey / zedonk / zeedonk
+jaglion / jaguon
 zorse / zebroid / zetland
 lijagulep
 humster
@@ -7444,10 +7611,16 @@ nekomata
 hulder / huldra
 maenad
 nuckelavee / nuckalavee
+ghôl
+ahool / athol
+humanoid
+piglin
+hoglin / zoglin
 revenant
 tooth fairy
 easter bunny
 mii
+yggdrasil
 ziz
 clone
 belsnickel
@@ -7717,6 +7890,7 @@ blossom / bloom
 bud
 petal
 pistil
+tendril
 ovule
 phloem
 xylem
@@ -7995,6 +8169,7 @@ scorzalite
 silica
 abellaite
 abelsonite
+augelite
 abenakiite
 abernathyite
 redstone
@@ -8517,6 +8692,7 @@ alchemilla
 magnolia
 allium
 cleaver
+floret
 mimosa / touch-me-not
 stinking hellebore / dungwort / setterwort / bear's foot
 wapato / katniss / arrowhead
@@ -9109,6 +9285,9 @@ granny smith
 honeycrisp
 hunnyz
 jazz
+jonathan
+aport
+winesap
 jersey mac
 jonagold
 juici
@@ -9302,6 +9481,7 @@ amanita
 enoki
 mildew
 conk
+shimeji
 common / white / button / champignon
 brown / cremini / crimini / chestnut / baby bella
 portobello / portabella / portobella
@@ -9403,6 +9583,7 @@ zest
 bay leaf
 bergamot
 tajín
+ancho
 cajun
 borage
 sumac
@@ -9696,6 +9877,7 @@ bologna / baloney
 black pudding
 burnt ends
 pancetta
+tender / tendie
 angus
 filet
 schnitzel
@@ -9941,6 +10123,8 @@ turducken
 cannoli
 sarma
 egg and cheese / mcgriddles
+mcpickle
+mcrib
 dolma
 carbonara
 casserole
@@ -10048,7 +10232,7 @@ kesme / erişte
 lumpiang
 lunch
 mandu
-meal / cuisine / dish / ration / delicacy / viand / feast
+meal / cuisine / dish / ration / delicacy / viand / feast / portion
 meatloaf
 millet
 mirin
@@ -10163,6 +10347,10 @@ marie / maría / mariebon / marietta
 malawah
 bahulu / baulu
 english madeleine
+nutraloaf
+texas toast
+arancini / arancine
+garlic bread
 madeleine
 pampuchy
 english muffin
@@ -10174,7 +10362,7 @@ baguette
 kadaif / kadayıf / kataifi / kadaifi / katayef / kataïf
 kasseropita
 lokma / loukoumas / loukoumades
-anzac biscuit "according to regulations, these are strictly 'biscuits', not cookies"
+anzac "according to regulations, these are strictly 'biscuits', not cookies"
 crumble / crisp
 kringle
 fortune cookie
@@ -10491,6 +10679,7 @@ sprinkles
 taffy
 tanghulu
 toffee
+dumle
 twix
 yugwa 
 barfi
@@ -10747,6 +10936,7 @@ basket / kelle
 lighvan
 beyaz peynir
 sirene
+adelost
 kashar / kaşar
 casu martzu / casu marzu
 bergenost
@@ -10973,6 +11163,12 @@ alcopop
 ale
 almond water
 americano
+kumis / coumis / kumyz / airag
+aguamiel
+chardonnay
+amaretto
+rooibos
+cynar
 amicone
 jägermeister
 anisette
@@ -11208,7 +11404,7 @@ salty / salt / briny
 umami / savory
 sour / citrus / citric / acidic
 mild / bland / tasteless
-strong / flavorful / potent / pungent / rich
+strong / flavorful / potent / pungent / rich / sapid / intense
 bitter
 spicy / spice / hot / kick
 cheesy
@@ -11240,9 +11436,11 @@ graph paper
 greeting card / birthday card
 itinerary
 prescription
+flipbook
 calendar
 schedule / agenda / timetable
 manuscript
+styleguide / stylebook
 light novel
 manifesto
 waiver
@@ -11344,6 +11542,17 @@ amv / anime music video
 ringtone
 ova / original video animation
 audiobook
+filler
+watermark
+mugshot
+franchise
+series
+headshot
+segment
+summary
+reference
+context
+bibliography
 webcomic
 sitcom
 illusion
@@ -11386,7 +11595,7 @@ browser
 mixtape
 episode
 sprite / texture
-story / legend / myth / tale / fable / folktale
+story / legend / myth / mythos / tale / fable / folktale
 scene
 improv / improvisation
 comedy / humor
@@ -11428,7 +11637,8 @@ docuseries
 spreadsheet
 manga
 image / img / photograph / photo / picture / pic
-movie / film / cinema
+movie / film / cinema / motion picture
+thriller
 music / song
 news
 article / piece
@@ -11473,6 +11683,8 @@ taskbar
 emulator
 soundboard
 webtoon
+prologue
+epilogue
 
 [music genres]
 = musics / music styles
@@ -11641,6 +11853,7 @@ disco
 doo-wop
 drill
 dubstep
+wubstep
 edm / electronic dance music
 electronic / electric / electro
 electronica
@@ -11909,6 +12122,8 @@ blindfold
 bonnet
 braces
 brimhat
+conical
+chinstrap
 burqa
 deerstalker
 cap / brim
@@ -11973,11 +12188,13 @@ anorak
 apron
 fursuit
 cowl
+henley
 balaclava
 bandana / bandanna
 hanfu
 babytee
 halter top / halter neck
+kigurumi / kig / kigu
 mockneck
 shift
 binder
@@ -12122,7 +12339,7 @@ woolen
 [footwear]
 bakyâ
 balgha
-ballet
+ballet / pointe
 boot / booty
 brogan
 brogue
@@ -12134,7 +12351,13 @@ crampon
 cleat
 pump
 clog
+wingtip
+spat / spatter guard
+gaiter
+rainboot
+platform
 converse
+thigh boot
 kneesock / knee-high
 plimsoll / plimsole / sandshoe
 ugg
@@ -12274,7 +12497,7 @@ track and field / track
 aikido
 putt-putt / mini golf / miniature golf
 triathlon
-horseback riding / equestrian / horse racing / horses / derby / rodeo / horsing
+horseback riding / equestrian / horse racing / horses / derby / rodeo / horsing / horseback
 roller skating / roller blading / roller derby
 jai alai
 jiu jitsu / jujutsu / jujitsu
@@ -12487,6 +12710,7 @@ biplane
 paddle steamer
 u-2
 catamaran
+citroën
 prius
 koenigsegg
 isuzu
@@ -12737,9 +12961,11 @@ alto
 jug
 aquaphone
 clapstick / bilma / bimli / clappers / musicstick
+rototom
 archlute
 theorbo
 contrabass
+auxiliary / aux
 ganzá
 flexatone
 bandore / pandora
@@ -13045,6 +13271,7 @@ wick
 rim
 cap
 air freshener
+part / piece / segment / section
 
 [appliances]
 ac / air conditioner / cooler
@@ -13301,7 +13528,7 @@ carton
 case
 chest / trunk
 coffer
-crate / cargo
+crate / cargo / freight
 ampoule / ampul / ampule
 credenza
 crucible
@@ -13372,6 +13599,7 @@ faucet / tap / spigot
 bidet shower / bum gun
 alarm / siren
 awning / overhang
+fireback
 peephole / peekhole / spyhole / doorhole
 floorboard
 baluster / spindle
@@ -13541,6 +13769,7 @@ ball
 kong
 fushigi
 operation
+kanoodle
 wii / wiiu "wii, yes **wii**, would like to play"
 r.o.b.
 slip 'n slide
@@ -13655,7 +13884,8 @@ squishy
 tamagotchi
 top / spinner
 view-master / stereoscope
-water gun / water pistol
+water gun / water pistol / water blaster
+nerf
 whirligig
 yo-yo
 pinball
@@ -13798,6 +14028,7 @@ drill bit
 lifebuoy / life preserver / life ring / lifesaver
 walkie-talkie
 timer
+nanobot
 litmus paper
 lure
 micropipette
@@ -14004,6 +14235,7 @@ pillow
 quilt / bedspread
 easel
 crystal ball
+birdstone
 hologram
 bobèche
 mosquito net
@@ -14194,10 +14426,11 @@ or
 nor
 and
 nand
-xor
+xor / eor / exor / ksor
 xnor / enor / exnor / nxor / xand
 imply
 nimply
+aoi
 
 [storage media]
 = memory / storage mediums
@@ -14360,6 +14593,7 @@ envelope
 chalkboard / blackboard
 whiteboard
 smart board
+lightboard
 corkboard
 clipboard
 construction paper / sugar paper
@@ -14428,178 +14662,181 @@ inclined plane | lever / hinge / fulcrum | pulley | screw | wedge | wheel and ax
 = mats
 & minerals
 & stones
+adhesive
 adobe
 aerogel
 alloy
-metal / metallic
-cambric / batiste
-chambray
-calico
-chintz
-piña
-organza
-dowel
-cordovan / cordwain
-daub
-wattle
-molybdochalkos
-oobleck
-jacquard
-polyurethane
-polypropylene
-plaid
-graphene
-sandbag / dirtbag
-netherite
-Lucite
-panel / plank
-twill
-scrap
-mohair
-polystyrene
-gunmetal
-pleat
-diesel
-suede
-glitter
-shard / sherd
-sisal
-macramé
-carbon fiber
 asbestos / asbestus
-resin
-turpentine / turps
-myrrh / chrism
-linoleum
-cob / cobb / clom
-stave
-rubble
-hem
-plywood
-cinder / cinderblock
-fiberglass
 asphalt
-pitch
-seam
-faux
-neoprene
-canvas
-pelt
-polyethylene
-horsehair
 bamboo
-wallpaper
-duffel / duffle
-caulk
-cardstock
+fertilizer
 bitumen
-brass
-brick
-plaster
-sterling
-powder
-parchment
-tile / tiling
-bronze
-duralumin
-cardboard
-tar / tarmac
-gel
-fuel
-lubricant / lube
-crochet
-knit
-slab
-pallet
-putty
-cashmere
-cement
-tinder
+board
 bracket
-corium
+brass
+textile
+brick
+bronze
+burlap
+calico
+cambric / batiste
+canvas
+carbon fiber
+cardboard
+cardstock
+cashmere
+caulk
+cement
 ceramic
-pavement
+chambray
 chiffon
-papyrus
+chintz
+cinder / cinderblock
 clay
 cloth / ply
+cob / cobb / clom
 concrete
+cordovan / cordwain
+corduroy
+corium
 cork
 cotton
+crochet
+daub
 denim
+diesel
+dowel
 drywall
+duffel / duffle
+duralumin
 electrum
 fabric
+faux
 felt
+fiberglass
 flannel
 fleece
 foil / tinfoil
 fordite
+fuel
+galinstan
 galvanized steel
+gel
 glass
+glitter
 glue
+graphene
 gravel
 grout
+gunmetal
 hair
+hem
 hemp
 hide / fur
+horsehair
 invar
+jacquard
 jersey
 kaolinite / kaolin
-corduroy
 kevlar
-pleather
-mesh
-stucco
-adhesive
-galinstan
-tweed
-tarpaulin
-spandex
-burlap
+knit
 lace
 latex
 leather
 linen
+linoleum
+lubricant / lube
+lucite
+macramé
+mesh
+metal / metallic
+mohair
+molybdochalkos
 mortar
 mulch
+myrrh / chrism
 nail
+neoprene
+netherite
+kryptonite
 nichrome
 nylon
+oobleck
+organza
 paint
+pallet
+panel / plank / slat
 paper "**scissor**s!"
+papyrus
+parchment
+pavement
 peat
+pelt
 pewter
+piña
+pitch
+plaid
+plaster
 plastic
+pleat
+pleather
+plywood
 polyester
+polyethylene
 polymer
+polypropylene
+polystyrene
+polyurethane
 porcelain / china
+powder
+putty
 rattan
 rayon
 rebar
+resin
 rubber / rubbery
+rubble
+sandbag / dirtbag
 satin
+scrap
 screw
+seam
+shard / sherd
 shingle
 silicone
 silk "the ^ of a spider is stronger than steel"
+sisal
 skin
+slab
 slag
 solder
+spandex
 stainless steel
 staple
+stave
 steel
+sterling
 straw / thatch / hay / haybale / haystack
 string / thread
+stucco
 styrofoam
+suede
+tar / tarmac
+tarpaulin
 terracotta
 thermite
+tile / tiling
+tinder
+turpentine / turps
+tweed
+twill
 twine
 velvet / velvety
 vinyl
+wallpaper
+wattle
 wax
 wicker
-board
 wood / lumber / timber / wooden / lop
 wool / woolen
 yarn
@@ -14627,13 +14864,14 @@ mithril / mythril
 [structures]
 = buildings
 airport
-apartment / flats
+apartment / flats / apt
 aquarium
 passage
 department
 relief
 spillway
 sundial
+junction
 pediment
 airlock
 fraternity / frat / sorority
@@ -14651,7 +14889,7 @@ wall / stonewall
 arch / archway
 parlor
 rehab
-retreat
+retreat / refuge
 hometown
 xyst / portico
 colosseum
@@ -14857,7 +15095,7 @@ car wash / auto wash
 churchyard
 clubhouse
 concourse
-crematorium
+crematorium / crematory
 depot
 droptower
 duplex
@@ -15078,6 +15316,8 @@ shinai
 tripwire
 greek fire
 sasumata
+bowie
+hilt
 voulge
 magnum
 chakram / throwing disc
@@ -15167,7 +15407,6 @@ woodchipper
 mjölnir
 colt / m1911
 gauntlet
-water gun / water pistol / water blaster
 mousetrap
 beartrap
 crossbow
@@ -15320,11 +15559,12 @@ zweihänder / doppelhänder / beidhänder / bihänder / bidenhänder
 = body / human body
 & cell organelles
 ab / abs
-abdomen
+abdomen / abdominal / ventral
 acetabulum
 acne / pimple / zit
 blackhead / whitehead
 adam's apple
+parietal
 adenoid
 acl
 acnestis
@@ -15426,6 +15666,7 @@ brachialis
 braid
 brille
 brain / mind "your ^ is about 80% water"
+graft
 brainstem
 gyrus
 sulcus
@@ -15522,6 +15763,7 @@ fibula
 fin
 finger / digit "fingerprints are so unique, even identical twins don't share them"
 fingertip / fingerprint
+toetip / toe print
 toe bean / toe pads / digital pads / bean "the cute **toe beans** of a cat's paw are called **digital pads**"
 fist
 flesh
@@ -15729,7 +15971,7 @@ skin "this is your largest organ"
 skull / cranium
 snout / muzzle
 socket
-sole
+sole / footprint
 sperm / semen / cum / jizz / ejaculate
 sphenoid
 sphincter
@@ -15995,6 +16237,7 @@ sinkhole / cenote / doline / shakehole / swallet
 foiba
 graben
 boulder
+abîme
 outcrop
 pediment
 barachois
@@ -16321,6 +16564,7 @@ unprecedented
 agentic / agent
 viral
 startup
+performative
 
 [fields of study]
 = arts / field of work / field of study / fields of work / studies / ology / field
@@ -16334,6 +16578,29 @@ aerodynamics
 aeronautics
 filmography / videography
 dendrochronology
+pre-medical / pre-med
+phylogenetics / phylogeny
+foley
+nanotechnology
+proctology
+narratology
+hydroponics
+game theory
+orthology
+ludology / game studies
+chromatography
+biophysics
+herpetology
+carpentry
+orismology
+paleogeography
+gnosiology
+systematics
+statics
+potamology
+astronautics / cosmonautics
+metascience
+embryology
 gastroenterology / gi
 neonatology
 veterinary
@@ -16396,7 +16663,7 @@ botany / botanics
 business
 calceology
 calculus
-calligraphy / handwriting
+calligraphy / handwriting / penmanship
 cardiology
 cartography
 chemistry
@@ -16454,6 +16721,8 @@ ethnoarchaeology
 ethnobiology
 ethnobotany
 ethnography
+conchology
+oneirology
 ethnology
 ethnomusicology
 etruscology
@@ -16539,9 +16808,10 @@ magnetohydrodynamics
 marketing / advertising
 masonry
 mathematics / math
+lexicography
 mechatronics
 mentalism
-metallurgy
+metallurgy / metalworking
 metaphysics
 meteorology / aerology
 methodology
@@ -16698,11 +16968,21 @@ aleph null
 aleph / ℵ
 approximate / approximation
 archimedes / archimedean
+spline
+orthogonal
+accuracy
+precision
 avogadro
 zenzizenzizenzic "this word has the most Z's in the english lexicon!"
 heptation
 concatenation
 continuous
+quadrature / quadrable / quadrible
+radicand
+intercept
+probabilistic
+deterministic
+bogo
 discrete
 octation
 threshold
@@ -17052,7 +17332,7 @@ scalene
 secant / sec
 set
 significant
-sine / sin
+sine / sin / sinusoid
 square
 statistics / stats
 straight
@@ -17061,7 +17341,10 @@ equivalence / equivalent
 superset
 subtraction / minus
 subtrahend
-sum / total
+sum / total / totalize
+numeration
+numerization
+denumerization
 surd
 symmetry
 tangent / tan
@@ -17094,6 +17377,15 @@ wpm
 ream
 myr
 voxel
+bushel
+tola
+fps
+torr
+btu
+mpg
+deciliter
+decimeter
+trit
 arcminute
 iq
 milligram
@@ -17307,9 +17599,11 @@ abadal
 pandora
 vogue
 portillo's
+citroën
 allstate
 papa johns
 abc
+wechat / weixin
 pagani
 the verge
 koenigsegg
@@ -18463,7 +18757,7 @@ kara
 labrador
 laccadive / lakshadweep
 laptev
-levatine
+levantine
 libyan / south cretan
 mar de grau
 mediterranean
@@ -18805,16 +19099,21 @@ environmentalism / environmentalist / ecologism
 assembly / conference
 ordinance
 guerilla
+midterm
+bipartisan
+anti-federalism / anti-federalist
 jihad
+fatwa
 globalism / globalist
 hierarchy
 nation / national / country
 resources
 bourgeoisie / bourgeois
 referendum
+verdict
 foreign
 isolationism / isolationist
-migration / migrant
+migration / migrant / refugee
 immigration / immigrant
 emigration / emigrant
 pardon
@@ -18906,7 +19205,7 @@ minister / ministry
 district
 cabinet
 administration / presidency
-citizenship / citizen
+citizenship / citizen / resident
 amendment
 sovereignty / sovereign
 backbencher
@@ -19405,9 +19704,11 @@ las vegas / vegas
 newark
 catalonia
 pittsburgh
+aragon
 petra
 donetsk
 luhansk
+malmö
 helike
 timișoara
 stuttgart
@@ -19706,6 +20007,7 @@ aruba
 baffin
 öland
 bali
+fuerteventura
 tortuga
 barbuda
 bequia
@@ -20161,12 +20463,21 @@ acholi / acoli
 afar
 ahlon / igo / alun
 fon / dahomean
+algonquin
 alsatian
+arawakan / arawak / maipurean / maipuran
 alur
 pitjantjatjara
 alune
+achumawi / achomawi
 michif / mitchif
 divehi / dhivehi / maldivian
+maria / abujmaria
+dravidian
+aari / ari
+abanyom / bakor
+abaza
+a-pucikwar
 iban
 livonian
 pig latin "oppyslay ikeslay otay ordslopway"
@@ -20891,6 +21202,14 @@ mysticism / mystic
 humanism / humanist
 zuism / zuist
 puritanism / puritan
+asatru
+candomblé
+santería
+congregationalism / congregationalist
+ismailism / batiniyya
+alawite
+sufri
+kharijite / khariji
 sillyism
 aztec
 amish
@@ -20996,6 +21315,9 @@ dale
 abigail / abby / abbie
 art
 dwayne
+emmett / emmet
+agnes
+ernest / ernesto
 abraham / abe
 adam
 addison / addy / adeline
@@ -21004,7 +21326,7 @@ adrian / adrien / adriana
 bridget / bridgette
 rae
 agatha / agata
-aiden / aidan / ayden / aaden
+aiden / aidan / ayden / aaden / zayden
 mira
 merl
 ailany
@@ -21028,7 +21350,7 @@ amelia / emilia / emilio / emiliano / emil / emile
 amir / ameer / emir
 amos
 andrew / andy / andi / andie / andre / andrea / andrey / andreas / anderson
-angela / angelo / angelina / angelino / angel
+angela / angelo / angelina / angelino / angel / angie
 angharad
 angus
 anna / ana / an / ann / anne / annie / anita / annette / anika / annika / annabelle
@@ -21319,7 +21641,7 @@ lilith
 lily / lilly / lillie / lilian / lillian
 linda
 lindsay / lindsey / linsey
-linus
+linus / lina
 logan
 lola
 lorenzo
@@ -21344,7 +21666,7 @@ malcolm / malcom
 mallory / mallary / mallery / malorie / mallorie / mallerie / mallorey
 marcus / markus / mark / marc / marco
 margaret / maggie / marge / greta
-maria / marie / mary / mari / marilyn / mariah / mariana / marianne / molly / mario
+maria / marie / mary / mari / marilyn / mariah / mariana / marianne / molly / mario / mara / myra
 martha
 martin / martina / marty
 mason
@@ -21376,6 +21698,7 @@ naomi
 natalie / nat / natalia / natasha
 nathan / nathaniel / nate
 neal / neil "sounds like a fun guy!"
+nelson
 ness
 nevaeh
 nicholas / nick / nicky / nickie / nikki / nicolas / nicole / nichole / nikolai / nico / niko / colin / collin / cole
@@ -21449,7 +21772,7 @@ salvador / sal
 samira / sameera
 samuel / samantha / sam / sammy
 santiago / tiago / thiago
-sarah / sara / sally / sallie / sadie
+sarah / sara / sally / sallie / sadie / zara
 saul
 savannah / savanna
 scarlett / scarlet
@@ -21478,6 +21801,7 @@ susan / sussan / sussanne / suzanne / susie / suzy / suzie
 sven
 sydney / syd / sidney / sid "the origin of **Granny Smith** apples!"
 sylvie / sylvia
+silas
 tamara / tammy / tammie / tam
 tara
 tate
@@ -21714,6 +22038,7 @@ bankruptcy
 bearish
 tenure
 market
+deficit
 bond
 deductible
 position
@@ -21807,11 +22132,16 @@ actor / actress
 haberdasher
 boilermaker
 acupuncturist
+archdeacon
 deprogrammer
+allergist
 caroler
+assessor
 arbiter / arbitrator
 collector
 commuter
+mycologist
+cosplayer / kigurumi
 quality assurance / qa
 marionettist
 tattooist / tattoo artist / mambabatok
@@ -22189,7 +22519,7 @@ freelancer / contractor
 friar
 gambler
 game warden
-gangster / thug
+gangster / gangsta / thug
 garbage person / garbage man / garbage woman
 gardener
 gatherer
@@ -22229,7 +22559,7 @@ miller
 housekeeper
 hunter
 illustrator
-imam
+imam / mullah
 immunologist
 infielder
 influencer
@@ -22543,7 +22873,7 @@ neighbor
 toddler / tot
 infant / infancy
 dad / father / papa / pa / daddy / dada / da / paternal / baba / papi / pappy
-daughter
+daughter / mija
 daughter-in-law
 enbyfriend
 ex
@@ -22609,7 +22939,7 @@ decuplet
 sibling / sib
 sister / sis / sororal
 sister-in-law
-son
+son / mijo
 son-in-law
 spouse
 step-brother / step-bro
@@ -22704,7 +23034,13 @@ ariel
 helene
 magnetar
 adhara
+achernar
+alnitak
+alioth
+anthe
 eirene
+albiorix
+aitne
 dubhe
 merak
 ʻoumuamua
@@ -22989,7 +23325,7 @@ crux
 cygnus / northern cross
 delphinus
 dorado
-draco
+dracof
 equuleus
 eridanus
 fornax
@@ -23053,9 +23389,14 @@ apophis
 ares / mars
 artemis / diana
 nyx
+ananke
 theia
+ammit
+albiorix
 athena / minerva / pallas
 amaterasu
+terpsichore
+yatagarasu
 thetis
 kronos / cronos / cronus / saturn
 ægir / hlér / gymir
@@ -23699,11 +24040,17 @@ hydrochlorothiazide / microzide
 hydroxyzine / atarax / vistaril
 sertraline / zoloft
 simvastatin / zocor / flolipid
-spironolactone / aldactone
+spironolactone / spiro / aldactone
 montelukast / singulair
 escitalopram / lexapro
 amoxicillin / amoxicil / amoxil
 aspartate / novolog
+snri
+prednisone
+narcan
+pembrolizumab / keytruda
+hydrocodone
+oxymetazoline / afrin
 birth control / contraceptive / ethinyl estradiol / iud / intrauterine / junel / sprintec / apri / nexplanon / yasmin / mirena
 estradiol / estrace / depo / depo-estradiol
 fluoxetine / prozac
@@ -23740,7 +24087,7 @@ dimethyltryptamine
 dronabinol
 carbromal
 isotretinoin / accutane
-diphenhydramine
+diphenhydramine / dph
 quinine / tonic
 chlorothiazide
 tolbutamide
@@ -23848,7 +24195,7 @@ aiding / abetting / accomplice
 arson / immolation
 asphyxiation / choking
 assassination / assassinating / assassin
-assault / attacking / hurting / abuse / beating / thrashing / wounding / battery / rape / rapist / groping / molestation / pedophilia / pedophile / beastiality / bestiality
+assault / attacking / hurting / abuse / beating / thrashing / wounding / battery / rape / rapist / groping / molestation / pedophilia / pedophile / pedo / beastiality / bestiality
 attempt / attempted
 stouthrief / stouthreif
 infringement / infringing
@@ -23946,6 +24293,7 @@ drugs / cartel
 laundering
 libel
 littering / dumping
+headshot
 lobotomy
 loitering
 lynching
@@ -24023,12 +24371,20 @@ blindness / blind
 bromism
 bronchospasm
 bursitis
+coma / comatose
+side stitch
 cataracts
 clubfoot
 colorblindness
 cramp
 deafness / deaf
 dermatitis
+ulcer
+hemorrhoid
+synesthesia
+fibrillation
+astigmatism "just one stigmatism?"
+brain fog
 dextrocardia
 digitalism
 disability / disabled
@@ -24212,7 +24568,7 @@ cptsd / complex ptsd
 dissociative identity / dissociative / did
 hyperlipidemia
 tourette
-dementia
+dementia "ready to make wordslop? try entering **bat** or **rock**."
 anemia
 sickle cell / scd
 achalasia
@@ -24331,6 +24687,10 @@ gingivitis / ulitis
 iridocyclitis
 lymphedema
 myxomatosis
+food poisoning / stomach bug
+rsv
+rotavirus
+uti
 gerd
 sars
 avian influenza / avian flu / bird flu / H5N1 / H5N5
@@ -24392,7 +24752,7 @@ mumps / epidemic parotitis
 norovirus
 parkinson's / parkinsonism / pd
 pink eye / conjunctivitis
-pneumonia
+pneumonia / pneumococcal
 polio / poliomyelitis
 staphylococcal / staph
 strep
@@ -24532,15 +24892,17 @@ vivisection
 offensive / edgy
 malfunction
 contamination
+loophole
+infamy / infamous
 controversy / scandal
 indecent
 blitzkrieg / blitz
-yang
+yang / shen
 exclusive
 awful
 ego
 deformation
-unfunny
+unfunny / wry
 drawback / con
 bummer
 worthless
@@ -24563,11 +24925,9 @@ casket / coffin
 cemetery / graveyard
 chaos / chaotic / havoc / mayhem
 warning
-infamy
 cheating / cheater
-coma / comatose
 conquest
-corpse / carcass / cadaver
+corpse / carcass / cadaver / goner
 creep / weirdo / freak "i'm a weirdooooo"
 creepy / scary / eerie / spooky / spoopy / terrifying / uncanny / disturbing / foreboding
 criminal / culprit / crook / suspect
@@ -24605,7 +24965,7 @@ false / falsehood / falsity / phony / sham
 famine
 fart / brap / flatulence
 fight / feud / scrimmage / skirmish / conflict / duel / quarrel
-fool / idiot / bozo / doofus / numbskull / twat / dumbass / noob / newbie / newb / novice / amateur / nitwit / buffoon / dummy / dumbahh / rookie / moron / cretin / chump / numbnuts / egghead / scallywag / airhead / goober / wanker
+fool / idiot / bozo / doofus / numbskull / twat / dumbass / noob / newbie / newb / novice / amateur / nitwit / buffoon / dummy / dumbahh / rookie / moron / cretin / chump / numbnuts / egghead / scallywag / airhead / goober / wanker / plonker
 funeral / burial / entombment
 ghost / ghoul / specter / phantom / spirit / ghostly / ghast / apparition
 glitch / glitchy
@@ -24619,7 +24979,7 @@ guilt
 gullible "try typing **sloppify**"
 hater
 haunted / ghastly
-hell / purgatory / underworld / nether / netherworld / inferno / tartarus
+hell / purgatory / underworld / nether / netherworld / inferno / tartarus / jahannam
 homelessness / homeless / unhoused
 horrific
 horror
@@ -24723,13 +25083,14 @@ zombie / undead
 = bliss
 & love languages
 able / ability
-adorable / cute
+adorable / cute / cutesy / cutie / qt
 amazing/astonishing/awesome/breathtaking/cocacolastic/fabulous/fantastic/legend/legendary/lovely/magnificent/remarkable/spectacular/superb/terrific/wonderful
 angel
 angelic
 apostle
 archangel
-yin
+yin / jing
+tao / dao
 opportunity
 diversity
 equality / equity
@@ -24745,7 +25106,7 @@ award / reward / prize / bonus
 privacy
 euthanasia
 responsible
-awareness / aware
+awareness / aware / lucid
 beauty / beautiful / pretty / handsome / baddie / attractive / sexy / majestic / glitz
 benevolent
 aether
@@ -24800,10 +25161,13 @@ happy / happiness
 health / healing
 heartwarming
 heaven / afterlife / paradise
+elysium / elysian
+pantheon
+paragon
 asgard
 wonderland
 hero
-holy / divine / divinity / apocryphal
+holy / divine / divinity / apocryphal / sacred
 honest / honesty
 humble
 humility
@@ -24879,43 +25243,44 @@ gift / present / gift-giving
 affirmation / words / verbal / vocal
 
 [emotions]
-= feelings / moods / emotional / behavior
+= feelings / moods / behavior
 acceptance
 admiration / admire / admiring
 affection
 aggression / aggressive / aggressiveness / vicious
-agony / pain / painful / ache / anguish / sore
+agony / pain / pang / ache / anguish / sore
 alert / keen
 aloof / removed / distant
-amazed / amazing / amaze / awe / amazement / astonishment / wonder
+amazed / amazing / amaze / awe / amazement / astonishment / wonder / astounded
 ambivalence
 amusement / amused / giddiness / giddy
 anger / angry / furious / irate / mad / rage / wrath / ire / madness / enraged / livid / pissed / fury / temper / choleric / fussy
 angst
 clarity
-annoyed / annoying / annoy / annoyance / indignant / irritated / irritable / agitated
+annoyed / annoying / annoy / annoyance / indignant / irritated / irritable / agitated / vexed
 anticipation
 antisocial
 anxiety / anxious / worry / worried / nervous / nerve / nervousness / butterflies / fret
 apathy / apathetic / sluggish / phlegmatic
 appreciated
+sentimental
 apprehension / apprehensive
 approval
 ardor
 sly / slick
-aroused / arousal / horny
+aroused / arousal / horny / erotic / lewd
 belonging
 disdain
 bittersweet / bittersweetness
 bliss / blissfulness
 bored / boredom / ennui
-deja vu
+deja vu "ready to make wordslop? try entering **bat** or **rock**."
 brave / bravery / fearless / intrepid / adventurous / audacious / daring
 resilient
 broken
 calm / calmness / mellow / chill / easygoing / soothed "keep calm, carry on"
 caring
-caution / carefulness / diligence / meticulous
+caution / carefulness / diligence / meticulous / wary / skeptical
 impulsive / capricious
 certainty
 desperate
@@ -24923,7 +25288,7 @@ cheerfulness / cheerful
 comfort / comfortable / comforted / cozy / snug
 concern / concerned
 confidence / confident / charisma / charismatic / secure / security / gall / bold
-confused / confusion / bewildered / bewilderment / lost / perplexed
+confused / confusion / bewildered / bewilderment / lost / perplexed / delirious / delirium / clueless
 contempt
 content / fond
 courage / courageous / tenacity
@@ -24958,7 +25323,7 @@ dysphoria / dysphoric
 ecstasy / mania / manic
 ecstatic / elated / elation
 elevation / elevated
-embarrassment / embarrassed / embarrass / shame / shameful / shamed / flustered / flushed / mortified
+embarrassment / embarrassed / embarrass / shame / shameful / shamed / ashamed / flustered / flushed / mortified
 empathy / empathetic
 enchantment / enchanted
 encouragement / encouraged
@@ -25012,10 +25377,10 @@ loathe / loathing / loathed
 loneliness / lonely / lonesome / lone / alone
 love / romance
 lovesick / limerence
-loyal / loyalty
+loyal / loyalty / devotion
 lust / lustful
 melancholy / melancholic / dejection / dejected
-miserable
+miserable / forlorn
 misery / suffering / turmoil
 misunderstood / misunderstanding
 motivation / motivated
@@ -25053,7 +25418,7 @@ sassy / sass
 schadenfreude
 self-consciousness / self-conscious
 self-pity
-sensitive
+sensitive / emotional / moody
 serenity
 serious / sincere / solemn / genuine
 shock / shocked / stunned / surprise / surprised / taken aback
@@ -25094,7 +25459,22 @@ acespec
 aegoromantic
 lunarian
 endogender
+frayplatonic
+myrsexual
+apothiromantic
+apothisexual
+nebulasexual
+placiosexual
+requiessexual
+semisexual
+novosexual
+sapioromantic
+torenflexible / torenflex
+veldian
+gendernull / nullgender
+berriromantic / laurianromantic
 aboy
+unisexual
 agirl
 robogender / robotgender
 aceflux
@@ -25128,6 +25508,7 @@ transbian
 nmlnm
 nwlnw
 autosexual
+autoromantic
 sapiosexual
 skoliosexual
 skolioromantic
@@ -25139,6 +25520,7 @@ pomosexual
 cishet
 afab
 agab
+aiab
 agender
 polysexual
 gender envy
@@ -25152,8 +25534,9 @@ biromantic
 hetslop
 amab
 androgyne / androgynous / androgyny
-androromantic
+androromantic / andromantic
 androsexual
+faʻatama / fa’afatama
 aporagender
 aromantic / aro / aroace
 twunk
@@ -25195,6 +25578,7 @@ femme
 fem
 fujoshi
 himejoshi
+himedanshi
 lithosexual / lithsexual
 queerplatonic / qpr
 hormone replacement therapy / hrt
@@ -25420,6 +25804,7 @@ undecillion
 duodecillion
 vigintillion
 tredecillion
+quattuordecillion
 centillion
 millillion
 250 "2026 is the United States's **semiquincentennial**"
@@ -25723,7 +26108,7 @@ tilde / ~
 backtick / \`
 exclamation / ! / ¡
 at / @
-pound / hash / number / hashtag / octothorp / ##
+pound / hash / number / hashtag / octothorpe / octothorp / ##
 percent / percentage / % / ٪
 care of / c//o / ℅
 interpunct / interpoint / raised dot / middle dot / middot / ·
@@ -25836,6 +26221,7 @@ jeopardy
 trivia
 pachinko
 keno
+plinko
 slots
 ring toss
 red light green light / statues
@@ -25994,6 +26380,8 @@ geoguessr
 labyrinthine
 starcraft
 agar.io
+gilla
+wobbledogs
 miside
 kahoot!
 satisfactory
@@ -26417,6 +26805,7 @@ gravity falls
 xkcd
 game of thrones
 muppets / kermit
+sesame street / elmo
 enhypen
 babymonster
 my chemical romance / mcr
@@ -26554,6 +26943,8 @@ beloved
 brave new world
 crime and punishment
 the jungle book
+gilgamesh
+the shining
 wings of fire / wof
 cinderella
 narnia
@@ -27403,7 +27794,7 @@ synonym / alias
 pseudonym
 nickname
 surname
-swear / cuss / bad / naughty / dirty / obscenity / vulgarity
+swear / cuss / bad / naughty / dirty / obscenity / vulgarity / profanity
 slur
 autological / homological
 typo / misspelling / mispelling
@@ -27565,6 +27956,7 @@ mnbvcxz
 mnbvcxzlkjhgfdsapoiuytrewq
 plokimjunhybgtvfrcdexswzaq
 zyxwvutsrqponmlkjihgfedcba
+mnbvcxzasdfghjklpoiuytrewq
 mnbvcxzlkjhgfdsa
 lkjhgfdsapoiuytrewq
 mnbvcxzpoiuytrewq
@@ -27640,7 +28032,7 @@ GenTown "they must unlock wordslop"
 ProtoCog / coglet "i bet your coglet doesn't know this many words"
 Costoflivingdle
 RageBait Simulator
-Handwriting Personality "i got **considerate**, what'd you get?"
+Handwriting Personality / HPT "i got **considerate**, what'd you get?"
 PixelFlags / guess the pixelflag
 R74moji "feel anything. be anyone."
 Unit Converter
@@ -27714,6 +28106,10 @@ notepad "the perfect place for your plans, discoveries, and more"
 ruecoin "let's go gambling!"
 spoiler "don't look!"
 typo "O"
+supergroup
+subgroup
+Human Tier List / HTL
+styleguide
 
 `;
 
@@ -27973,9 +28369,58 @@ acend: ascend
 triskaidegon: triskaidecagon
 achordeon: accordion
 wasssabi: wasabi
+smootie: smoothie
+aggrevate: aggravate
+aggrevated: aggravated
+safron: saffron
+evodence: evidence
+acenhese: acehnese
+cinnebar: cinnabar
+glutony: gluttony
+monagon: monogon
+vengence: vengeance
+iceburg: iceberg
+greygone: gerygone
+opthomology: ophthalmology
+histiography: historiography
+paraloboid: paraboloid
+reuelaux: reuleaux
+duodecagon: dodecagon
+ennagon: enneagon
+glaicer: glacier
+tridegacon: tridecagon
+elipse: ellipse
+daschund: dachshund
+minerology: mineralogy
+watertrush: waterthrush
+gibous: gibbous
+weasle: weasel
+catterpillar: caterpillar
+fanasty: fantasy
+trisdekaphobia: triskaidekaphobia
+xantac: zantac
+himedashi: himedanshi
+circonflex: circumflex
+rennovate: renovate
+peice: piece
+pneumococal: pneumococcal
+vexxed: vexed
+titanaboa: titanoboa
+levithatian: leviathan
 papparazzi: paparazzi
+allan wrench: allen wrench
+afganistan: afghanistan
 acordeon: accordion
 homogenous: homogeneous
+quattordecillion: quattuordecillion
+quatterdecillion: quattuordecillion
+porta rica: puerto rico
+berylium: beryllium
+porta rico: puerto rico
+couger: cougar
+bhudan: bhutan
+shitsu: shih tzu
+lichtenstein: liechtenstein
 heterogenous: heterogeneous
 critisize: criticize
 critisism: criticism
@@ -27990,6 +28435,8 @@ rennesaince: renaissance
 traingle: triangle
 chruch: church
 nickle: nickel
+sexualitty: sexuality
+indiginous: indigenous
 alumium: aluminum
 vegtable: vegetable
 australiasia: australasia
@@ -28191,6 +28638,7 @@ orang: orange
 paleonthology: paleontology
 paleothology: paleontology
 passtime: pastime
+squirqle: squircle
 pasttime: pastime
 pheobe: phoebe
 pheonix: phoenix
@@ -28242,6 +28690,7 @@ sqwuak: squawk
 supercalafragilisticexpialadocious: supercalifragilisticexpialidocious
 supercalifragilisticexpalidocious: supercalifragilisticexpialidocious
 supercalifragilisticexpialidocius: supercalifragilisticexpialidocious
+supercalifragilistiexpailodocious: supercalifragilisticexpialidocious
 tamborine: tambourine
 tiranossaurus: tyrannosaurus
 tomarow: tomorrow
@@ -28299,7 +28748,7 @@ function rescue(str, includeExisting, threshold=1) {
          group = group[0].replace(/(^: {0,})|\[|\]/g, "").trim();
          done[word] = true;
       }
-      if (includeExisting !== true && (SPA.data.wordIndex[word] || SPA.data.wordIndex[word.replace(/\s/g, "")])) group = "duplicate";
+      if (includeExisting !== true && (SPA.data.wordIndex[word] || SPA.data.wordIndex[word.replace(/\s/g, "")] || SPA.data.typos[word])) group = "duplicate";
       if (threshold !== 1) {
          if (!counts[group]) counts[group] = {};
          counts[group][word] = (counts[group][word]||0) + 1

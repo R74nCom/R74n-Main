@@ -3865,7 +3865,6 @@ coolest word: ${coolest}`;
     }
     saveData.lastInput = saveData.lastInput.slice(0,10);
     delete saveData.lastUnrecognized;
-    console.log(typeof word)
     word = word || normalizeWord(mainInput.value);
     if (typeof word !== "string") return;
     mainInput.value = "";
@@ -4262,6 +4261,7 @@ coolest word: ${coolest}`;
           formsToCheck.push(form.replace(/e$/g, "ing"));
           formsToCheck.push(form.replace(/ation$/g, ""));
           formsToCheck.push(form.replace(/ation$/g, "e"));
+          formsToCheck.push(form.replace(/ation$/g, "ed"));
           formsToCheck.push(form.replace(/ations$/g, "s"));
           formsToCheck.push(form.replace(/ations$/g, "es"));
           formsToCheck.push(form.replace(/ations$/g, ""));
@@ -4350,6 +4350,7 @@ coolest word: ${coolest}`;
           formsToCheck.push(form.replace(/enci/g, "ensi"));
           formsToCheck.push(form.replace(/acy$/g, "ate"));
           formsToCheck.push(form.replace(/ate$/g, "acy"));
+          formsToCheck.push(form+"al");
         }
         if (form.length >= 9) {
           formsToCheck.push(form.replace(/tration$/g, "ter"));
@@ -4373,6 +4374,9 @@ coolest word: ${coolest}`;
           formsToCheck.push(form + "ness");
           formsToCheck.push(form + "edness");
           if (form.endsWith("t")) formsToCheck.push(form + "ation");
+          formsToCheck.push("'"+form);
+          formsToCheck.push("ʻ"+form);
+          formsToCheck.push(form.replace(/@/g, ""));
         }
         // formsToCheck.push(form + ".");
         formsToCheck.push(form.replace(/st\./g, "st"));
@@ -4459,7 +4463,6 @@ coolest word: ${coolest}`;
           isSpecial[prefix[0]+"-"] = true;
           let root = form.slice(prefix[0].length);
           isSpecial[root] = true;
-          console.log(root);
           if (root.length >= 4 && SPA.data.wordIndex[root]) {
             formsToCheck.push(prefix[0]+"-");
             if (root.length >= 5) formsToCheck.push(root);
