@@ -23325,7 +23325,7 @@ crux
 cygnus / northern cross
 delphinus
 dorado
-dracof
+draco
 equuleus
 eridanus
 fornax
